@@ -20,7 +20,7 @@
     var nextBtn = document.getElementById('nextBtn');
     var songTitleSpan = document.getElementById('songTitle');
 
-    if (!audio || !playPauseBtn || !prevBtn || !nextBtn || !songTitleSpan) return;
+    if (!audio || !vinyl || !playPauseBtn || !prevBtn || !nextBtn || !songTitleSpan) return;
 
     var currentTrack = 0;
     var lastSaveAt = 0;
