@@ -4,178 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>项目 - 千白分享</title>
+    <link rel="stylesheet" href="common.css">
     <style>
-        /* ========== 基础风格（保持不变） ========== */
-        :root {
-            --sidebar-width: 260px;
-            --nav-offset: 60px;
-            --border-color: #000;
-            --bg-card: #fff;
-            --bg-sidebar: #fff;
-            --text-dark: #2a1a2e;
-            --text-mid: #5a3e4b;
-            --text-light: #bba3ad;
-            --shadow: 4px 4px 0 rgba(0,0,0,0.1);
-            --pink: #f9bddd;
-            --pink-dark: #c44569;
-            --pink-light: #ffcfe2;
-        }
-
-        @font-face {
-            font-family: 'ZQKNNY';
-            src: url('ZQKNNY-Medium-2.woff2') format('woff2');
-            font-weight: 500; font-style: normal; font-display: swap;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            font-family: "Microsoft YaHei UI", "Microsoft YaHei", "SimHei", "黑体", "SimSun", "ZQKNNY", sans-serif;
-            background: url('images/beijin1.jpg') no-repeat center center fixed;
-            background-size: cover;
-            min-height: 100vh;
-            padding-top: var(--nav-offset);
-            color: var(--text-dark);
-        }
-
-        nav {
-            width: 100%;
-            position: fixed;
-            top: 0;
-            z-index: 999;
-            background: #fff;
-            border-bottom: 2px solid #000;
-        }
-        nav .links {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            list-style: none;
-            padding: 8px 16px;
-            margin: 0;
-            gap: 12px;
-        }
-        nav .links li a {
-            display: inline-block;
-            padding: 8px 32px;
-            border-radius: 32px;
-            border: 1px solid #000;
-            font-size: 14px;
-            font-weight: bold;
-            text-decoration: none;
-            color: #fff;
-            text-shadow: 0 0 3px rgba(0,0,0,0.5);
-            transition: filter 0.2s;
-            cursor: pointer;
-        }
-        nav .links li a:hover { filter: brightness(0.85); }
-
-        .left-col {
-            position: fixed;
-            left: 20px;
-            top: var(--nav-offset);
-            width: var(--sidebar-width);
-            z-index: 950;
-        }
-        .profile-card {
-            background: var(--bg-sidebar);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 16px;
-            box-shadow: var(--shadow);
-        }
-        .profile-avatar {
-            text-align: center;
-            margin-bottom: 8px;
-        }
-        .profile-avatar img {
-            width: 64px;
-            height: 64px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid var(--border-color);
-        }
-        .profile-name { font-size: 18px; font-weight: bold; text-align: center; }
-        .profile-signature { font-size: 11px; text-align: center; color: var(--text-mid); margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border-color); }
-
-        .player {
-            margin: 16px 0 12px;
-            text-align: center;
-        }
-        .vinyl {
-            position: relative;
-            width: 80px;
-            height: 80px;
-            margin: 0 auto 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: radial-gradient(circle at 35% 35%, #222, #111);
-            border-radius: 50%;
-            box-shadow: 0 0 0 4px #444, 0 0 0 6px #888;
-        }
-        .vinyl.playing {
-            animation: spin 5s linear infinite;
-        }
-        @keyframes spin {
-            100% { transform: rotate(360deg); }
-        }
-        .vinyl-center-img {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            border: 2px solid rgba(255,255,255,0.9);
-            object-fit: cover;
-            background: #fff;
-        }
-        .player-controls {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            margin-bottom: 6px;
-        }
-        .player-controls button {
-            background: var(--pink-light);
-            border: 1px solid var(--border-color);
-            border-radius: 50%;
-            width: 32px;
-            height: 32px;
-            font-size: 14px;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .player-controls button:hover { background: var(--pink); }
-        .song-title {
-            font-size: 10px;
-            color: var(--text-mid);
-            text-align: center;
-            background: var(--bg-card);
-            padding: 2px 8px;
-            border-radius: 20px;
-            border: 1px solid var(--border-color);
-            display: inline-block;
-            max-width: 180px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .contact-info {
-            margin-top: 16px;
-            text-align: center;
-            font-size: 12px;
-            border-top: 1px dashed var(--border-color);
-            padding-top: 12px;
-        }
-        .contact-info p { margin: 6px 0; }
-        .contact-info a { color: var(--pink-dark); text-decoration: none; }
-        .contact-info a:hover { text-decoration: underline; }
-
-        .right-col {
-            margin-left: calc(var(--sidebar-width) + 40px);
-            margin-right: 20px;
-            max-width: 1200px;
-        }
         .page-header {
             margin-bottom: 20px;
             padding-bottom: 8px;
@@ -253,7 +83,7 @@
         .back-btn:hover { background: var(--pink); }
         .detail-topbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
         .detail-topbar .back-btn { margin-bottom: 0; }
-        /* 全站搜索（详情页顶部） */
+        /* Site-wide search (top of detail page) */
         .mhr-global { position: relative; flex: 1; min-width: 240px; max-width: 460px; }
         .mhr-global input {
             width: 100%; padding: 7px 14px; font-family: inherit; font-size: 13px;
@@ -267,14 +97,14 @@
             box-shadow: 0 8px 24px rgba(0,0,0,.16); padding: 6px;
         }
         .mhr-global-results.on { display: block; }
-        .mgr-head { font-size: 11px; color: var(--text-light); padding: 6px 8px 4px; }
+        .mgr-head { font-size: 12px; color: var(--text-light); padding: 6px 8px 4px; }
         .mgr-item {
             display: flex; align-items: center; gap: 8px; width: 100%;
             text-align: left; font-family: inherit; font-size: 12px; color: var(--text-dark);
             background: none; border: 0; border-radius: 8px; padding: 6px 8px; cursor: pointer;
         }
         .mgr-item:hover { background: var(--pink-light); }
-        .mgr-where { font-size: 11px; color: var(--text-light); margin-left: auto; white-space: nowrap; }
+        .mgr-where { font-size: 12px; color: var(--text-light); margin-left: auto; white-space: nowrap; }
         .mgr-empty { font-size: 12px; color: var(--text-mid); padding: 10px; }
 
         .section-details {
@@ -309,7 +139,7 @@
             border-top: 1px solid var(--border-color);
         }
 
-        /* 模组统计样式 */
+        /* Mod stats styles */
         .stats-bar {
             margin-bottom: 16px;
             padding: 12px 16px;
@@ -408,7 +238,7 @@
         .filter-btn.active {
             background: var(--pink);
             border-color: var(--border-color);
-            color: #fff;
+            color: var(--text-dark);
         }
         .mod-table {
             width: 100%;
@@ -430,7 +260,7 @@
             display: inline-block;
             padding: 2px 6px;
             border-radius: 12px;
-            font-size: 11px;
+            font-size: 12px;
             background: #eee;
         }
         .status-complete { background: #c8e6c9; color: #2e7d32; }
@@ -439,7 +269,7 @@
         .status-unneeded { background: #e1bee7; color: #6a1b9a; }
         .status-todo { background: #ffe0b2; color: #bf360c; }
 
-        .mod-id { font-size: 11px; color: #666; display: block; }
+        .mod-id { font-size: 12px; color: #666; display: block; }
         .pagination {
             display: flex;
             justify-content: center;
@@ -461,7 +291,7 @@
         }
         .pagination .page-number.active {
             background: var(--pink);
-            color: #fff;
+            color: var(--text-dark);
             border-color: var(--pink-dark);
         }
         .pagination .page-dots { cursor: pointer; }
@@ -474,13 +304,13 @@
         @media (max-width: 800px) {
             .left-col { display: none; }
             .right-col { margin-left: 20px; }
-            .mod-table th, .mod-table td { font-size: 11px; padding: 4px; }
+            .mod-table th, .mod-table td { font-size: 12px; padding: 4px; }
         }
         @media (max-width: 768px) {
             nav .links li a { padding: 6px 20px; font-size: 12px; }
         }
 
-        /* ========== 任务类型卡片（怪物猎人） ========== */
+        /* ========== Quest-type cards (Monster Hunter) ========== */
         .mhr-tip {
             font-size: 12px; color: var(--text-mid);
             background: rgba(0,0,0,0.04); border-left: 3px solid var(--pink);
@@ -501,8 +331,8 @@
             display: flex; align-items: center; gap: 8px;
             padding: 12px 14px; font-size: 14px; font-weight: bold;
         }
-        .mhr-n { font-size: 11px; font-weight: normal; color: var(--text-mid); margin-left: auto; background: #f6ecf0; border: 1px solid #eadde3; border-radius: 20px; padding: 1px 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
-        .mhr-chev { font-size: 10px; color: var(--text-mid); transition: transform .2s; }
+        .mhr-n { font-size: 12px; font-weight: normal; color: var(--text-mid); margin-left: auto; background: #f6ecf0; border: 1px solid #eadde3; border-radius: 20px; padding: 1px 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+        .mhr-chev { font-size: 12px; color: var(--text-mid); transition: transform .2s; }
         .mhr-type.open { grid-column: 1 / -1; box-shadow: 4px 4px 0 rgba(0,0,0,0.12); }
         .mhr-type.open .mhr-type-head {
             background: var(--pink-light);
@@ -522,10 +352,10 @@
         .mhr-task { cursor: default; }
         .mhr-go { margin-left: auto; color: #3B82F6; font-size: 12px; }
         .mhr-badge {
-            font-size: 11px; color: #fff; background: var(--pink-dark);
+            font-size: 12px; color: #fff; background: var(--pink-dark);
             border-radius: 20px; padding: 1px 8px; white-space: nowrap;
         }
-        /* 第一层：项目卡片样式 */
+        /* Tier 1: project card styles */
         .mhr-sections {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -540,8 +370,8 @@
         .mhr-sec-head { padding: 20px; }
         .mhr-sec-icon { font-size: 44px; margin-bottom: 10px; }
         .mhr-sec-title { font-size: 18px; font-weight: bold; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-        .mhr-sec-count { font-size: 11px; font-weight: normal; color: #fff; background: var(--pink-dark); border-radius: 20px; padding: 1px 8px; }
-        .mhr-sec-chev { margin-left: auto; font-size: 11px; color: var(--text-mid); transition: transform .2s; }
+        .mhr-sec-count { font-size: 12px; font-weight: normal; color: #fff; background: var(--pink-dark); border-radius: 20px; padding: 1px 8px; }
+        .mhr-sec-chev { margin-left: auto; font-size: 12px; color: var(--text-mid); transition: transform .2s; }
         .mhr-sec-desc { font-size: 13px; color: var(--text-mid); line-height: 1.5; margin-top: 6px; }
         .mhr-sec.open { grid-column: 1 / -1; cursor: default; transform: none; }
         .mhr-sec.open:hover { transform: none; box-shadow: var(--shadow); }
@@ -549,31 +379,36 @@
         .mhr-sec.open .mhr-sec-chev { transform: rotate(180deg); }
         .mhr-sec-body { display: none; padding: 16px; }
         .mhr-sec.open .mhr-sec-body { display: block; }
-        /* 分区内搜索 */
+        /* Search within a section */
         .mhr-search { margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
         .mhr-search input {
             flex: 1; width: 100%; padding: 8px 14px; border: 1px solid var(--border-color);
             border-radius: 30px; font-size: 13px; font-family: inherit; background: #fff; color: var(--text-dark);
         }
         .mhr-search input:focus { outline: none; border-color: var(--pink-dark); box-shadow: 0 0 0 2px var(--pink-light); }
-        .mhr-search-count { font-size: 11px; color: var(--text-mid); white-space: nowrap; }
+        .mhr-search-count { font-size: 12px; color: var(--text-mid); white-space: nowrap; }
         .mhr-noresult { display: none; font-size: 12px; color: var(--text-mid); padding: 10px 2px; }
         .mhr-typenote {
             font-size: 12px; line-height: 1.7; color: var(--text-mid);
             background: rgba(0,0,0,0.04); border-left: 3px solid var(--pink);
             border-radius: 6px; padding: 8px 12px; margin-bottom: 10px;
         }
-        /* 星级标签 + 星级折叠 */
+        /* Star tags + star-tier collapse */
         .star {
-            font-size: 11px; font-weight: bold; color: #fff; border-radius: 20px;
+            font-size: 12px; font-weight: bold; color: #fff; border-radius: 20px;
             padding: 1px 7px; white-space: nowrap; letter-spacing: -1px;
         }
-        .s1 { background: #2ecc71; } .s2 { background: #3498db; } .s3 { background: #9b59b6; }
-        .s4 { background: #e67e22; } .s5 { background: #e74c3c; } .s6 { background: #8e2b2b; } .s7 { background: #3b2a4a; }
+        .s1 { background: #2ecc71; }
+        .s2 { background: #3498db; }
+        .s3 { background: #9b59b6; }
+        .s4 { background: #e67e22; }
+        .s5 { background: #e74c3c; }
+        .s6 { background: #8e2b2b; }
+        .s7 { background: #3b2a4a; }
         .mhr-star-group { border: 1px solid #e5d9de; border-radius: 10px; margin-bottom: 8px; overflow: hidden; }
         .mhr-star-group:last-child { margin-bottom: 0; }
         .mhr-star-head { display: flex; align-items: center; gap: 8px; padding: 8px 12px; cursor: pointer; font-size: 12px; font-weight: bold; background: #fdf6f9; }
-        .mhr-star-n { font-size: 11px; font-weight: normal; color: var(--text-mid); }
+        .mhr-star-n { font-size: 12px; font-weight: normal; color: var(--text-mid); }
         .mhr-star-head .mhr-chev { margin-left: auto; }
         .mhr-star-body { display: none; padding: 10px 12px; }
         .mhr-star-group.open .mhr-star-body { display: block; }
@@ -586,22 +421,23 @@
             background: #fdf6f9; border: 1px solid #eadde3; color: var(--text-dark);
             cursor: default;
         }
-        .mhr-ttag em { font-style: normal; font-size: 11px; color: var(--text-light); }        .mhr-item { margin-bottom: 8px; }
+        .mhr-ttag em { font-style: normal; font-size: 12px; color: var(--text-light); }
+        .mhr-item { margin-bottom: 8px; }
         .mhr-item:last-child { margin-bottom: 0; }
         .mhr-item .mhr-task { margin-bottom: 0; }
         .mhr-tag {
-            font-size: 11px; color: var(--pink-dark); background: #fff;
+            font-size: 12px; color: var(--pink-dark); background: #fff;
             border: 1px solid var(--pink-dark); border-radius: 20px;
             padding: 1px 7px; white-space: nowrap; font-weight: bold;
         }
         .mhr-unlock, .mhr-rtag {
-            font-size: 11px; color: #4a5568; background: #eef1f6;
+            font-size: 12px; color: #4a5568; background: #eef1f6;
             border: 1px solid #d0d8e4; border-radius: 20px;
             padding: 1px 8px; white-space: nowrap;
         }
         .mhr-rtag { color: #5a6270; background: #f1f3f5; border-color: #d8dde3; }
         .mhr-req {
-            font-size: 11px; color: #8a6d1f; background: #fff8e1;
+            font-size: 12px; color: #8a6d1f; background: #fff8e1;
             border: 1px solid #f0dca0; border-radius: 20px;
             padding: 1px 8px; white-space: nowrap;
         }
@@ -610,8 +446,9 @@
         .mhr-unlock-dango { color: #a63b62; background: #fdeef4; border-color: #f3c9dc; }
         .mhr-reward-jump { cursor: pointer; font-family: inherit; }
         .mhr-reward-jump:hover { background: #fbd9d5; border-color: #e7a29a; }
-        .mhr-go-off { color: var(--text-light); cursor: default; }        .mhr-reward {
-            font-size: 11px; color: #b3261e; background: #fdecea;
+        .mhr-go-off { color: var(--text-light); cursor: default; }
+        .mhr-reward {
+            font-size: 12px; color: #b3261e; background: #fdecea;
             border: 1px solid #f5c2bd; border-radius: 20px;
             padding: 1px 8px; white-space: nowrap;
         }
@@ -619,13 +456,14 @@
             font-size: 12px; background: #f7f1f4; border: 1px solid #ece0e6;
             border-radius: 20px; padding: 2px 10px; white-space: nowrap;
         }
-        .mhr-chipitem em { font-style: normal; font-size: 11px; color: var(--text-light); margin-left: 4px; }
+        .mhr-chipitem em { font-style: normal; font-size: 12px; color: var(--text-light); margin-left: 4px; }
         .mhr-go { text-decoration: none; }
         a.mhr-go { color: #3B82F6; }
-        a.mhr-go:hover { text-decoration: underline; }        .mhr-task-todo { cursor: default; background: #fafafa; }
+        a.mhr-go:hover { text-decoration: underline; }
+        .mhr-task-todo { cursor: default; background: #fafafa; }
         .mhr-todo { color: var(--text-light); }
         .mhr-jump {
-            font-family: inherit; font-size: 11px; line-height: 1.5;
+            font-family: inherit; font-size: 12px; line-height: 1.5;
             color: var(--pink-dark); background: #fff;
             border: 1px dashed var(--pink-dark); border-radius: 20px;
             padding: 1px 8px; cursor: pointer; white-space: nowrap;
@@ -638,7 +476,8 @@
             55% { box-shadow: 0 0 0 10px rgba(196,69,105,0); }
             100% { box-shadow: 0 0 0 0 rgba(196,69,105,0); }
         }
-        .mhr-item.flash { animation: mhrFlash .85s ease-out 3; border-color: var(--pink-dark) !important; background: #fff4f8 !important; border-radius: 10px; }        .mhr-chips {
+        .mhr-item.flash { animation: mhrFlash .85s ease-out 3; border-color: var(--pink-dark) !important; background: #fff4f8 !important; border-radius: 10px; }
+        .mhr-chips {
             display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px;
         }
         .mhr-chip {
@@ -649,7 +488,7 @@
         }
         .mhr-chip:hover { background: var(--pink-light); }
         .mhr-chip.active { background: var(--pink-dark); border-color: var(--pink-dark); color: #fff; font-weight: bold; }
-        .mhr-chip .n { margin-left: 4px; font-size: 11px; opacity: .75; }
+        .mhr-chip .n { margin-left: 4px; font-size: 12px; opacity: .75; }
         .mhr-itemnote {
             font-size: 12px; line-height: 1.8; color: var(--text-mid);
             background: #fdf6f9; border-left: 3px solid var(--pink);
@@ -663,7 +502,7 @@
             .mhr-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
         }
     </style>
-<script>/* 站点版本标记 + 数据请求不吃缓存 */
+<script>/* Site version marker + cache-busting for data requests */
 (function () {
   var _fetch = window.fetch;
   if (_fetch) {
@@ -675,7 +514,7 @@
   }
   function paint() {
     var st = document.createElement('style');
-    st.textContent = '#siteVersion{position:fixed;right:10px;bottom:8px;z-index:60;font-size:11px;line-height:1.6;color:rgba(0,0,0,.42);background:rgba(255,255,255,.78);border:1px solid rgba(0,0,0,.08);border-radius:10px;padding:1px 8px;pointer-events:none;font-family:inherit}';
+    st.textContent = '#siteVersion{position:fixed;right:10px;bottom:8px;z-index:60;font-size: 12px;line-height:1.6;color:rgba(0,0,0,.42);background:rgba(255,255,255,.78);border:1px solid rgba(0,0,0,.08);border-radius:10px;padding:1px 8px;pointer-events:none;font-family:inherit}';
     document.head.appendChild(st);
     fetch('data/version.json').then(function (r) { return r.json(); }).then(function (v) {
       var d = document.createElement('div');
@@ -716,11 +555,10 @@
                 <div class="song-title" id="songTitle">Morning BGM</div>
             </div>
             <div class="contact-info">
-                <p>📺 B站: <a href="https://space.bilibili.com/498508670?spm_id_from=333.1007.0.0" target="_blank">凌社千白</a></p>
-                <p>🎵 抖音: <a href="https://www.douyin.com/user/self" target="_blank">凌社千白</a></p>
-                <p>📱 快手: <a href="https://www.kuaishou.com/profile/3xcatpzc2ejba82" target="_blank">凌社千白</a></p>
+                <p>📺 B站: <a href="https://space.bilibili.com/498508670?spm_id_from=333.1007.0.0" target="_blank" rel="noopener noreferrer">凌社千白</a></p>
+                <p>🎵 抖音: <a href="https://www.douyin.com/user/self" target="_blank" rel="noopener noreferrer">凌社千白</a></p>
+                <p>📱 快手: <a href="https://www.kuaishou.com/profile/3xcatpzc2ejba82" target="_blank" rel="noopener noreferrer">凌社千白</a></p>
             </div>
-            <button class="theme-toggle" id="themeToggle" style="display: none;">🌙 黑夜</button>
         </div>
     </div>
 
@@ -733,12 +571,12 @@
             </div>
         </div>
 
-        <!-- 游戏卡片列表 -->
+        <!-- Game card list -->
         <div id="gamesGridView">
             <div class="projects-grid" id="gamesGrid">加载中...</div>
         </div>
 
-        <!-- 游戏详情视图（初始隐藏） -->
+        <!-- Game detail view (hidden initially) -->
         <div id="gameDetailView" style="display: none;">
             <div class="detail-view">
                 <div class="detail-topbar">
@@ -750,50 +588,11 @@
         </div>
     </div>
 
-    <audio id="audioPlayer" preload="auto"></audio>
+    <audio id="audioPlayer" preload="none"></audio>
 
+    <script src="player.js"></script>
     <script>
-        // ---------- 音乐播放器 ----------
-        const playlist = [
-            { title: "Morning BGM", url: "music/morning.mp3" },
-            { title: "Night BGM", url: "music/night.mp3" }
-        ];
-        let currentTrack = 0;
-        const audio = document.getElementById('audioPlayer');
-        const vinyl = document.getElementById('vinylDisc');
-        const playPauseBtn = document.getElementById('playPauseBtn');
-        const prevBtn = document.getElementById('prevBtn');
-        const nextBtn = document.getElementById('nextBtn');
-        const songTitleSpan = document.getElementById('songTitle');
-
-        function loadTrack(index) {
-            const track = playlist[index % playlist.length];
-            audio.src = track.url;
-            songTitleSpan.textContent = track.title;
-            audio.load();
-            if (!audio.paused) {
-                audio.play().catch(()=>{});
-                vinyl.classList.add('playing');
-                playPauseBtn.textContent = '⏸️';
-            } else {
-                playPauseBtn.textContent = '▶️';
-                vinyl.classList.remove('playing');
-            }
-        }
-        playPauseBtn.addEventListener('click', () => {
-            if (audio.paused) {
-                audio.play().then(() => { vinyl.classList.add('playing'); playPauseBtn.textContent = '⏸️'; }).catch(()=>{});
-            } else {
-                audio.pause();
-                vinyl.classList.remove('playing');
-                playPauseBtn.textContent = '▶️';
-            }
-        });
-        prevBtn.addEventListener('click', () => { currentTrack = (currentTrack - 1 + playlist.length) % playlist.length; loadTrack(currentTrack); });
-        nextBtn.addEventListener('click', () => { currentTrack = (currentTrack + 1) % playlist.length; loadTrack(currentTrack); });
-        loadTrack(currentTrack);
-
-        // ---------- 辅助函数 ----------
+        // ---------- Helper functions ----------
         function escapeHtml(str) {
             if (!str) return '';
             return str.replace(/[&<>]/g, function(m) {
@@ -816,7 +615,7 @@
             }
         };
 
-        // ---------- 分页组件（圆形按钮）----------
+        // ---------- Pagination component (round buttons) ----------
         function renderPaginationWithDots(containerId, currentPage, totalPages, onPageChange) {
             const container = document.getElementById(containerId);
             if (!container) return;
@@ -872,7 +671,7 @@
             });
         }
 
-        // ---------- 简单表格渲染（用于教程、精灵等）----------
+        // ---------- Simple table rendering (for guides, sprites, etc.) ----------
         function renderSimpleTable(containerId, data, columns, pageSize = 10, options = {}) {
             let currentPage = 1;
             let filteredData = [...data];
@@ -892,9 +691,9 @@
                         columns.forEach(col => {
                             let value = row[col.key] || '-';
                             if (col.type === 'video' && value && value !== '' && value !== '-') {
-                                value = `<a href="${value}" target="_blank" style="color:#3B82F6;">🎬 视频</a>`;
+                                value = `<a href="${value}" target="_blank" rel="noopener noreferrer" style="color:#3B82F6;">🎬 视频</a>`;
                             } else if (col.type === 'url' && value && value !== '' && value !== '-' && value.indexOf('http') === 0) {
-                                value = `<a href="${value}" target="_blank" style="color:#3B82F6;">🔗 详情</a>`;
+                                value = `<a href="${value}" target="_blank" rel="noopener noreferrer" style="color:#3B82F6;">🔗 详情</a>`;
                             } else if (col.type === 'sources') {
                                 const pick = (row && row.sources) || [];
                                 const official = pick.filter(s => s && s.label === 'official' && s.url).pop();
@@ -922,7 +721,7 @@
             function filterData(query) {
                 if (!query) filteredData = [...data];
                 else filteredData = data.filter(row => {
-                    // 默认搜索所有字段；传了 searchKeys 则只搜这些字段
+                    // Search all fields by default; when searchKeys is given, search only those fields
                     const q = query.toLowerCase();
                     const keys = searchKeys || (row ? Object.keys(row) : []);
                     return keys.some(k => {
@@ -947,7 +746,7 @@
             render();
         }
 
-        // ---------- 完整模组统计组件（支持自定义列）----------
+        // ---------- Full mod-stats component (supports custom columns) ----------
         class ModStatsView {
             constructor(containerId, modsData, options = {}) {
                 this.containerId = containerId;
@@ -958,10 +757,10 @@
                 this.searchQuery = '';
                 this.statusFilter = '全部';
                 this.filterCollapsed = false;
-                // 自定义列配置（不传则使用僵毁默认列）
+                // Custom column config (falls back to the Project Zomboid default columns)
                 this.customColumns = options.columns || null;
                 this.simplified = options.simplified || false;
-                // 僵毁专用筛选器
+                // Project Zomboid-only filters
                 if (!this.simplified) {
                     this.noteFilter = 'all';
                     this.chineseFilter = 'all';
@@ -1025,7 +824,7 @@
                 if (this.searchQuery.trim()) {
                     const q = this.searchQuery.toLowerCase();
                     filtered = filtered.filter(mod => {
-                        // 搜索所有字段（不仅是表格列）
+                        // Search all fields (not just table columns)
                         const searchFields = [
                             mod.name, mod.chineseName, mod.note, mod.steamId,
                             mod.mcmodId, mod.videoUrl, mod.category, mod.postUrl,
@@ -1071,7 +870,7 @@
                                 let idDisp = '';
                                 if (mod.steamId) idDisp = `<span class="mod-id">${mod.steamId}</span>`;
                                 else if (mod.id) idDisp = `<span class="mod-id">${mod.id}</span>`;
-                                html += `<a href="${mLink}" target="_blank">${escapeHtml(mod.name)}</a>${idDisp}`;
+                                html += `<a href="${mLink}" target="_blank" rel="noopener noreferrer">${escapeHtml(mod.name)}</a>${idDisp}`;
                                 break;
                             case 'status':
                                 html += `<span class="status-badge ${this.getStatusClass(val)}">${escapeHtml(val || '-')}</span>`;
@@ -1079,7 +878,7 @@
                             case 'videoLink':
                             case 'link':
                                 if (val && val.trim()) {
-                                    html += `<a href="${val}" target="_blank" style="color:#3B82F6;">${col.linkText || '🔗 链接'}</a>`;
+                                    html += `<a href="${val}" target="_blank" rel="noopener noreferrer" style="color:#3B82F6;">${col.linkText || '🔗 链接'}</a>`;
                                 } else { html += '-'; }
                                 break;
                             default:
@@ -1107,7 +906,7 @@
                 const columns = this.getColumns();
                 const headerHtml = columns.map(c => `<th>${c.label}</th>`).join('');
 
-                // 构建筛选区
+                // Build the filter area
                 let filterInner = '';
                 filterInner += `<div class="filter-group"><div class="filter-group-header" onclick="window.toggleGroup(this)"><span class="group-arrow">▶</span><span>翻译状态</span></div><div class="filter-group-options collapsed" id="${this.containerId}-statusFilterGroup"></div></div>`;
                 if (!this.simplified) {
@@ -1134,7 +933,7 @@
                 `;
                 container.innerHTML = html;
 
-                // 折叠切换
+                // Collapse toggle
                 const filterToggle = document.getElementById(`${this.containerId}-filterToggle`);
                 const filterContent = document.getElementById(`${this.containerId}-filterContent`);
                 if (filterToggle) {
@@ -1145,7 +944,7 @@
                     });
                 }
 
-                // 翻译状态筛选
+                // Translation-status filter
                 const statusSet = new Set();
                 this.allMods.forEach(mod => { if (mod.status) statusSet.add(mod.status); });
                 const statusList = ['全部', ...Array.from(statusSet).sort()];
@@ -1162,7 +961,7 @@
                     });
                 }
 
-                // 模组分类筛选（僵毁专用）
+                // Mod-category filter (Project Zomboid only)
                 if (!this.simplified) {
                     const catSet = new Set();
                     this.allMods.forEach(mod => {
@@ -1183,7 +982,7 @@
                     }
                 }
 
-                // 僵毁专用筛选器绑定
+                // Project Zomboid-only filter bindings
                 if (!this.simplified) {
                     ['note','chinese'].forEach(group => {
                         const g = document.getElementById(`${this.containerId}-${group}FilterGroup`);
@@ -1198,7 +997,7 @@
                     });
                 }
 
-                // 视频筛选（通用）
+                // Video filter (generic)
                 const videoGroup = document.getElementById(`${this.containerId}-videoFilterGroup`);
                 if (videoGroup) {
                     videoGroup.querySelectorAll('[data-group="video"]').forEach(btn => {
@@ -1211,7 +1010,7 @@
                     });
                 }
 
-                // 兼容加载器筛选（精简模式）
+                // Compatible-loader filter (compact mode)
                 if (this.simplified) {
                     const loaderSet = new Set();
                     this.allMods.forEach(mod => {
@@ -1230,7 +1029,7 @@
                             });
                         });
                     }
-                    // 模组分类筛选
+                    // Mod-category filter
                     const catSet = new Set();
                     this.allMods.forEach(mod => {
                         if (mod.category) mod.category.split('/').forEach(c => { if (c.trim()) catSet.add(c.trim()); });
@@ -1250,7 +1049,7 @@
                     }
                 }
 
-                // 搜索框
+                // Search box
                 const searchBox = document.getElementById(`${this.containerId}-search`);
                 if (searchBox) {
                     searchBox.addEventListener('input', (e) => { this.searchQuery = e.target.value; this.applyFilters(); });
@@ -1260,16 +1059,16 @@
             }
         }
 
-        // ---------- 游戏详情加载 ----------
+        // ---------- Game detail loading ----------
         async function loadGameDetail(game) {
             const detailDiv = document.getElementById('detailContent');
             detailDiv.innerHTML = '<div class="empty-tip">加载中...</div>';
-            // 顶部工具栏（全站搜索）每个详情页重置
+            // Top toolbar (site-wide search), reset on each detail page
             const tb = document.getElementById('detailToolbar');
             if (tb) tb.innerHTML = '';
 
             if (game.id === 'pz') {
-                // 加载三个数据源
+                // Load the three data sources
                 const [modsRes, guidesRes, modTutorialsRes] = await Promise.all([
                     fetch('data/Project%20Zomboid/mods.json').catch(() => null),
                     fetch('data/Project%20Zomboid/guides.json').catch(() => null),
@@ -1318,7 +1117,7 @@
                 }
             }
             else if (game.id === 'luoke') {
-                // 洛克王国部分保持不变（省略，与之前一致）
+                // Roco Kingdom section unchanged (omitted, same as before)
                 const [wondersRes, tasksRes, activitiesRes, titlesRes, challengesRes, musicRes, otherRes] = await Promise.all([
                     fetch('data/Roco%20Kingdom%20World/wonders.json').catch(() => null),
                     fetch('data/Roco%20Kingdom%20World/tasks.json').catch(() => null),
@@ -1435,22 +1234,19 @@
                 renderSimpleTable('lifeisstrangeGuidesTable', guideData, [{ key: 'name', label: '名称' }, { key: 'url', type: 'url', label: '链接' }], 15);
             }
             else if (game.id === 'jojo') {
-                const [guidesRes, otherRes, rewardsRes] = await Promise.all([
-                    fetch('data/JOJO/guides.json').catch(() => null),
+                const [otherRes, rewardsRes] = await Promise.all([
                     fetch('data/JOJO/other.json').catch(() => null),
                     fetch('data/JOJO/rewards.json').catch(() => null)
                 ]);
-                let guides = guidesRes && guidesRes.ok ? await guidesRes.json() : [];
                 let other = otherRes && otherRes.ok ? await otherRes.json() : [];
                 let rewardsData = rewardsRes && rewardsRes.ok ? await rewardsRes.json() : null;
                 const jojoRewardItems = (rewardsData && rewardsData.items) || [];
-                // 打斗演示视频（取自报酬数据）合并进攻略列表，按链接去重
+                // Merge battle-demo videos (from rewards data) into the guides list
                 const jojoRewardVideos = jojoRewardItems.filter(it => it.video).map(it => ({
                     name: ((it.part ? it.part + ' ' : '') + (it.battle || '')).trim(),
                     url: it.video
                 }));
-                const jojoSeenUrls = new Set(guides.map(g => g.url));
-                const jojoGuides = guides.concat(jojoRewardVideos.filter(g => !jojoSeenUrls.has(g.url)));
+                const jojoGuides = jojoRewardVideos;
 
                 let html = '';
                 if (other.length) {
@@ -1547,14 +1343,14 @@
             else if (game.id === 'mhr') {
                 const mhrRes = await fetch('data/MHR/tasks.json').catch(() => null);
                 let mhrData = mhrRes && mhrRes.ok ? await mhrRes.json() : null;
-                // 兼容两种结构：sections[]（多分区）或旧版 types[]（单分区）
+                // Supports two shapes: sections[] (multi-section) or legacy types[] (single section)
                 const mhrSections = (mhrData && mhrData.sections)
                     ? mhrData.sections
                     : ((mhrData && mhrData.types) ? [{ title: mhrData.sectionTitle || '任务类型：收集', hint: mhrData.hint, types: mhrData.types }] : []);
 
                 const mhrStarCls = (n) => 's' + (n >= 1 && n <= 7 ? n : 7);
-                // 锚点表：条目名 / 胶囊名 → 该行真正的 data-item 锚点
-                // （称号系列不算，免得「回复药」这种称号名被当成道具）
+                // Anchor map: entry name / chip name -> that row's actual data-item anchor
+                // (Title series excluded, so a title name like "Recovery Potion" is not treated as an item)
                 const mhrChipName = (c) => (c && typeof c === 'object') ? (c.name || '') : (c || '');
                 const mhrChipHtml = (c) => {
                     const nm = mhrChipName(c);
@@ -1575,7 +1371,7 @@
                     const star = it.star ? `<span class="star ${mhrStarCls(it.star)}">★${it.star}</span>` : '';
                     const tags = (it.tags || []).map(tg => `<span class="mhr-tag">${escapeHtml(tg)}</span>`).join('');
                     const rtags = (it.rewardTypes || []).map(rt => `<span class="mhr-rtag">${escapeHtml(rt)}</span>`).join('');
-                    // 解锁标签按语义分色：动画=蓝 称号=金 团子=粉 其他=灰蓝
+                    // Unlock tags colored by meaning: animation=blue, title=gold, dango=pink, other=gray-blue
                     const unlockCls = (text) => {
                         if (/^动画/.test(text)) return 'mhr-unlock mhr-unlock-anim';
                         if (/^称号/.test(text)) return 'mhr-unlock mhr-unlock-title';
@@ -1593,7 +1389,7 @@
                     const noteBelow = !!it.noteBelow;
                     const isLong = it.note && (noteBelow || it.note.length > 16);
                     const isReward = !!(it.note && /^报酬[：:]/.test(it.note));
-                    // 报酬标签：可多件，第一件带「报酬：」前缀；能在站内找到对应条目才可跳转
+                    // Reward tags: may be several; the first gets a "Reward:" prefix; links only when the matching entry exists on-site
                     let pill = '';
                     if (isReward) {
                         const names = it.note.replace(/^报酬[：:]\s*/, '').split(/[、,，]/).map(s => s.trim()).filter(Boolean);
@@ -1609,17 +1405,17 @@
                     }
                     const req = it.require ? `<span class="mhr-req">前置：${escapeHtml(it.require)}</span>` : '';
                     const jumpBtn = it.jumpTo ? `<button type="button" class="mhr-jump" data-jump="${escapeHtml(it.jumpTo)}" title="跳到：${escapeHtml(it.jumpTo)}">↗ ${escapeHtml(it.jumpTo)}</button>` : '';
-                    // 名称区：可以是单个名称，也可以是一组胶囊（chips）
+                    // Name area: a single name or a group of chips
                     const names = Array.isArray(it.chips) && it.chips.length
                         ? it.chips.map(mhrChipHtml).join('')
                         : `<span class="mhr-name">${escapeHtml(it.name)}</span>`;
-                    // 整行不可点；详情：有链接=蓝色可点，无链接=灰色占位（团子为 false 不显示）
+                    // The row itself is not clickable; detail: link=blue clickable, no link=gray placeholder (dango is false, hidden)
                     const detail = it.url
                         ? `<a class="mhr-go" href="${it.url}" target="_blank" rel="noopener noreferrer">🔗 详情</a>`
                         : (it.detail === false ? '' : `<span class="mhr-go mhr-go-off">🔗 详情</span>`);
                     const rowHtml = `<div class="mhr-task">${star}${tags}${names}${req}${rtags}${unlocks}${pill}${jumpBtn}${detail}</div>`;
                     const noteLine = isLong ? `<div class="mhr-itemnote">备注：${escapeHtml(it.note)}</div>` : '';
-                    // 搜索索引：名称 + 标签 + 报酬类型 + 前置 + 解锁内容 + 备注
+                    // Search index: name + tags + reward type + prerequisites + unlock content + notes
                     const nameText = ((it.chips || []).join(' ') || it.name || '');
                     const searchText = (nameText + ' ' + (it.tags || []).join(' ') + ' ' + (it.rewardTypes || []).join(' ') + ' ' + (it.require || '') + ' ' + (it.unlocks || []).map(u => (typeof u === 'string' ? u : u.text)).join(' ') + ' ' + (it.note || '')).toLowerCase();
                     return `<div class="mhr-item" data-item="${escapeHtml(it.target || (it.chips || []).map(mhrChipName).join('、') || it.name || '')}" data-name="${escapeHtml(searchText)}" data-star="${it.star || ''}" data-rt="${escapeHtml((it.rewardTypes || []).join(' '))}">${rowHtml}${noteLine}</div>`;
@@ -1629,7 +1425,7 @@
                     const items = t.items || [];
                     const noteHtml = (t.note || t.desc) ? `<div class="mhr-typenote">${escapeHtml(t.note || t.desc)}</div>` : '';
                     if (!items.length) return noteHtml + '<div class="mhr-empty">该类型下暂无内容（等待录入）</div>';
-                    // 称号/团子这类：一排小标签，不做星级折叠
+                    // Titles/dango and the like: a row of small tags, no star-tier collapse
                     if (t.layout === 'tags') {
                         const tags = items.map(it => {
                             const jb = it.jumpTo ? `<button type="button" class="mhr-jump" data-jump="${escapeHtml(it.jumpTo)}">↗ ${escapeHtml(it.jumpTo)}</button>` : '';
@@ -1649,7 +1445,7 @@
 
                 const mhrCards = (types) => types.map((t, i) => {
                     const items = t.items || [];
-                    // 「项」= 胶囊个数；没有胶囊时算 1 项
+                    // "count" = number of chips; counts as 1 when there are no chips
                     const size = items.reduce((a, it) => a + ((Array.isArray(it.chips) && it.chips.length) ? it.chips.length : 1), 0);
                     const stars = items.map(it => it.star).filter(Boolean);
                     const range = stars.length ? (Math.min(...stars) === Math.max(...stars) ? ('★' + stars[0]) : ('★' + Math.min(...stars) + '–★' + Math.max(...stars))) : '';
@@ -1666,7 +1462,7 @@
                     const secIcon = sec.icon || '📁';
                     const secDesc = sec.desc || '';
                     const ph = sec.searchPlaceholder || '搜索本类内容（名称 / 报酬 / 星级，如 回复药、称号、★2、手记 3）';
-                    // 报酬类型筛选（数据里标了 rewardTypes 才有）
+                    // Reward-type filter (only when rewardTypes is set in the data)
                     const rtCount = {};
                     types.forEach(t => (t.items || []).forEach(it => (it.rewardTypes || []).forEach(rt => { rtCount[rt] = (rtCount[rt] || 0) + 1; })));
                     const rtList = Object.keys(rtCount).sort((a, b) => rtCount[b] - rtCount[a]);
@@ -1679,13 +1475,13 @@
                 detailDiv.innerHTML = html || '<div class="empty-tip">暂无内容，后续补充~</div>';
 
                 const mhrSecWrap = document.querySelector('.mhr-sections');
-                // 卡片间跳转：展开目标所在的分区/卡片/星级组，滚动过去并闪烁
-                // （提到这里是因为顶部全站搜索也要用）
+                // Cross-card jump: expand the target's section/card/star group, scroll there and flash
+                // (Hoisted here because the top site-wide search uses it too)
                 const mhrJumpTo = (name) => {
                     const list = [...document.querySelectorAll('.mhr-sections [data-item]')];
                     let target = list.find(el => el.dataset.item === name);
                     if (!target) {
-                        // 也支持跳到某张卡片（如称号系列的三星卡）
+                        // Also supports jumping to a card (e.g. the 3-star card of a title series)
                         target = [...document.querySelectorAll('.mhr-sections [data-typename]')].find(el => el.dataset.typename === name);
                     }
                     if (!target) { alert('没有找到：' + name); return; }
@@ -1702,7 +1498,7 @@
                 if (mhrSecWrap && !mhrSecWrap.__mhrBound) {
                     mhrSecWrap.__mhrBound = true;
 
-                    // 点击：跳转按钮 > 星级头 > 卡片头 > 分区头
+                    // Click behavior: jump button > star header > card header > section header
                     mhrSecWrap.addEventListener('click', (e) => {
                         const jump = e.target.closest('[data-jump]');
                         if (jump) { e.preventDefault(); e.stopPropagation(); mhrJumpTo(jump.dataset.jump); return; }
@@ -1714,7 +1510,7 @@
                         if (secHead) { secHead.parentElement.classList.toggle('open'); return; }
                     });
 
-                    // 搜索 + 报酬类型筛选：共用一套过滤
+                    // Search + reward-type filter share one filtering pass
                     const mhrApplyFilter = (body) => {
                         const inp = body.querySelector('.mhr-search-input');
                         const q = inp ? inp.value.trim().toLowerCase() : '';
@@ -1767,7 +1563,7 @@
                     });
                 }
 
-                // ===== 顶部「全站搜索」：跨分区，且带关系扩展 =====
+                // ===== Top "site-wide search": crosses sections, with relation expansion =====
                 const mhrToolbar = document.getElementById('detailToolbar');
                 if (mhrToolbar) {
                     const chipName = (c) => (c && typeof c === 'object') ? (c.name || '') : (c || '');
@@ -1794,7 +1590,7 @@
                         if (!q) { gbox.classList.remove('on'); gbox.innerHTML = ''; return; }
                         let hits = idx.filter(x => (x.label + ' ' + x.key).toLowerCase().indexOf(q) > -1);
                         const keys = new Set(hits.map(h => h.key));
-                        // 关系扩展：跳到命中项的行 / 解锁到命中项的行，也一起列出
+                        // Relation expansion: rows that link to or unlock a hit are listed as well
                         idx.forEach(x => { if (hits.indexOf(x) < 0 && x.links.some(l => keys.has(l))) hits.push(x); });
                         hits = hits.slice(0, 40);
                         if (!hits.length) { gbox.innerHTML = '<div class="mgr-empty">没有匹配的内容</div>'; gbox.classList.add('on'); return; }
@@ -1837,8 +1633,15 @@
                 let modWebsites = modWebsitesRes && modWebsitesRes.ok ? await modWebsitesRes.json() : [];
 
                 let html = '';
-                if (mods.length) {
-                    html += `<details class="section-details"><summary>📦 森林之子模组 (${mods.length}个)</summary><div class="section-content"><div id="sotfModsTableContainer"><table class="mod-table" id="sotfModsTable"><thead><tr><th>模组名称</th><th>模组中文名</th><th>备注</th></tr></thead><tbody></tbody></table><div id="sotfModsTable-pagination"></div></div></div></details>`;
+                {
+                    // DATA-01: keep the section visible with an explicit empty state
+                    // (same pattern as the ROOM pure_love_wedding block)
+                    const sotfModsTotal = mods.length;
+                    html += `<details class="section-details"><summary>📦 森林之子模组 (${sotfModsTotal}个)</summary><div class="section-content">` +
+                        (sotfModsTotal
+                            ? `<div id="sotfModsTableContainer"><table class="mod-table" id="sotfModsTable"><thead><tr><th>模组名称</th><th>模组中文名</th><th>备注</th></tr></thead><tbody></tbody></table><div id="sotfModsTable-pagination"></div></div>`
+                            : `<div class="empty-tip">暂无内容，后续补充~</div>`) +
+                        `</div></details>`;
                 }
                 if (tutorials.length) {
                     html += `<details class="section-details"><summary>📖 森林之子教程 (${tutorials.length}个)</summary><div class="section-content"><div id="sotfTutorialsTableContainer"><table class="mod-table" id="sotfTutorialsTable"><thead><tr><th>教程名称</th><th>链接</th></tr></thead><tbody></tbody></table><div id="sotfTutorialsTable-pagination"></div></div></div></details>`;
@@ -1938,7 +1741,7 @@
             }
         }
 
-        // ---------- 游戏卡片列表 ----------
+        // ---------- Game card list ----------
         let gamesData = [];
         let currentFilter = '';
 
@@ -1997,7 +1800,7 @@
 
         loadGames();
     </script>
-    <!-- 51.la 网站统计 -->
+    <!-- 51.la site analytics -->
     <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
     <script>if(window.LA&&LA.init){LA.init({id:"3PEh97IIsQ2zJUR2",ck:"3PEh97IIsQ2zJUR2"})}</script></body>
 </html>

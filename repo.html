@@ -4,95 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>仓库 - 千白分享</title>
+    <link rel="stylesheet" href="common.css">
     <style>
-        :root {
-            --sidebar-width: 260px;
-            --nav-offset: 60px;
-            --border-color: #000;
-            --bg-card: #fff;
-            --bg-sidebar: #fff;
-            --text-dark: #2a1a2e;
-            --text-mid: #5a3e4b;
-            --text-light: #bba3ad;
-            --shadow: 4px 4px 0 rgba(0,0,0,0.1);
-            --pink: #f9bddd;
-            --pink-dark: #c44569;
-            --pink-light: #ffcfe2;
-        }
-        @font-face {
-            font-family: 'ZQKNNY';
-            src: url('ZQKNNY-Medium-2.woff2') format('woff2');
-            font-weight: 500; font-style: normal; font-display: swap;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: "Microsoft YaHei UI", "Microsoft YaHei", "SimHei", "黑体", "SimSun", "ZQKNNY", sans-serif;
-            background: url('images/beijin1.jpg') no-repeat center center fixed;
-            background-size: cover;
-            min-height: 100vh;
-            padding-top: var(--nav-offset);
-            color: var(--text-dark);
-        }
-        nav {
-            width: 100%; position: fixed; top: 0; z-index: 999;
-            background: #fff; border-bottom: 2px solid #000;
-        }
-        nav .links {
-            display: flex; flex-wrap: wrap; justify-content: center;
-            list-style: none; padding: 8px 16px; margin: 0; gap: 12px;
-        }
-        nav .links li a {
-            display: inline-block; padding: 8px 32px; border-radius: 32px;
-            border: 1px solid #000; font-size: 14px; font-weight: bold;
-            text-decoration: none; color: #fff;
-            text-shadow: 0 0 3px rgba(0,0,0,0.5); transition: filter 0.2s; cursor: pointer;
-        }
-        nav .links li a:hover { filter: brightness(0.85); }
-        .left-col {
-            position: fixed; left: 20px; top: var(--nav-offset);
-            width: var(--sidebar-width); z-index: 950;
-        }
-        .profile-card {
-            background: var(--bg-sidebar); border: 1px solid var(--border-color);
-            border-radius: 12px; padding: 16px; box-shadow: var(--shadow);
-        }
-        .profile-avatar { text-align: center; margin-bottom: 8px; }
-        .profile-avatar img {
-            width: 64px; height: 64px; border-radius: 50%;
-            object-fit: cover; border: 2px solid var(--border-color);
-        }
-        .profile-name { font-size: 18px; font-weight: bold; text-align: center; }
-        .profile-signature { font-size: 11px; text-align: center; color: var(--text-mid); margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border-color); }
-        .player { margin: 16px 0 12px; text-align: center; }
-        .vinyl {
-            position: relative; width: 80px; height: 80px; margin: 0 auto 8px;
-            display: flex; align-items: center; justify-content: center;
-            background: radial-gradient(circle at 35% 35%, #222, #111);
-            border-radius: 50%; box-shadow: 0 0 0 4px #444, 0 0 0 6px #888;
-        }
-        .vinyl.playing { animation: spin 5s linear infinite; }
-        @keyframes spin { 100% { transform: rotate(360deg); } }
-        .vinyl-center-img {
-            width: 40px; height: 40px; border-radius: 50%;
-            border: 2px solid rgba(255,255,255,0.9); object-fit: cover; background: #fff;
-        }
-        .player-controls { display: flex; justify-content: center; gap: 12px; margin-bottom: 6px; }
-        .player-controls button {
-            background: var(--pink-light); border: 1px solid var(--border-color);
-            border-radius: 50%; width: 32px; height: 32px; font-size: 14px; cursor: pointer; transition: 0.2s;
-        }
-        .player-controls button:hover { background: var(--pink); }
-        .song-title {
-            font-size: 10px; color: var(--text-mid); text-align: center;
-            background: var(--bg-card); padding: 2px 8px; border-radius: 20px;
-            border: 1px solid var(--border-color); display: inline-block;
-            max-width: 180px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-        }
-        .contact-info { margin-top: 16px; text-align: center; font-size: 12px; border-top: 1px dashed var(--border-color); padding-top: 12px; }
-        .contact-info p { margin: 6px 0; }
-        .contact-info a { color: var(--pink-dark); text-decoration: none; }
-        .contact-info a:hover { text-decoration: underline; }
-        .right-col { margin-left: calc(var(--sidebar-width) + 40px); margin-right: 20px; max-width: 1200px; }
         .page-header { margin-bottom: 20px; padding-bottom: 8px; border-bottom: 2px solid var(--border-color); }
         .page-header h2 {
             font-size: 24px; display: inline-block; background: var(--pink-light);
@@ -163,15 +76,18 @@
         }
         .section-details[open] summary::after { transform: rotate(180deg); }
         .section-content { padding: 16px; background: var(--bg-card); border-top: 1px solid var(--border-color); }
-        .changelog-item { border-bottom: 1px dashed #ddd; padding: 12px 0; cursor: pointer; transition: background 0.2s; }
-        .changelog-item:hover { background: rgba(0,0,0,0.02); }
+        .changelog-item { border-bottom: 1px dashed #ddd; padding: 12px 0; transition: background 0.2s; }
+        /* CURSOR-01: pointer only on the clickable summary, not the expanded body */
+        details.changelog-item > summary { cursor: pointer; }
+        div.changelog-item { cursor: pointer; }
+        div.changelog-item:hover, details.changelog-item > summary:hover { background: rgba(0,0,0,0.02); }
         .changelog-item:last-child { border-bottom: none; }
         .changelog-date { font-size: 12px; color: var(--text-light); margin-bottom: 4px; }
         .changelog-title { font-size: 16px; font-weight: bold; color: var(--pink-dark); margin-bottom: 6px; }
         .changelog-body { font-size: 14px; line-height: 1.6; color: var(--text-mid); }
         .changelog-body ul { padding-left: 20px; }
         .changelog-body li { padding: 2px 0; }
-        /* 文章格式 */
+        /* Article format */
         .article-post { max-width: 800px; margin: 0 auto; }
         .article-post .post-header { margin-bottom: 24px; padding-bottom: 16px; border-bottom: 2px solid var(--border-color); }
         .article-post .post-header h1 { font-size: 24px; color: var(--text-dark); margin-bottom: 8px; }
@@ -185,14 +101,17 @@
         .repo-card a {
             display: inline-block; padding: 12px 32px; background: var(--pink);
             border: 1px solid var(--border-color); border-radius: 30px;
-            font-size: 16px; font-weight: bold; color: #fff; text-decoration: none;
+            font-size: 16px; font-weight: bold; color: var(--text-dark); text-decoration: none;
             transition: filter 0.2s;
         }
         .repo-card a:hover { filter: brightness(0.9); }
-        @media (max-width: 800px) { .left-col { display: none; } .right-col { margin-left: 20px; } }
+        @media (max-width: 800px) {
+            .left-col { display: none; }
+            .right-col { margin-left: 20px; }
+        }
         @media (max-width: 768px) { nav .links li a { padding: 6px 20px; font-size: 12px; } }
     </style>
-<script>/* 站点版本标记 + 数据请求不吃缓存 */
+<script>/* Site version marker + cache-busting for data requests */
 (function () {
   var _fetch = window.fetch;
   if (_fetch) {
@@ -204,7 +123,7 @@
   }
   function paint() {
     var st = document.createElement('style');
-    st.textContent = '#siteVersion{position:fixed;right:10px;bottom:8px;z-index:60;font-size:11px;line-height:1.6;color:rgba(0,0,0,.42);background:rgba(255,255,255,.78);border:1px solid rgba(0,0,0,.08);border-radius:10px;padding:1px 8px;pointer-events:none;font-family:inherit}';
+    st.textContent = '#siteVersion{position:fixed;right:10px;bottom:8px;z-index:60;font-size: 12px;line-height:1.6;color:rgba(0,0,0,.42);background:rgba(255,255,255,.78);border:1px solid rgba(0,0,0,.08);border-radius:10px;padding:1px 8px;pointer-events:none;font-family:inherit}';
     document.head.appendChild(st);
     fetch('data/version.json').then(function (r) { return r.json(); }).then(function (v) {
       var d = document.createElement('div');
@@ -245,9 +164,9 @@
                 <div class="song-title" id="songTitle">Morning BGM</div>
             </div>
             <div class="contact-info">
-                <p>📺 B站: <a href="https://space.bilibili.com/498508670?spm_id_from=333.1007.0.0" target="_blank">凌社千白</a></p>
-                <p>🎵 抖音: <a href="https://www.douyin.com/user/self" target="_blank">凌社千白</a></p>
-                <p>📱 快手: <a href="https://www.kuaishou.com/profile/3xcatpzc2ejba82" target="_blank">凌社千白</a></p>
+                <p>📺 B站: <a href="https://space.bilibili.com/498508670?spm_id_from=333.1007.0.0" target="_blank" rel="noopener noreferrer">凌社千白</a></p>
+                <p>🎵 抖音: <a href="https://www.douyin.com/user/self" target="_blank" rel="noopener noreferrer">凌社千白</a></p>
+                <p>📱 快手: <a href="https://www.kuaishou.com/profile/3xcatpzc2ejba82" target="_blank" rel="noopener noreferrer">凌社千白</a></p>
             </div>
         </div>
     </div>
@@ -255,12 +174,12 @@
     <div class="right-col">
         <div class="page-header"><h2>📦 仓库</h2></div>
 
-        <!-- 卡片列表 -->
+        <!-- Card list -->
         <div id="cardsGridView">
             <div class="projects-grid" id="cardsGrid"></div>
         </div>
 
-        <!-- 详情视图 -->
+        <!-- Detail view -->
         <div id="cardDetailView" style="display: none;">
             <div class="detail-view">
                 <button class="back-btn" id="backToGridBtn">← 返回卡片列表</button>
@@ -269,34 +188,10 @@
         </div>
     </div>
 
-    <audio id="audioPlayer" preload="auto"></audio>
+    <audio id="audioPlayer" preload="none"></audio>
+    <script src="player.js"></script>
     <script>
-        const playlist = [
-            { title: "Morning BGM", url: "music/morning.mp3" },
-            { title: "Night BGM", url: "music/night.mp3" }
-        ];
-        let currentTrack = 0;
-        const audio = document.getElementById('audioPlayer');
-        const vinyl = document.getElementById('vinylDisc');
-        const playPauseBtn = document.getElementById('playPauseBtn');
-        const prevBtn = document.getElementById('prevBtn');
-        const nextBtn = document.getElementById('nextBtn');
-        const songTitleSpan = document.getElementById('songTitle');
-        function loadTrack(index) {
-            const track = playlist[index % playlist.length];
-            audio.src = track.url; songTitleSpan.textContent = track.title; audio.load();
-            if (!audio.paused) { audio.play().catch(()=>{}); vinyl.classList.add('playing'); playPauseBtn.textContent = '⏸️'; }
-            else { playPauseBtn.textContent = '▶️'; vinyl.classList.remove('playing'); }
-        }
-        playPauseBtn.addEventListener('click', () => {
-            if (audio.paused) { audio.play().then(() => { vinyl.classList.add('playing'); playPauseBtn.textContent = '⏸️'; }).catch(()=>{}); }
-            else { audio.pause(); vinyl.classList.remove('playing'); playPauseBtn.textContent = '▶️'; }
-        });
-        prevBtn.addEventListener('click', () => { currentTrack = (currentTrack - 1 + playlist.length) % playlist.length; loadTrack(currentTrack); });
-        nextBtn.addEventListener('click', () => { currentTrack = (currentTrack + 1) % playlist.length; loadTrack(currentTrack); });
-        loadTrack(currentTrack);
-
-        // 卡片数据
+        // Card data
         const cards = [
             { id: 'changelog', icon: '📝', name: '更新日志', description: '网站更新记录与改动说明' },
             { id: 'github', icon: '🔗', name: 'GitHub 仓库', description: '网站源码托管，欢迎 Star ⭐' }
@@ -332,13 +227,32 @@
                         detailDiv.innerHTML = '<div class="section-content"><p style="text-align:center;color:var(--text-mid);">暂无更新日志</p></div>';
                         return;
                     }
-                    let listHtml = changelogs.map(item => `
-                        <div class="changelog-item" onclick="window.location.href='${item.externalUrl || 'post.html?id=' + item.id}'">
+                    // TODO(MAINT-01): A-all once main 1/2 content is reconciled — they would inline here too.
+                    // Routing is data-driven: changelog-3 carries "detailRoute": "inline" in data/posts.json.
+                    // changelog-1 / changelog-2 have no detailRoute and keep navigating to the sub-site (fuller articles there).
+                    // NOTE: <details> is not exclusive across items without name="changelog" (or JS).
+                    // If "inline" is ever added to more entries, give every <details> name="changelog".
+                    let listHtml = changelogs.map(item => {
+                        const content = (item.content && item.content.trim()) ? item.content : '';
+                        if (item.detailRoute === 'inline') {
+                            return `
+                        <details class="changelog-item">
+                            <summary>
+                                <span class="changelog-date" style="display:block;">📅 ${item.date}</span>
+                                <span class="changelog-title" style="display:block;">${item.title}</span>
+                                <span class="changelog-body" style="display:block;">${item.summary}</span>
+                            </summary>
+                            ${content ? `<div class="changelog-content changelog-body" style="margin-top:6px;">${content}</div>` : ''}
+                        </details>`;
+                        }
+                        const target = item.externalUrl || ('https://lingsheqianbai.github.io/lingsheqianbai.githubimages.io/post.html?id=' + item.id);
+                        return `
+                        <div class="changelog-item" onclick="window.location.href='${target}'">
                             <div class="changelog-date">📅 ${item.date}</div>
                             <div class="changelog-title">${item.title}</div>
                             <div class="changelog-body">${item.summary}</div>
-                        </div>
-                    `).join('');
+                        </div>`;
+                    }).join('');
                     detailDiv.innerHTML = `<div class="section-content">${listHtml}</div>`;
                 } catch (e) {
                     detailDiv.innerHTML = '<div class="section-content"><p style="text-align:center;color:var(--text-mid);">加载失败</p></div>';
@@ -351,9 +265,9 @@
                             <div class="repo-card">
                                 <p style="font-size:16px; margin-bottom:16px;">网站源码托管在 GitHub，欢迎 Star ⭐</p>
                                 <p style="margin-bottom:8px; font-size:14px; font-weight:bold;">📁 主仓库（全部页面）</p>
-                                <a href="https://github.com/lingsheqianbai/lingsheqianbai.github.io" target="_blank">lingsheqianbai.github.io</a>
+                                <a href="https://github.com/lingsheqianbai/lingsheqianbai.github.io" target="_blank" rel="noopener noreferrer">lingsheqianbai.github.io</a>
                                 <p style="margin:16px 0 8px; font-size:14px; font-weight:bold;">📁 子仓库（帖子站）</p>
-                                <a href="https://github.com/lingsheqianbai/lingsheqianbai.githubimages.io" target="_blank">lingsheqianbai.githubimages.io</a>
+                                <a href="https://github.com/lingsheqianbai/lingsheqianbai.githubimages.io" target="_blank" rel="noopener noreferrer">lingsheqianbai.githubimages.io</a>
                                 <p style="margin-top:6px; font-size:12px; color:var(--text-mid);">子站只负责帖子，其它页面都会跳回主站。</p>
                                 <p style="margin-top:16px; font-size:13px; color:var(--text-mid);">如需反馈问题或建议，请通过左侧联系方式或 GitHub Issues 告知</p>
                             </div>
@@ -367,9 +281,16 @@
             document.getElementById('cardDetailView').style.display = 'none';
         });
 
+        // Deep-link: open a detail view directly when the hash names one
+        if (location.hash === '#changelog') {
+            document.getElementById('cardsGridView').style.display = 'none';
+            document.getElementById('cardDetailView').style.display = 'block';
+            showDetail('changelog');
+        }
+
         renderCards();
     </script>
-    <!-- 51.la 网站统计 -->
+    <!-- 51.la site analytics -->
     <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
     <script>if(window.LA&&LA.init){LA.init({id:"3PEh97IIsQ2zJUR2",ck:"3PEh97IIsQ2zJUR2"})}</script></body>
 </html>

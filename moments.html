@@ -4,190 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>全部动态 - 千白分享</title>
+    <link rel="stylesheet" href="common.css">
     <style>
-        /* ========== 基础风格 ========== */
-        :root {
-            --sidebar-width: 260px;
-            --nav-offset: 60px;
-            --border-color: #000;
-            --bg-card: #fff;
-            --bg-sidebar: #fff;
-            --text-dark: #2a1a2e;
-            --text-mid: #5a3e4b;
-            --text-light: #bba3ad;
-            --shadow: 4px 4px 0 rgba(0,0,0,0.1);
-            --pink: #f9bddd;
-            --pink-dark: #c44569;
-            --pink-light: #ffcfe2;
-        }
-
-        @font-face {
-            font-family: 'ZQKNNY';
-            src: url('ZQKNNY-Medium-2.woff2') format('woff2');
-            font-weight: 500; font-style: normal; font-display: swap;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            font-family: "Microsoft YaHei UI", "Microsoft YaHei", "SimHei", "黑体", "SimSun", "ZQKNNY", sans-serif;
-            background: url('images/beijin1.jpg') no-repeat center center fixed;
-            background-size: cover;
-            min-height: 100vh;
-            padding-top: var(--nav-offset);
-            color: var(--text-dark);
-        }
-
-        /* 导航栏 */
-        nav {
-            width: 100%;
-            position: fixed;
-            top: 0;
-            z-index: 999;
-            background: #fff;
-            border-bottom: 2px solid #000;
-        }
-        nav .links {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            list-style: none;
-            padding: 8px 16px;
-            margin: 0;
-            gap: 12px;
-        }
-        nav .links li a {
-            display: inline-block;
-            padding: 8px 32px;
-            border-radius: 32px;
-            border: 1px solid #000;
-            font-size: 14px;
-            font-weight: bold;
-            text-decoration: none;
-            color: #fff;
-            text-shadow: 0 0 3px rgba(0,0,0,0.5);
-            transition: filter 0.2s;
-            cursor: pointer;
-        }
-        nav .links li a:hover { filter: brightness(0.85); }
-
-        /* 左侧栏 */
-        .left-col {
-            position: fixed;
-            left: 20px;
-            top: var(--nav-offset);
-            width: var(--sidebar-width);
-            z-index: 950;
-        }
-        .profile-card {
-            background: var(--bg-sidebar);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 16px;
-            box-shadow: var(--shadow);
-        }
-        .profile-avatar {
-            text-align: center;
-            margin-bottom: 8px;
-        }
-        .profile-avatar img {
-            width: 64px;
-            height: 64px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid var(--border-color);
-        }
-        .profile-name { font-size: 18px; font-weight: bold; text-align: center; }
-        .profile-signature { font-size: 11px; text-align: center; color: var(--text-mid); margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border-color); }
-
-        /* 播放器 */
-        .player {
-            margin: 16px 0 12px;
-            text-align: center;
-        }
-        .vinyl {
-            position: relative;
-            width: 80px;
-            height: 80px;
-            margin: 0 auto 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: radial-gradient(circle at 35% 35%, #222, #111);
-            border-radius: 50%;
-            box-shadow: 0 0 0 4px #444, 0 0 0 6px #888;
-        }
-        .vinyl.playing {
-            animation: spin 5s linear infinite;
-        }
-        @keyframes spin {
-            100% { transform: rotate(360deg); }
-        }
-        .vinyl-center-img {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            border: 2px solid rgba(255,255,255,0.9);
-            object-fit: cover;
-            background: #fff;
-        }
-        .player-controls {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            margin-bottom: 6px;
-        }
-        .player-controls button {
-            background: var(--pink-light);
-            border: 1px solid var(--border-color);
-            border-radius: 50%;
-            width: 32px;
-            height: 32px;
-            font-size: 14px;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .player-controls button:hover { background: var(--pink); }
-        .song-title {
-            font-size: 10px;
-            color: var(--text-mid);
-            text-align: center;
-            background: var(--bg-card);
-            padding: 2px 8px;
-            border-radius: 20px;
-            border: 1px solid var(--border-color);
-            display: inline-block;
-            max-width: 180px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        /* 联系方式 */
-        .contact-info {
-            margin-top: 16px;
-            text-align: center;
-            font-size: 12px;
-            border-top: 1px dashed var(--border-color);
-            padding-top: 12px;
-        }
-        .contact-info p {
-            margin: 6px 0;
-        }
-        .contact-info a {
-            color: var(--pink-dark);
-            text-decoration: none;
-        }
-        .contact-info a:hover {
-            text-decoration: underline;
-        }
-
-        /* 右侧内容区 */
-        .right-col {
-            margin-left: calc(var(--sidebar-width) + 40px);
-            margin-right: 20px;
-            max-width: 1200px;
-        }
         .page-header {
             margin-bottom: 20px;
             padding-bottom: 8px;
@@ -227,14 +45,14 @@
             border: 1px solid var(--border-color);
         }
         .moment-nickname { font-weight: bold; font-size: 15px; color: var(--text-dark); }
-        .moment-time { font-size: 11px; color: var(--text-mid); }
+        .moment-time { font-size: 12px; color: var(--text-mid); }
         .moment-content { font-size: 14px; line-height: 1.6; margin-bottom: 12px; }
         .moment-images { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
         .moment-images img { max-width: calc(33% - 8px); border-radius: 8px; border: 1px solid var(--border-color); cursor: pointer; transition: transform 0.2s; }
         .moment-images img:hover { transform: scale(1.02); }
         .moment-stats { font-size: 12px; color: var(--text-light); border-top: 1px solid var(--border-color); padding-top: 10px; margin-top: 4px; }
 
-        /* 分页 */
+        /* Pagination */
         .pagination {
             display: flex;
             justify-content: center;
@@ -253,7 +71,7 @@
             transition: 0.2s;
         }
         .pagination button:hover, .pagination .page-number:hover { background: var(--pink-light); }
-        .pagination .page-number.active { background: var(--pink); color: #fff; border-color: var(--pink-dark); }
+        .pagination .page-number.active { background: var(--pink); color: var(--text-dark); border-color: var(--pink-dark); }
 
         @media (max-width: 800px) {
             .left-col { display: none; }
@@ -264,7 +82,7 @@
             nav .links li a { padding: 6px 20px; font-size: 12px; }
         }
     </style>
-<script>/* 站点版本标记 + 数据请求不吃缓存 */
+<script>/* Site version marker + cache-busting for data requests */
 (function () {
   var _fetch = window.fetch;
   if (_fetch) {
@@ -276,7 +94,7 @@
   }
   function paint() {
     var st = document.createElement('style');
-    st.textContent = '#siteVersion{position:fixed;right:10px;bottom:8px;z-index:60;font-size:11px;line-height:1.6;color:rgba(0,0,0,.42);background:rgba(255,255,255,.78);border:1px solid rgba(0,0,0,.08);border-radius:10px;padding:1px 8px;pointer-events:none;font-family:inherit}';
+    st.textContent = '#siteVersion{position:fixed;right:10px;bottom:8px;z-index:60;font-size: 12px;line-height:1.6;color:rgba(0,0,0,.42);background:rgba(255,255,255,.78);border:1px solid rgba(0,0,0,.08);border-radius:10px;padding:1px 8px;pointer-events:none;font-family:inherit}';
     document.head.appendChild(st);
     fetch('data/version.json').then(function (r) { return r.json(); }).then(function (v) {
       var d = document.createElement('div');
@@ -317,11 +135,10 @@
                 <div class="song-title" id="songTitle">Morning BGM</div>
             </div>
             <div class="contact-info">
-                <p>📺 B站: <a href="https://space.bilibili.com/498508670?spm_id_from=333.1007.0.0" target="_blank">凌社千白</a></p>
-                <p>🎵 抖音: <a href="https://www.douyin.com/user/self/search/%E5%87%8C%E7%A4%BE%E5%8D%83%E7%99%BD?aid=1f8c5d62-63e5-44e7-b317-8c4aea394ea7&type=general" target="_blank">凌社千白</a></p>
-                <p>📱 快手: <a href="https://www.kuaishou.com/profile/3xcatpzc2ejba82" target="_blank">凌社千白</a></p>
+                <p>📺 B站: <a href="https://space.bilibili.com/498508670?spm_id_from=333.1007.0.0" target="_blank" rel="noopener noreferrer">凌社千白</a></p>
+                <p>🎵 抖音: <a href="https://www.douyin.com/user/self/search/%E5%87%8C%E7%A4%BE%E5%8D%83%E7%99%BD?aid=1f8c5d62-63e5-44e7-b317-8c4aea394ea7&type=general" target="_blank" rel="noopener noreferrer">凌社千白</a></p>
+                <p>📱 快手: <a href="https://www.kuaishou.com/profile/3xcatpzc2ejba82" target="_blank" rel="noopener noreferrer">凌社千白</a></p>
             </div>
-            <button class="theme-toggle" id="themeToggle" style="display: none;">🌙 黑夜</button>
         </div>
     </div>
 
@@ -331,51 +148,11 @@
         <div id="pagination" class="pagination"></div>
     </div>
 
-    <audio id="audioPlayer" preload="auto"></audio>
+    <audio id="audioPlayer" preload="none"></audio>
 
+    <script src="player.js"></script>
     <script>
-        // 音乐播放器
-        const playlist = [
-            { title: "Morning BGM", url: "music/morning.mp3" },
-            { title: "Night BGM", url: "music/night.mp3" }
-        ];
-        let currentTrack = 0;
-        const audio = document.getElementById('audioPlayer');
-        const vinyl = document.getElementById('vinylDisc');
-        const playPauseBtn = document.getElementById('playPauseBtn');
-        const prevBtn = document.getElementById('prevBtn');
-        const nextBtn = document.getElementById('nextBtn');
-        const songTitleSpan = document.getElementById('songTitle');
-
-        function loadTrack(index) {
-            const track = playlist[index % playlist.length];
-            audio.src = track.url;
-            songTitleSpan.textContent = track.title;
-            audio.load();
-            if (!audio.paused) {
-                audio.play().catch(() => {});
-                vinyl.classList.add('playing');
-                playPauseBtn.textContent = '⏸️';
-            } else {
-                playPauseBtn.textContent = '▶️';
-                vinyl.classList.remove('playing');
-            }
-        }
-
-        playPauseBtn.addEventListener('click', () => {
-            if (audio.paused) {
-                audio.play().then(() => { vinyl.classList.add('playing'); playPauseBtn.textContent = '⏸️'; }).catch(() => {});
-            } else {
-                audio.pause();
-                vinyl.classList.remove('playing');
-                playPauseBtn.textContent = '▶️';
-            }
-        });
-        prevBtn.addEventListener('click', () => { currentTrack = (currentTrack - 1 + playlist.length) % playlist.length; loadTrack(currentTrack); });
-        nextBtn.addEventListener('click', () => { currentTrack = (currentTrack + 1) % playlist.length; loadTrack(currentTrack); });
-        loadTrack(currentTrack);
-
-        // 动态分页
+        // Dynamic pagination
         let allMoments = [];
         let currentPage = 1;
         const PAGE_SIZE = 10;
@@ -469,7 +246,7 @@
 
         loadAllMoments();
     </script>
-    <!-- 51.la 网站统计 -->
+    <!-- 51.la site analytics -->
     <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
     <script>if(window.LA&&LA.init){LA.init({id:"3PEh97IIsQ2zJUR2",ck:"3PEh97IIsQ2zJUR2"})}</script></body>
 </html>
