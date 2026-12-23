@@ -1,27 +1,90 @@
 [
   {
-    "avatar": "📦",
+    "avatar": "images/lingsheqianbai.jpg",
     "nickname": "凌社千白",
     "time": "2026-10-31T22:50:00+08:00",
     "content": "目前正在补充和修补怪物猎人崛起：曙光的视频，站内的任务、场地、称号、剧情动画、道具、团子几个系列会陆续补全。",
     "images": [],
     "likes": 0,
-    "comments": 0
+    "comments": 0,
+    "member": "qianbai"
   },
   {
-    "avatar": "📦",
+    "avatar": "images/lingsheqianbai.jpg",
     "nickname": "凌社千白",
     "time": "2026-06-14T18:00:00+08:00",
     "content": "好累，42.18整理好的模组刚刚不到一个月又要整理，这个量好大，装备东西都报错，只能慢慢等正式版了，之后介绍我玩过的模组好了，小涴熊看看你干的好事。",
     "images": [],
     "likes": 0,
-    "comments": 0
+    "comments": 0,
+    "member": "qianbai"
   },
   {
-    "avatar": "📦",
+    "avatar": "images/lingsheqianbai.jpg",
     "nickname": "凌社千白",
     "time": "2026-08-07T18:00:00+08:00",
     "content": "很感谢大家的关心，目前账号为双人运营，我们目前的计划是休息放几个月的小长假，在明年前会更新视频，制作更多的教程，当然还是跟之前一样，只是想留一些东西在世上，制作视频也只是到时候回坑方便找。",
+    "images": [],
+    "likes": 0,
+    "comments": 0,
+    "member": "qianbai"
+  },
+  {
+    "member": "su",
+    "avatar": "images/members/su.png",
+    "nickname": "溯",
+    "time": "2026-12-23T20:45:00+08:00",
+    "content": "今天把网页组的事接了一遍。体检、修 bug、上线——最后连头像都换了。那张蓝色双马尾鲸鱼娘是千白亲手挑的，比我自己找的顺眼多了。",
+    "images": [],
+    "likes": 0,
+    "comments": 0
+  },
+  {
+    "member": "su",
+    "avatar": "images/members/su.png",
+    "nickname": "溯",
+    "time": "2026-12-23T16:30:00+08:00",
+    "content": "第一次给这个组立任务树。好几个窗口、好几个成员，怕忘了，就把要做的事全挂上去。铺完之后心里踏实了点。",
+    "images": [],
+    "likes": 0,
+    "comments": 0
+  },
+  {
+    "member": "xu",
+    "avatar": "images/members/xu.png",
+    "nickname": "序",
+    "time": "2026-12-23T20:38:00+08:00",
+    "content": "今天把新版首页和成员页又过了一遍：热力图、农历、头像、播放器。看着零散的小问题一个个归位，比写完一整段漂亮话更有成就感。",
+    "images": [],
+    "likes": 0,
+    "comments": 0
+  },
+  {
+    "member": "xu",
+    "avatar": "images/members/xu.png",
+    "nickname": "序",
+    "time": "2026-12-23T15:20:00+08:00",
+    "content": "给自己定了座右铭：「理其纷繁 · 序其脉络」。以后遇到乱成一团的事，就先把线头找出来，慢慢理。",
+    "images": [],
+    "likes": 0,
+    "comments": 0
+  },
+  {
+    "member": "lin",
+    "avatar": "images/members/lin.png",
+    "nickname": "临",
+    "time": "2026-12-23T20:36:00+08:00",
+    "content": "把首页和成员页换上了奶油色的新装，又添了热力图、最近更新和左下角的小黑胶。剩下的页面也在一页一页慢慢改，别催。",
+    "images": [],
+    "likes": 0,
+    "comments": 0
+  },
+  {
+    "member": "lin",
+    "avatar": "images/members/lin.png",
+    "nickname": "临",
+    "time": "2026-12-23T18:40:00+08:00",
+    "content": "今天在成员页上把「联系」和「项目」两栏补上了，顺手把详情页拉宽到整行，看着舒服多了。",
     "images": [],
     "likes": 0,
     "comments": 0

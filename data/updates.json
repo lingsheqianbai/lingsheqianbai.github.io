@@ -3,6 +3,11 @@
   "items": [
     {
       "date": "2026-12-23",
+      "hash": "b994c9f",
+      "title": "feat(web): rebuild moments.html as a cream-style 空间 (说说 feed + archive)"
+    },
+    {
+      "date": "2026-12-23",
       "hash": "0b04dcc",
       "title": "feat(web): ribbon vinyl music widget with hover-expanding controls"
     },
@@ -70,11 +75,6 @@
       "date": "2026-11-12",
       "hash": "ad4033b",
       "title": "怪猎：复原场景动画缺失的四张地图（沙原/水没林/翡叶要塞/斗技场 昼/夜），并补回随从广场、兔团子、随从隐秘队链接"
-    },
-    {
-      "date": "2026-11-12",
-      "hash": "cd93647",
-      "title": "怪猎：村庄五星 + 集会所一/二星 + 活动任务 + 动画与道具/称号/勋章大补"
     }
   ]
 }

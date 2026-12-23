@@ -526,6 +526,7 @@
             border: 1px solid var(--line);
             flex: 0 0 auto;
         }
+        .moment-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
         .moment-info { flex: 1; min-width: 0; }
         .moment-nickname { font-weight: 600; font-size: 15px; color: var(--text); }
         .moment-time { font-family: var(--font-mono); font-size: 11px; color: var(--text-mid); margin-top: 2px; }
@@ -576,7 +577,7 @@
             .vhead h1 { font-size: 28px; }
         }
 
-        /* ---- Moments page: a QQ空间-style space cover + 说说 feed ---- */
+        /* ---- Moments page: a QQ空间-style space cover + 成员说说 feed ---- */
         .space-cover {
             position: relative;
             display: flex;
@@ -591,16 +592,18 @@
             overflow: hidden;
         }
         .sc-id { display: flex; align-items: center; gap: 18px; min-width: 0; }
-        .sc-avatar {
-            width: 72px;
-            height: 72px;
-            flex: 0 0 72px;
+        .sc-avatars { display: flex; align-items: center; flex: 0 0 auto; }
+        .sc-avatars img {
+            width: 52px;
+            height: 52px;
             border-radius: 50%;
-            overflow: hidden;
+            object-fit: cover;
+            border: 2px solid var(--bg-card);
             background: var(--bg);
-            border: 1px solid var(--line);
+            margin-left: -14px;
+            display: block;
         }
-        .sc-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .sc-avatars img:first-child { margin-left: 0; }
         .sc-name h2 {
             margin: 6px 0 4px;
             font-family: var(--font-display);
@@ -649,6 +652,19 @@
         .talk-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
         .talk-who { min-width: 0; }
         .talk-name { font-weight: 600; font-size: 15px; color: var(--text); }
+        .talk-role {
+            display: inline-block;
+            margin-left: 7px;
+            padding: 1px 7px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            font-family: var(--font-body);
+            font-size: 10px;
+            font-weight: 400;
+            color: var(--text-mid);
+            vertical-align: 1px;
+            white-space: nowrap;
+        }
         .talk-time { margin-top: 2px; font-family: var(--font-mono); font-size: 11px; color: var(--text-mid); }
         .talk-content { margin-top: 12px; font-size: 14px; line-height: 1.85; color: var(--text); overflow-wrap: anywhere; }
         .talk-images { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
@@ -696,30 +712,42 @@
             text-transform: uppercase;
             color: var(--text-mid);
         }
-        .side-owner { display: flex; align-items: center; gap: 12px; }
-        .so-avatar {
-            width: 48px;
-            height: 48px;
+        .mf-list { display: flex; flex-direction: column; gap: 2px; margin: -4px 0 10px; }
+        .mf-item {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            width: 100%;
+            padding: 6px 8px;
+            border: 0;
+            border-radius: 6px;
+            background: transparent;
+            font-family: var(--font-body);
+            font-size: 13px;
+            color: var(--text);
+            cursor: pointer;
+            text-align: left;
+            transition: 0.13s;
+        }
+        .mf-item:hover { background: var(--hover); }
+        .mf-item.active { background: var(--primary); color: var(--on-primary); }
+        .mf-item img {
+            width: 24px;
+            height: 24px;
             border-radius: 50%;
-            overflow: hidden;
+            object-fit: cover;
             border: 1px solid var(--line);
             flex: 0 0 auto;
             background: var(--bg);
+            display: block;
         }
-        .so-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .so-name { font-family: var(--font-display); font-size: 19px; font-weight: 600; line-height: 1.2; }
-        .so-role {
-            margin-left: 8px;
-            padding: 1px 8px;
-            border: 1px solid var(--line);
-            border-radius: 999px;
-            font-family: var(--font-body);
-            font-size: 10px;
-            font-weight: 400;
-            color: var(--text-mid);
-            vertical-align: 2px;
-        }
-        .side-sign { margin: 12px 0; color: var(--text-mid); font-size: 13px; line-height: 1.75; }
+        .mf-item.active img { border-color: transparent; }
+        .mf-name { flex: 0 0 auto; }
+        .mf-role { flex: 1 1 auto; min-width: 0; font-size: 10px; color: var(--text-mid); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .mf-item.active .mf-role { color: var(--on-primary); opacity: 0.75; }
+        .mf-n { flex: 0 0 auto; font-family: var(--font-mono); font-size: 11px; color: var(--text-mid); }
+        .mf-item.active .mf-n { color: var(--on-primary); opacity: 0.75; }
+        .mf-add { flex: 1 1 auto; }
         .side-link {
             display: inline-flex;
             align-items: center;
@@ -772,7 +800,8 @@
             .sc-stat { align-items: flex-start; }
         }
         @media (max-width: 640px) {
-            .sc-avatar { width: 56px; height: 56px; flex-basis: 56px; }
+            .sc-avatars img { width: 40px; height: 40px; margin-left: -11px; }
+            .sc-id { gap: 14px; }
             .sc-name h2 { font-size: 24px; }
             .talk { padding: 16px; }
         }
@@ -838,19 +867,25 @@
         <div class="wrap">
           <header class="vhead">
             <div class="headtop"><h1>动态</h1></div>
-            <p class="ledger-eyebrow">MOMENTS · SPACE</p>
+            <p class="ledger-eyebrow">MOMENTS · MEMBERS</p>
           </header>
 
-          <section class="space-cover" aria-label="空间封面">
+          <section class="space-cover" aria-label="成员空间封面">
             <div class="sc-id">
-              <span class="sc-avatar"><img src="images/lingsheqianbai.jpg" alt=""></span>
+              <span class="sc-avatars" aria-hidden="true">
+                <img src="images/lingsheqianbai.jpg" alt="">
+                <img src="images/members/su.png" alt="">
+                <img src="images/members/lin.png" alt="">
+                <img src="images/members/xu.png" alt="">
+              </span>
               <div class="sc-name">
                 <span class="section-index">SPACE · 01</span>
-                <h2>凌社千白的空间</h2>
+                <h2>成员空间</h2>
                 <p>分享 · 记录 · 创造</p>
               </div>
             </div>
             <div class="sc-meta">
+              <span class="sc-stat"><strong id="scMemberCount">4</strong><span>成员</span></span>
               <span class="sc-stat"><strong id="scTalkCount">—</strong><span>说说</span></span>
               <span class="sc-stat"><strong id="scLastWhen">—</strong><span>最近更新</span></span>
             </div>
@@ -865,15 +900,11 @@
               <div id="momentsList"><div class="talk-empty">加载中…</div></div>
             </section>
 
-            <aside class="space-side" aria-label="空间资料">
+            <aside class="space-side" aria-label="成员与归档">
               <section class="side-card">
-                <div class="side-title">SPACE OWNER · 空间主人</div>
-                <div class="side-owner">
-                  <span class="so-avatar"><img src="images/lingsheqianbai.jpg" alt=""></span>
-                  <span class="so-name">凌社千白<span class="so-role">站长</span></span>
-                </div>
-                <p class="side-sign">分享 · 记录 · 创造。日常动态、游戏项目、作品集与各种链接，都收在这几页里。</p>
-                <a class="side-link" href="member.html?id=qianbai">查看名片 <span aria-hidden="true">→</span></a>
+                <div class="side-title">MEMBERS · 成员</div>
+                <div class="mf-list" id="memberFilter"></div>
+                <a class="side-link" href="members.html">全部名片 <span aria-hidden="true">→</span></a>
               </section>
               <section class="side-card">
                 <div class="side-title">ARCHIVE · 归档</div>
@@ -890,14 +921,27 @@
 <audio id="audioPlayer" preload="none"></audio>
 <script src="player.js"></script>
 <script>
-    // 说说 feed + monthly archive (data/moments.json)
+    // 成员说说 feed: filter by member + month (data/moments.json)
     (function () {
         var listEl = document.getElementById('momentsList');
         var arcEl = document.getElementById('archiveList');
+        var mfEl = document.getElementById('memberFilter');
         var countEl = document.getElementById('feedCount');
         var scCount = document.getElementById('scTalkCount');
         var scWhen = document.getElementById('scLastWhen');
+        var scMembers = document.getElementById('scMemberCount');
+
+        var MEMBERS = [
+            { id: 'qianbai', name: '凌社千白', role: '站长', avatar: 'images/lingsheqianbai.jpg' },
+            { id: 'su', name: '溯', role: '看板娘·深海探索少女', avatar: 'images/members/su.png' },
+            { id: 'lin', name: '临', role: '看板娘·教堂圣女', avatar: 'images/members/lin.png' },
+            { id: 'xu', name: '序', role: '看板娘·云端白龙', avatar: 'images/members/xu.png' }
+        ];
+        var byId = {};
+        MEMBERS.forEach(function (m) { byId[m.id] = m; });
+
         var all = [];
+        var member = 'all';
         var month = 'all';
 
         function esc(s) {
@@ -917,6 +961,26 @@
         function monthKey(iso) { var d = parse(iso); return d ? d.getFullYear() + '-' + pad2(d.getMonth() + 1) : 'unknown'; }
         function monthLabel(k) { return k === 'unknown' ? '更早' : k.slice(0, 4) + '年' + Number(k.slice(5, 7)) + '月'; }
         function isImagePath(v) { return typeof v === 'string' && /^[\w./-]+\.(png|jpe?g|gif|webp|svg)$/i.test(v); }
+
+        function ownerOf(m) { return m.member && byId[m.member] ? byId[m.member] : null; }
+        function who(m) {
+            var o = ownerOf(m);
+            return { name: (o && o.name) || m.nickname || '凌社千白', role: o ? o.role : '', avatar: (o && o.avatar) || m.avatar || '📦' };
+        }
+
+        function renderMembers() {
+            var counts = {};
+            all.forEach(function (m) { if (ownerOf(m)) counts[m.member] = (counts[m.member] || 0) + 1; });
+            var html = '<button type="button" class="mf-item' + (member === 'all' ? ' active' : '') + '" data-member="all"><span class="mf-name">全部</span><span class="mf-add"></span><span class="mf-n">' + all.length + '</span></button>';
+            MEMBERS.forEach(function (mm) {
+                html += '<button type="button" class="mf-item' + (member === mm.id ? ' active' : '') + '" data-member="' + mm.id + '">' +
+                    '<img src="' + esc(mm.avatar) + '" alt="" loading="lazy">' +
+                    '<span class="mf-name">' + esc(mm.name) + '</span>' +
+                    '<span class="mf-role">' + esc(mm.role) + '</span>' +
+                    '<span class="mf-n">' + (counts[mm.id] || 0) + '</span></button>';
+            });
+            mfEl.innerHTML = html;
+        }
 
         function renderArchive() {
             var counts = {}, keys = [];
@@ -938,31 +1002,44 @@
         }
 
         function render() {
-            var rows = all.filter(function (m) { return month === 'all' || monthKey(m.time) === month; });
+            var rows = all.filter(function (m) {
+                if (member !== 'all' && !(ownerOf(m) && m.member === member)) return false;
+                if (month !== 'all' && monthKey(m.time) !== month) return false;
+                return true;
+            });
             if (!rows.length) {
-                listEl.innerHTML = '<div class="talk-empty">' + (all.length ? '这个月没有说说' : '暂无说说') + '</div>';
+                listEl.innerHTML = '<div class="talk-empty">' + (all.length ? '没有符合条件的说说' : '暂无说说') + '</div>';
             } else {
                 listEl.innerHTML = rows.map(function (m) {
-                    var av = m.avatar;
-                    var avatar = isImagePath(av)
-                        ? '<img src="' + esc(av) + '" alt="" loading="lazy">'
-                        : esc(av || '📦');
+                    var w = who(m);
+                    var avatar = isImagePath(w.avatar)
+                        ? '<img src="' + esc(w.avatar) + '" alt="" loading="lazy">'
+                        : esc(w.avatar || '📦');
+                    var role = w.role ? '<span class="talk-role">' + esc(w.role) + '</span>' : '';
                     var imgs = (m.images && m.images.length)
                         ? '<div class="talk-images">' + m.images.map(function (src) { return '<img src="' + esc(src) + '" alt="配图" loading="lazy">'; }).join('') + '</div>'
                         : '';
                     return '<article class="talk">' +
                         '<div class="talk-head"><div class="talk-avatar">' + avatar + '</div>' +
-                        '<div class="talk-who"><div class="talk-name">' + esc(m.nickname || '凌社千白') + '</div>' +
+                        '<div class="talk-who"><div class="talk-name">' + esc(w.name) + role + '</div>' +
                         '<div class="talk-time">' + esc(when(m.time)) + '</div></div></div>' +
                         '<div class="talk-content">' + esc(m.content).replace(/\n/g, '<br>') + '</div>' + imgs +
                         '<div class="talk-foot"><span class="talk-act">♡ 赞 ' + (m.likes || 0) + '</span><span class="talk-act">💬 评论 ' + (m.comments || 0) + '</span></div>' +
                         '</article>';
                 }).join('');
             }
-            if (countEl) countEl.textContent = month === 'all' ? rows.length + ' 条' : rows.length + ' / ' + all.length + ' 条';
+            var filtered = member !== 'all' || month !== 'all';
+            if (countEl) countEl.textContent = filtered ? rows.length + ' / ' + all.length + ' 条' : rows.length + ' 条';
+            renderMembers();
             renderArchive();
         }
 
+        mfEl.addEventListener('click', function (e) {
+            var btn = e.target && e.target.closest ? e.target.closest('.mf-item') : null;
+            if (!btn) return;
+            member = btn.getAttribute('data-member') || 'all';
+            render();
+        });
         arcEl.addEventListener('click', function (e) {
             var btn = e.target && e.target.closest ? e.target.closest('.arc-item') : null;
             if (!btn) return;
@@ -983,7 +1060,7 @@
             var t = e.target;
             if (t && t.tagName === 'IMG' && t.parentNode && t.parentNode.className === 'talk-images') {
                 var src = t.getAttribute('src');
-                if (src && !t.closest('.talk-avatar')) openModal(src);
+                if (src) openModal(src);
             }
         });
 
@@ -994,6 +1071,7 @@
                     var ta = parse(a.time), tb = parse(b.time);
                     return (tb ? tb.getTime() : 0) - (ta ? ta.getTime() : 0);
                 });
+                if (scMembers) scMembers.textContent = MEMBERS.length;
                 if (scCount) scCount.textContent = all.length;
                 if (scWhen && all.length) scWhen.textContent = when(all[0].time).split(' ')[0];
                 render();
