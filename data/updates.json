@@ -3,6 +3,11 @@
   "items": [
     {
       "date": "2026-12-23",
+      "hash": "70b9272",
+      "title": "chore(data): refresh checkin.json and updates.json for cc6b49c"
+    },
+    {
+      "date": "2026-12-23",
       "hash": "cc6b49c",
       "title": "feat(web): bring back the notice sheet as a strip between rows"
     },
@@ -70,11 +75,6 @@
       "date": "2026-11-08",
       "hash": "3d27ef7",
       "title": "怪猎：同伴同行补 献身（菲奥莱娜15次）/ 同盟（罗德娜15次）"
-    },
-    {
-      "date": "2026-11-08",
-      "hash": "3b5e1d7",
-      "title": "怪猎：山林武僧升为4★并补链接；百龙夜行补链接；动画补3条链接；新增4★称号卡20个；幻化唐伞补替换技引用"
     }
   ]
 }

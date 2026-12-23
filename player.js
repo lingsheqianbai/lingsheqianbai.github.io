@@ -22,7 +22,7 @@
 
     if (!audio || !vinyl || !playPauseBtn || !prevBtn || !nextBtn || !songTitleSpan) return;
 
-    // Pages whose player sheet is hidden (e.g. the homepage) must not restore or start audio.
+    // Pages whose player lives in a hidden .sheet must not restore or start audio.
     var playerSheet = playPauseBtn.closest ? playPauseBtn.closest('.sheet') : null;
     if (playerSheet && playerSheet.hidden) return;
 
@@ -79,6 +79,10 @@
             playPauseBtn.textContent = ICON_PLAY;
         }
     });
+
+    // Optional ribbon vinyl icon (pages with the new shell): a plain click toggles playback.
+    var vinylBtn = document.getElementById('vinylBtn');
+    if (vinylBtn) vinylBtn.addEventListener('click', function () { playPauseBtn.click(); });
 
     prevBtn.addEventListener('click', function () {
         loadTrack(currentTrack - 1 + playlist.length);

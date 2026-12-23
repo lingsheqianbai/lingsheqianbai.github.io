@@ -121,6 +121,35 @@
         .rbtn:hover .tip { opacity: 1; }
         .spacer { flex: 1; }
 
+        /* Ribbon music widget: a small vinyl button; hover opens the controls */
+        .rbgm { position: relative; margin-top: 2px; }
+        .rbgm-btn { padding: 0; background: transparent; border: 0; font: inherit; }
+        .vinyl.vinyl-mini { width: 30px; height: 30px; margin: 0; box-shadow: 0 0 0 2px var(--hover), 0 0 0 3px var(--line); }
+        .vinyl.vinyl-mini .vinyl-center-img { width: 16px; height: 16px; border-width: 1px; }
+        .rbgm-pop {
+            position: absolute;
+            left: calc(100% + 8px);
+            bottom: -2px;
+            width: 214px;
+            padding: 12px 14px 14px;
+            background: var(--bg-card);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            box-shadow: 0 10px 28px rgba(24, 24, 24, 0.10);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateX(-6px);
+            transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s;
+            z-index: 70;
+        }
+        .rbgm-pop::before { content: ""; position: absolute; left: -10px; top: 0; bottom: 0; width: 10px; }
+        .rbgm:hover .rbgm-pop, .rbgm:has(:focus-visible) .rbgm-pop { opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(0); }
+        .rbgm-head { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-bottom: 10px; }
+        .rbgm-kicker { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; color: var(--text-mid); }
+        .rbgm .song-title { max-width: 100%; }
+        .rbgm .player-controls { justify-content: flex-start; margin-bottom: 0; }
+
         .main { flex: 1; min-width: 0; display: flex; }
         .view { flex: 1; overflow: auto; padding: 26px 34px 44px; }
         .wrap { width: 100%; max-width: 1520px; margin: 0 auto; }
@@ -672,6 +701,22 @@
       <div class="spacer"></div>
       <a class="rbtn active" href="members.html" aria-current="page" aria-label="成员"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="tip">成员</span></a>
       <a class="rbtn" href="repo.html" aria-label="仓库"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg><span class="tip">仓库</span></a>
+      <div class="rbgm" id="ribbonPlayer">
+        <button type="button" class="rbtn rbgm-btn" id="vinylBtn" aria-label="播放或暂停背景音乐">
+          <span class="vinyl vinyl-mini" id="vinylDisc"><img src="images/yonri.jpg" alt="" class="vinyl-center-img"></span>
+        </button>
+        <div class="rbgm-pop" role="group" aria-label="背景音乐播放器">
+          <div class="rbgm-head">
+            <span class="rbgm-kicker">NOW PLAYING</span>
+            <span class="song-title" id="songTitle">—</span>
+          </div>
+          <div class="player-controls">
+            <button type="button" id="prevBtn" aria-label="上一曲">⏮</button>
+            <button type="button" id="playPauseBtn" aria-label="播放或暂停">▶️</button>
+            <button type="button" id="nextBtn" aria-label="下一曲">⏭</button>
+          </div>
+        </div>
+      </div>
     </aside>
     <div class="main">
       <div class="view">
@@ -747,6 +792,9 @@
     </div>
   </div>
 </div>
+
+<audio id="audioPlayer" preload="none"></audio>
+<script src="player.js"></script>
 <!-- 51.la site analytics -->
     <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
     <script>if(window.LA&&LA.init){LA.init({id:"3PEh97IIsQ2zJUR2",ck:"3PEh97IIsQ2zJUR2"})}</script></body>
