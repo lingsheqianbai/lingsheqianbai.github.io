@@ -28,6 +28,7 @@
             --active: #868584;
             --track: #E6E5E3;
             --bookmark: #3A3A3A;
+            --hourglass: #8A8F87;
             --shadow: none;
             --font-display: "Songti SC", "STSong", "SimSun", Georgia, serif;
             --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
@@ -217,13 +218,13 @@
         .hourglass.flipped .hg-rot { transform: rotate(180deg); }
         .hg-bar { fill: var(--ink); }
         .hg-glass { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-        .hg-sand { fill: var(--bookmark); transform-box: fill-box; transform-origin: 50% 100%; }
+        .hg-sand { fill: var(--hourglass); transform-box: fill-box; transform-origin: 50% 100%; }
         .hourglass.flipped .hg-sand { transform-origin: 50% 0%; }
         .hg-sand.sand-a { animation: hgShrink 30s linear infinite; }
         .hg-sand.sand-b { animation: hgGrow 30s linear infinite; }
         .hourglass.flipped .hg-sand.sand-a { animation-name: hgGrow; }
         .hourglass.flipped .hg-sand.sand-b { animation-name: hgShrink; }
-        .hg-stream { fill: var(--bookmark); animation: hgStream 30s linear infinite; }
+        .hg-stream { fill: var(--hourglass); animation: hgStream 30s linear infinite; }
         @keyframes hgShrink { from { transform: scaleY(1); } to { transform: scaleY(0); } }
         @keyframes hgGrow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
         @keyframes hgStream { 0% { opacity: 0; } 6% { opacity: 1; } 88% { opacity: 1; } 100% { opacity: 0; } }
@@ -262,8 +263,8 @@
 
         /* ---- Check-in heatmap ---- */
         .heatmap-sheet { --hm-cell: 12px; --hm-gap: 3px; }
-        @media (min-width: 1101px) and (max-width: 1419px) {
-            .heatmap-sheet { --hm-cell: clamp(9px, calc(100vw / 79.5 - 4.8px), 12px); --hm-gap: 2px; }
+        @media (min-width: 1101px) and (max-width: 1429px) {
+            .heatmap-sheet { --hm-cell: clamp(8.5px, calc(100vw / 80 - 5px), 12px); --hm-gap: 2px; }
         }
         .heatmap-wrap { margin-top: 14px; overflow-x: auto; padding-bottom: 2px; }
         .hm-body { display: flex; gap: 6px; align-items: flex-start; min-width: max-content; }
@@ -288,8 +289,7 @@
             gap: 16px;
             margin-top: 16px;
         }
-        .bento > .moments-sheet { grid-column: span 3; }
-        .bento > .heatmap-sheet { grid-column: span 2; }
+        .bento > .heatmap-sheet, .bento > .updates-sheet { grid-column: span 2; }
         .sheet {
             min-width: 0;
             padding: 20px;
@@ -512,9 +512,18 @@
         }
         .moments-more a:hover { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
 
+        /* Updates sheet */
+        .updates-list { margin-top: 10px; }
+        .update-item { display: flex; align-items: baseline; gap: 14px; padding: 9px 0; border-top: 1px solid var(--rule-soft); }
+        .update-item:first-child { border-top: 0; padding-top: 4px; }
+        .update-date { flex: 0 0 auto; font-family: var(--font-mono); font-size: 11px; color: var(--text-mid); letter-spacing: 0.02em; }
+        .update-title { flex: 1 1 auto; min-width: 0; font-size: 13px; line-height: 1.6; color: var(--text); overflow-wrap: anywhere; }
+        .update-hash { flex: 0 0 auto; font-family: var(--font-mono); font-size: 10px; color: var(--text-light); }
+        .updates-empty { padding: 12px 0; color: var(--text-light); font-size: 13px; }
+
         @media (max-width: 1100px) {
             .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .bento > .moments-sheet, .bento > .notice-sheet, .bento > .heatmap-sheet, .bento > .calendar-sheet { grid-column: span 2; }
+            .bento > .moments-sheet, .bento > .notice-sheet, .bento > .heatmap-sheet, .bento > .calendar-sheet, .bento > .updates-sheet { grid-column: span 2; }
         }
         @media (max-width: 640px) {
             .view { padding: 18px 14px 30px; }
@@ -525,7 +534,8 @@
             .sheet { padding: 16px; }
             .statgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
             .bento { grid-template-columns: 1fr; }
-            .bento > .moments-sheet, .bento > .notice-sheet, .bento > .heatmap-sheet, .bento > .calendar-sheet { grid-column: auto; }
+            .bento > .moments-sheet, .bento > .notice-sheet, .bento > .heatmap-sheet, .bento > .calendar-sheet, .bento > .updates-sheet { grid-column: auto; }
+            .update-hash { display: none; }
             .overview-lead { grid-template-columns: 1fr; gap: 16px; }
             .lead-total { min-width: 0; padding: 13px 0 0; border-left: 0; border-top: 1px solid var(--line); justify-content: space-between; }
             .vhead h1 { font-size: 28px; }
@@ -657,6 +667,11 @@
               <div class="days-grid" id="compactCalendarGrid"></div>
             </section>
 
+            <section class="sheet updates-sheet" aria-label="最近更新">
+              <div class="sheet-head"><div><span class="section-index">C · UPDATES</span><h3>最近更新</h3></div><span class="sheet-note" id="updatesNote">GIT LOG</span></div>
+              <div class="updates-list" id="updatesList"></div>
+            </section>
+
             <section class="sheet notice-sheet" aria-label="公告栏" hidden>
               <div class="sheet-head"><div><span class="section-index">C · NOTICE</span><h3>公告栏</h3></div><span class="sheet-note">NOTICE</span></div>
               <div class="notice-list">
@@ -666,8 +681,8 @@
               </div>
             </section>
 
-            <section class="sheet moments-sheet" aria-label="最近动态" hidden>
-              <div class="sheet-head"><div><span class="section-index">D · RECENT MOMENTS</span><h3>最近动态</h3></div><a class="sheet-note" href="moments.html">查看全部 →</a></div>
+            <section class="sheet moments-sheet" aria-label="最近动态">
+              <div class="sheet-head"><div><span class="section-index">D · MOMENTS</span><h3>最近动态</h3></div><a class="sheet-note" href="moments.html">查看全部 →</a></div>
               <div id="momentsContainer"></div>
             </section>
           </div>
@@ -953,6 +968,22 @@
     (function () {
         var ms = document.querySelector('.moments-sheet');
         if (!ms || !ms.hidden) loadMoments();
+    })();
+
+    // Recent updates: latest commits from data/updates.json (generated from git log)
+    (function () {
+        var list = document.getElementById('updatesList');
+        if (!list) return;
+        function esc(str) { return String(str == null ? '' : str).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+        fetch('data/updates.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+            var items = d && Array.isArray(d.items) ? d.items : [];
+            if (!items.length) { list.innerHTML = '<div class="updates-empty">暂无更新</div>'; return; }
+            var note = document.getElementById('updatesNote');
+            if (note) note.textContent = '最近 ' + items.length + ' 条';
+            list.innerHTML = items.map(function (it) {
+                return '<div class="update-item"><span class="update-date">' + esc(it.date) + '</span><span class="update-title">' + esc(it.title) + '</span><span class="update-hash">' + esc(it.hash) + '</span></div>';
+            }).join('');
+        }).catch(function () {});
     })();
 </script>
 <!-- 51.la site analytics -->

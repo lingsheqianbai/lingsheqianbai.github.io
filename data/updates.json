@@ -1,0 +1,80 @@
+{
+  "updated": "2026-12-23",
+  "items": [
+    {
+      "date": "2026-12-23",
+      "hash": "2e69533",
+      "title": "fix(web): review fixes for 0ed266e (heatmap fit, hidden sections, version)"
+    },
+    {
+      "date": "2026-12-23",
+      "hash": "0ed266e",
+      "title": "feat(web): member 项目/bio/tags, homepage check-in heatmap + holidays"
+    },
+    {
+      "date": "2026-12-23",
+      "hash": "0e1b20d",
+      "title": "fix(web): widen member detail sheet + add contact links"
+    },
+    {
+      "date": "2026-12-23",
+      "hash": "6e40f7c",
+      "title": "feat(web): cream-redesign homepage v2 + members pages"
+    },
+    {
+      "date": "2026-12-13",
+      "hash": "6301381",
+      "title": "fix(player): guard vinylDisc before touching it"
+    },
+    {
+      "date": "2026-12-13",
+      "hash": "b46c682",
+      "title": "fix(web): resolve 20 audit findings and cut page weight by 32%"
+    },
+    {
+      "date": "2026-11-13",
+      "hash": "2b73ca3",
+      "title": "ROOM：结局说明改为「纯爱结局默认」，并注明其他结局待补"
+    },
+    {
+      "date": "2026-11-13",
+      "hash": "6821ac9",
+      "title": "ROOM：结局改名「一切归于黑暗」和「幸福的形式」，并在结局收集卡说明判定机制"
+    },
+    {
+      "date": "2026-11-12",
+      "hash": "8703118",
+      "title": "怪猎称号补 5★ 卡；ROOM 拆分纯爱线/纯白婚礼/结局收集"
+    },
+    {
+      "date": "2026-11-12",
+      "hash": "ad4033b",
+      "title": "怪猎：复原场景动画缺失的四张地图（沙原/水没林/翡叶要塞/斗技场 昼/夜），并补回随从广场、兔团子、随从隐秘队链接"
+    },
+    {
+      "date": "2026-11-12",
+      "hash": "cd93647",
+      "title": "怪猎：村庄五星 + 集会所一/二星 + 活动任务 + 动画与道具/称号/勋章大补"
+    },
+    {
+      "date": "2026-11-08",
+      "hash": "3d27ef7",
+      "title": "怪猎：同伴同行补 献身（菲奥莱娜15次）/ 同盟（罗德娜15次）"
+    },
+    {
+      "date": "2026-11-08",
+      "hash": "3b5e1d7",
+      "title": "怪猎：山林武僧升为4★并补链接；百龙夜行补链接；动画补3条链接；新增4★称号卡20个；幻化唐伞补替换技引用"
+    },
+    {
+      "date": "2026-11-06",
+      "hash": "e66e1b9",
+      "title": "怪猎：兔团子从团子系列移到剧情动画 › 场景任务 · 首次进入"
+    },
+    {
+      "date": "2026-11-06",
+      "hash": "0ffff30",
+      "title": "怪猎：沙漠中→沙原中；轻弩炮扇旋移动定位第4；医生孤独的毒研究去掉精选"
+    }
+  ]
+}
