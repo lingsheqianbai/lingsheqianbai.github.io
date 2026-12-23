@@ -2169,7 +2169,14 @@
                         target = [...document.querySelectorAll('.mhr-sections [data-typename]')].find(el => el.dataset.typename === name);
                     }
                     if (!target) { alert('没有找到：' + name); return; }
-                    const sec = target.closest('.mhr-sec'); if (sec) sec.classList.add('open');
+                    const sec = target.closest('.mhr-sec');
+                    if (sec) {
+                        if (typeof window.__subActivateMhr === 'function' && sec.dataset.si !== undefined) {
+                            window.__subActivateMhr(parseInt(sec.dataset.si, 10));
+                        } else {
+                            sec.classList.add('open');
+                        }
+                    }
                     const type = target.closest('.mhr-type'); if (type) type.classList.add('open');
                     const grp = target.closest('.mhr-star-group'); if (grp) grp.classList.add('open');
                     setTimeout(() => {
@@ -2459,6 +2466,7 @@
                     tabs.querySelectorAll('.sub-tab').forEach(function (b, j) { b.classList.toggle('is-on', j === i); b.setAttribute('aria-selected', j === i ? 'true' : 'false'); });
                 };
                 tabs.querySelectorAll('.sub-tab').forEach(function (b) { b.addEventListener('click', function () { activate(parseInt(b.dataset.i, 10)); }); });
+                window.__subActivateMhr = activate;
                 activate(0);
             } else {
                 var dets = Array.prototype.slice.call(document.querySelectorAll('#detailContent > details.section-details'));

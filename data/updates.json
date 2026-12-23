@@ -3,6 +3,11 @@
   "items": [
     {
       "date": "2026-12-23",
+      "hash": "7350c15",
+      "title": "feat(web): rebuild project hub as genre filters + 11 subsite-style pages"
+    },
+    {
+      "date": "2026-12-23",
       "hash": "7dc321e",
       "title": "feat(web): rebuild projects.html in the cream v2 shell"
     },
@@ -70,11 +75,6 @@
       "date": "2026-12-13",
       "hash": "b46c682",
       "title": "fix(web): resolve 20 audit findings and cut page weight by 32%"
-    },
-    {
-      "date": "2026-11-13",
-      "hash": "2b73ca3",
-      "title": "ROOM：结局说明改为「纯爱结局默认」，并注明其他结局待补"
     }
   ]
 }

@@ -1221,7 +1221,7 @@
               </div>
               <div class="hstats" aria-label="项目统计">
                 <div class="hstats-main"><b>11</b><span>个项目<br>FILES</span></div>
-                <div class="hstats-side"><div><b>3</b><span>专题</span></div><div><b>8</b><span>单页</span></div><div><b>1,890</b><span>条内容</span></div></div>
+                <div class="hstats-side"><div><b>3</b><span>专题</span></div><div><b>8</b><span>单页</span></div><div><b>1,999</b><span>条内容</span></div></div>
               </div>
             </div>
           </header>
@@ -2189,7 +2189,14 @@
                         target = [...document.querySelectorAll('.mhr-sections [data-typename]')].find(el => el.dataset.typename === name);
                     }
                     if (!target) { alert('没有找到：' + name); return; }
-                    const sec = target.closest('.mhr-sec'); if (sec) sec.classList.add('open');
+                    const sec = target.closest('.mhr-sec');
+                    if (sec) {
+                        if (typeof window.__subActivateMhr === 'function' && sec.dataset.si !== undefined) {
+                            window.__subActivateMhr(parseInt(sec.dataset.si, 10));
+                        } else {
+                            sec.classList.add('open');
+                        }
+                    }
                     const type = target.closest('.mhr-type'); if (type) type.classList.add('open');
                     const grp = target.closest('.mhr-star-group'); if (grp) grp.classList.add('open');
                     setTimeout(() => {
