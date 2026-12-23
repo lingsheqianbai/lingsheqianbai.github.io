@@ -145,6 +145,9 @@
         }
         .rbgm-pop::before { content: ""; position: absolute; left: -10px; top: 0; bottom: 0; width: 10px; }
         .rbgm:hover .rbgm-pop, .rbgm:has(:focus-visible) .rbgm-pop { opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(0); }
+        @media (hover: none) {
+            .rbgm:focus-within .rbgm-pop { opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(0); }
+        }
         .rbgm-head { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-bottom: 10px; }
         .rbgm-kicker { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; color: var(--text-mid); }
         .rbgm .song-title { max-width: 100%; }
@@ -675,17 +678,6 @@
             cursor: zoom-in;
             display: block;
         }
-        .talk-foot {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-            margin-top: 14px;
-            padding-top: 10px;
-            border-top: 1px solid var(--rule-soft);
-            color: var(--text-mid);
-            font-size: 12px;
-        }
-        .talk-act { display: inline-flex; align-items: center; gap: 5px; }
         .talk-empty {
             padding: 26px 20px;
             text-align: center;
@@ -1024,7 +1016,6 @@
                         '<div class="talk-who"><div class="talk-name">' + esc(w.name) + role + '</div>' +
                         '<div class="talk-time">' + esc(when(m.time)) + '</div></div></div>' +
                         '<div class="talk-content">' + esc(m.content).replace(/\n/g, '<br>') + '</div>' + imgs +
-                        '<div class="talk-foot"><span class="talk-act">♡ 赞 ' + (m.likes || 0) + '</span><span class="talk-act">💬 评论 ' + (m.comments || 0) + '</span></div>' +
                         '</article>';
                 }).join('');
             }
