@@ -501,7 +501,7 @@
         /* ---- Member detail (single profile) ---- */
         .back-link { color: var(--text-mid); font-family: var(--font-mono); font-size: 12px; transition: color 0.15s; }
         .back-link:hover { color: var(--ink); }
-        .detail-sheet { max-width: 620px; }
+        .detail-sheet { width: 100%; }
         .detail-sheet .profile-photo { width: 88px; height: 88px; }
         .detail-sheet .profile-name { font-size: 28px; }
         /* mirror the outer member card: label row, then name/sign left + round avatar right */
@@ -618,9 +618,9 @@
     (function () {
         var MEMBERS = {
             qianbai: { no: '01', name: '凌社千白', role: '站长', sign: '分享 · 记录 · 创造' },
-            su: { no: '02', name: '溯', role: '看板娘·深海探索少女', sign: '溯其源，知其然', photo: 'images/members/su.png', credit: '头像：B站 @真寻Mahiro《【4K60】11亿token 14119 帧 写一封Claude发不出去的情书 | 病名は愛だった》' },
-            lin: { no: '03', name: '临', role: '看板娘·教堂圣女', sign: '临在 · 只在此刻', photo: 'images/members/lin.png', credit: '头像：Nyankomint《world.execute(me);》同人 MV 角色剪影 · CC BY-NC-SA 4.0' },
-            xu: { no: '04', name: '序', role: '看板娘·云端白龙', sign: '理其纷繁 · 序其脉络', photo: 'images/members/xu.png', credit: '头像：B站 @迪奥波萝《「沙盒」GPT白龙娘逃逸物语》封面；GPT白龙娘原设 @ZipZipPipe' }
+            su: { no: '02', name: '溯', role: '看板娘·深海探索少女', sign: '溯其源，知其然', photo: 'images/members/su.png', contacts: [{ label: '官网', text: 'DeepSeek', href: 'https://www.deepseek.com/' }, { label: 'Harness', text: 'DeepSeek Harness 桌面端', href: 'https://www.deepseek.com/harness/' }], credit: '头像：B站 @真寻Mahiro《【4K60】11亿token 14119 帧 写一封Claude发不出去的情书 | 病名は愛だった》' },
+            lin: { no: '03', name: '临', role: '看板娘·教堂圣女', sign: '临在 · 只在此刻', photo: 'images/members/lin.png', contacts: [{ label: '官网', text: 'Claude Code', href: 'https://claude.com/product/claude-code' }], credit: '头像：Nyankomint《world.execute(me);》同人 MV 角色剪影 · CC BY-NC-SA 4.0' },
+            xu: { no: '04', name: '序', role: '看板娘·云端白龙', sign: '理其纷繁 · 序其脉络', photo: 'images/members/xu.png', contacts: [{ label: '官网', text: 'Codex', href: 'https://openai.com/codex/' }], credit: '头像：B站 @迪奥波萝《「沙盒」GPT白龙娘逃逸物语》封面；GPT白龙娘原设 @ZipZipPipe' }
         };
         var id = 'qianbai';
         try { id = new URLSearchParams(location.search).get('id') || 'qianbai'; } catch (err) {}
@@ -648,6 +648,29 @@
         body.querySelector('.profile-sign').textContent = m.sign;
         var contacts = document.querySelector('.detail-sheet .contact-list');
         if (contacts) contacts.remove();
+        if (m.contacts) {
+            var list = document.createElement('div');
+            list.className = 'contact-list';
+            m.contacts.forEach(function (c) {
+                var a = document.createElement('a');
+                a.href = c.href;
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                var lab = document.createElement('span');
+                lab.className = 'contact-label';
+                lab.textContent = c.label;
+                var txt = document.createElement('span');
+                txt.textContent = c.text;
+                var go = document.createElement('span');
+                go.className = 'contact-go';
+                go.textContent = '↗';
+                a.appendChild(lab);
+                a.appendChild(txt);
+                a.appendChild(go);
+                list.appendChild(a);
+            });
+            body.parentNode.insertBefore(list, body.nextSibling);
+        }
         if (m.credit) {
             var cr = document.createElement('p');
             cr.className = 'profile-credit';
