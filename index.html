@@ -290,6 +290,7 @@
             margin-top: 16px;
         }
         .bento > .heatmap-sheet, .bento > .updates-sheet { grid-column: span 2; }
+        .bento > .notice-sheet { grid-column: span 3; }
         .sheet {
             min-width: 0;
             padding: 20px;
@@ -463,16 +464,21 @@
         .calendar-day.today { background: var(--primary); color: var(--on-primary); font-weight: 700; }
         .calendar-day.today .cal-sub { color: var(--on-primary); opacity: 0.72; }
 
-        /* Notice sheet */
-        .notice-list { margin-top: 12px; }
+        /* Notice sheet: a three-up strip on wide screens, stacked below 900px */
+        .notice-list { margin-top: 12px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
         .notice-list p {
-            padding: 10px 0;
-            border-top: 1px solid var(--rule-soft);
+            padding: 0 22px;
+            border-left: 1px solid var(--rule-soft);
             color: var(--text-mid);
             font-size: 13px;
             line-height: 1.8;
         }
-        .notice-list p:first-child { border-top: 0; padding-top: 0; }
+        .notice-list p:first-child { padding-left: 0; border-left: 0; }
+        @media (max-width: 900px) {
+            .notice-list { grid-template-columns: 1fr; }
+            .notice-list p { padding: 10px 0; border-left: 0; border-top: 1px solid var(--rule-soft); }
+            .notice-list p:first-child { border-top: 0; padding-top: 0; }
+        }
 
         /* Moments sheet */
         #momentsContainer { margin-top: 10px; }
@@ -667,12 +673,7 @@
               <div class="days-grid" id="compactCalendarGrid"></div>
             </section>
 
-            <section class="sheet updates-sheet" aria-label="最近更新">
-              <div class="sheet-head"><div><span class="section-index">C · UPDATES</span><h3>最近更新</h3></div><span class="sheet-note" id="updatesNote">GIT LOG</span></div>
-              <div class="updates-list" id="updatesList"></div>
-            </section>
-
-            <section class="sheet notice-sheet" aria-label="公告栏" hidden>
+            <section class="sheet notice-sheet" aria-label="公告栏">
               <div class="sheet-head"><div><span class="section-index">C · NOTICE</span><h3>公告栏</h3></div><span class="sheet-note">NOTICE</span></div>
               <div class="notice-list">
                 <p>✨ 网站持续更新中~</p>
@@ -681,8 +682,14 @@
               </div>
             </section>
 
+            <section class="sheet updates-sheet" aria-label="最近更新">
+              <div class="sheet-head"><div><span class="section-index">D · UPDATES</span><h3>最近更新</h3></div><span class="sheet-note" id="updatesNote">GIT LOG</span></div>
+              <div class="updates-list" id="updatesList"></div>
+            </section>
+
+
             <section class="sheet moments-sheet" aria-label="最近动态">
-              <div class="sheet-head"><div><span class="section-index">D · MOMENTS</span><h3>最近动态</h3></div><a class="sheet-note" href="moments.html">查看全部 →</a></div>
+              <div class="sheet-head"><div><span class="section-index">E · MOMENTS</span><h3>最近动态</h3></div><a class="sheet-note" href="moments.html">查看全部 →</a></div>
               <div id="momentsContainer"></div>
             </section>
           </div>

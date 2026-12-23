@@ -3,6 +3,11 @@
   "items": [
     {
       "date": "2026-12-23",
+      "hash": "8d1e909",
+      "title": "feat(web): homepage 最近更新 + 最近动态 row, lighter hourglass sand"
+    },
+    {
+      "date": "2026-12-23",
       "hash": "2e69533",
       "title": "fix(web): review fixes for 0ed266e (heatmap fit, hidden sections, version)"
     },
@@ -70,11 +75,6 @@
       "date": "2026-11-06",
       "hash": "e66e1b9",
       "title": "怪猎：兔团子从团子系列移到剧情动画 › 场景任务 · 首次进入"
-    },
-    {
-      "date": "2026-11-06",
-      "hash": "0ffff30",
-      "title": "怪猎：沙漠中→沙原中；轻弩炮扇旋移动定位第4；医生孤独的毒研究去掉精选"
     }
   ]
 }
