@@ -261,14 +261,18 @@
         [hidden] { display: none !important; }
 
         /* ---- Check-in heatmap ---- */
+        .heatmap-sheet { --hm-cell: 12px; --hm-gap: 3px; }
+        @media (min-width: 1101px) and (max-width: 1419px) {
+            .heatmap-sheet { --hm-cell: clamp(9px, calc(100vw / 79.5 - 4.8px), 12px); --hm-gap: 2px; }
+        }
         .heatmap-wrap { margin-top: 14px; overflow-x: auto; padding-bottom: 2px; }
         .hm-body { display: flex; gap: 6px; align-items: flex-start; min-width: max-content; }
-        .hm-days { display: grid; grid-template-rows: repeat(7, 12px); gap: 3px; width: 14px; flex: 0 0 14px; margin-top: 18px; color: var(--text-light); font-family: var(--font-mono); font-size: 9px; line-height: 12px; text-align: right; }
+        .hm-days { display: grid; grid-template-rows: repeat(7, var(--hm-cell)); gap: var(--hm-gap); width: 14px; flex: 0 0 14px; margin-top: 18px; color: var(--text-light); font-family: var(--font-mono); font-size: 9px; line-height: var(--hm-cell); text-align: right; }
         .hm-main { min-width: max-content; }
-        .hm-months { display: flex; gap: 3px; height: 15px; margin-bottom: 3px; color: var(--text-mid); font-family: var(--font-mono); font-size: 10px; }
-        .hm-months span { flex: 0 0 12px; width: 12px; white-space: nowrap; }
-        .heatmap-grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 12px); gap: 3px; min-width: max-content; }
-        .hm-cell { width: 12px; height: 12px; border-radius: 2px; background: var(--rule-soft); }
+        .hm-months { display: flex; gap: var(--hm-gap); height: 15px; margin-bottom: 3px; color: var(--text-mid); font-family: var(--font-mono); font-size: 10px; }
+        .hm-months span { flex: 0 0 var(--hm-cell); width: var(--hm-cell); white-space: nowrap; }
+        .heatmap-grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, var(--hm-cell)); gap: var(--hm-gap); min-width: max-content; }
+        .hm-cell { width: var(--hm-cell); height: var(--hm-cell); border-radius: 2px; background: var(--rule-soft); }
         .hm-cell.l1 { background: #E2E2E2; }
         .hm-cell.l2 { background: #D4D4D4; }
         .hm-cell.l3 { background: #C6C6C6; }
@@ -629,7 +633,7 @@
             </section>
 
             <section class="sheet heatmap-sheet" aria-label="打卡热力图">
-              <div class="sheet-head"><div><span class="section-index">A · CHECK-IN</span><h3>打卡</h3></div><span class="sheet-note">52 WEEKS</span></div>
+              <div class="sheet-head"><div><span class="section-index">A · CHECK-IN</span><h3>打卡</h3></div><span class="sheet-note">53 WEEKS</span></div>
               <div class="heatmap-wrap">
                 <div class="hm-body">
                   <div class="hm-days" aria-hidden="true"><span></span><span>一</span><span></span><span>三</span><span></span><span>五</span><span></span></div>
@@ -698,21 +702,26 @@
         if (!hg) return;
         var HALF = 30000;
         var sands = hg.querySelectorAll('.hg-sand, .hg-stream');
+        var timer = null;
         function phase() { return Date.now() % HALF; }
         function align() {
             var off = phase() / 1000;
             for (var i = 0; i < sands.length; i++) sands[i].style.animationDelay = (-off) + 's';
         }
-        align();
-        function schedule() {
-            setTimeout(function () {
-                hg.classList.toggle('flipped');
-                align();
-                schedule();
-            }, HALF - phase() + 20);
+        function sync() {
+            var want = (Math.floor(Date.now() / HALF) & 1) === 1;
+            if (hg.classList.contains('flipped') !== want) hg.classList.toggle('flipped', want);
+            align();
         }
+        function schedule() {
+            clearTimeout(timer);
+            timer = setTimeout(function () { sync(); schedule(); }, HALF - phase() + 20);
+        }
+        sync();
         schedule();
-        document.addEventListener('visibilitychange', function () { if (!document.hidden) align(); });
+        document.addEventListener('visibilitychange', function () {
+            if (!document.hidden) { sync(); schedule(); }
+        });
     })();
 
     // Check-in heatmap: per-day commit counts from data/checkin.json (last 52 weeks)
@@ -735,10 +744,12 @@
                 html += '<span class="hm-cell' + (lv ? ' l' + lv : '') + '" title="' + key + ' · ' + c + ' 次"></span>';
             }
             grid.innerHTML = html;
+            var dayCount = Math.round((end - start) / 86400000) + 1;
+            var weeks = Math.ceil(dayCount / 7);
+            var sn = document.querySelector('.heatmap-sheet .sheet-note');
+            if (sn) sn.textContent = weeks + ' WEEKS';
             var monthsEl = document.getElementById('heatmapMonths');
             if (monthsEl) {
-                var dayCount = Math.round((end - start) / 86400000) + 1;
-                var weeks = Math.ceil(dayCount / 7);
                 var mh = '', lastM = -1;
                 for (var w = 0; w < weeks; w++) {
                     var wd = new Date(start.getTime() + w * 7 * 86400000);
@@ -755,6 +766,8 @@
 
     // Stat tiles: counts from the site data
     (function () {
+        var statGrid = document.querySelector('.statgrid');
+        if (!statGrid || statGrid.hidden) return;
         var jobs = [
             ['data/games.json', 'kpiGames'],
             ['data/works.json', 'kpiWorks'],
@@ -771,7 +784,7 @@
         });
     })();
 
-    // Festival / lunar helpers for the week calendar (农历 via Intl Chinese calendar)
+    // Festival / lunar helpers for the week calendar (lunar dates via Intl Chinese calendar)
     let holidays = null;
     const lunarFmt = (typeof Intl !== 'undefined') ? new Intl.DateTimeFormat('zh-CN-u-ca-chinese', { month: 'long', day: 'numeric' }) : null;
     const LUNAR_MONTH = { '正月': 1, '一月': 1, '二月': 2, '三月': 3, '四月': 4, '五月': 5, '六月': 6, '七月': 7, '八月': 8, '九月': 9, '十月': 10, '十一月': 11, '冬月': 11, '腊月': 12, '十二月': 12 };
@@ -937,7 +950,10 @@
         const img = document.createElement('img'); img.src = src; img.style.maxWidth = '90%'; img.style.maxHeight = '90%'; img.style.border = '2px solid #fff'; img.style.borderRadius = '8px';
         modal.appendChild(img); modal.addEventListener('click', () => modal.remove()); document.body.appendChild(modal);
     };
-    loadMoments();
+    (function () {
+        var ms = document.querySelector('.moments-sheet');
+        if (!ms || !ms.hidden) loadMoments();
+    })();
 </script>
 <!-- 51.la site analytics -->
     <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>

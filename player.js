@@ -22,6 +22,10 @@
 
     if (!audio || !vinyl || !playPauseBtn || !prevBtn || !nextBtn || !songTitleSpan) return;
 
+    // Pages whose player sheet is hidden (e.g. the homepage) must not restore or start audio.
+    var playerSheet = playPauseBtn.closest ? playPauseBtn.closest('.sheet') : null;
+    if (playerSheet && playerSheet.hidden) return;
+
     var currentTrack = 0;
     var lastSaveAt = 0;
     var pageHiding = false;
