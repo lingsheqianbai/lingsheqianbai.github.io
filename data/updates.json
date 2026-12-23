@@ -3,6 +3,11 @@
   "items": [
     {
       "date": "2026-12-23",
+      "hash": "87bbacf",
+      "title": "fix(web): drop the static 赞/评论 rows; show the vinyl popover on touch"
+    },
+    {
+      "date": "2026-12-23",
       "hash": "1cc1868",
       "title": "feat(web): make 动态 a 成员动态 feed (four members) + photo avatars"
     },
@@ -70,11 +75,6 @@
       "date": "2026-11-13",
       "hash": "6821ac9",
       "title": "ROOM：结局改名「一切归于黑暗」和「幸福的形式」，并在结局收集卡说明判定机制"
-    },
-    {
-      "date": "2026-11-12",
-      "hash": "8703118",
-      "title": "怪猎称号补 5★ 卡；ROOM 拆分纯爱线/纯白婚礼/结局收集"
     }
   ]
 }
