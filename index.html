@@ -27,7 +27,7 @@
             --hover: #EAE8E0;
             --active: #868584;
             --track: #E6E5E3;
-            --bookmark: #A8875A;
+            --bookmark: #3A3A3A;
             --shadow: none;
             --font-display: "Songti SC", "STSong", "SimSun", Georgia, serif;
             --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
@@ -219,11 +219,11 @@
         .hg-glass { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
         .hg-sand { fill: var(--bookmark); transform-box: fill-box; transform-origin: 50% 100%; }
         .hourglass.flipped .hg-sand { transform-origin: 50% 0%; }
-        .hg-sand.sand-a { animation: hgShrink 9s linear infinite; }
-        .hg-sand.sand-b { animation: hgGrow 9s linear infinite; }
+        .hg-sand.sand-a { animation: hgShrink 30s linear infinite; }
+        .hg-sand.sand-b { animation: hgGrow 30s linear infinite; }
         .hourglass.flipped .hg-sand.sand-a { animation-name: hgGrow; }
         .hourglass.flipped .hg-sand.sand-b { animation-name: hgShrink; }
-        .hg-stream { fill: var(--bookmark); animation: hgStream 9s linear infinite; }
+        .hg-stream { fill: var(--bookmark); animation: hgStream 30s linear infinite; }
         @keyframes hgShrink { from { transform: scaleY(1); } to { transform: scaleY(0); } }
         @keyframes hgGrow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
         @keyframes hgStream { 0% { opacity: 0; } 6% { opacity: 1; } 88% { opacity: 1; } 100% { opacity: 0; } }
@@ -258,6 +258,25 @@
         }
         .kpi .k { margin-top: 6px; color: var(--text-mid); font-size: 12px; }
 
+        [hidden] { display: none !important; }
+
+        /* ---- Check-in heatmap ---- */
+        .heatmap-wrap { margin-top: 14px; overflow-x: auto; padding-bottom: 2px; }
+        .hm-body { display: flex; gap: 6px; align-items: flex-start; min-width: max-content; }
+        .hm-days { display: grid; grid-template-rows: repeat(7, 12px); gap: 3px; width: 14px; flex: 0 0 14px; margin-top: 18px; color: var(--text-light); font-family: var(--font-mono); font-size: 9px; line-height: 12px; text-align: right; }
+        .hm-main { min-width: max-content; }
+        .hm-months { display: flex; gap: 3px; height: 15px; margin-bottom: 3px; color: var(--text-mid); font-family: var(--font-mono); font-size: 10px; }
+        .hm-months span { flex: 0 0 12px; width: 12px; white-space: nowrap; }
+        .heatmap-grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 12px); gap: 3px; min-width: max-content; }
+        .hm-cell { width: 12px; height: 12px; border-radius: 2px; background: var(--rule-soft); }
+        .hm-cell.l1 { background: #E2E2E2; }
+        .hm-cell.l2 { background: #D4D4D4; }
+        .hm-cell.l3 { background: #C6C6C6; }
+        .hm-cell.l4 { background: #3A3A3A; }
+        .heatmap-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; color: var(--text-light); font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em; }
+        .hm-legend { display: inline-flex; align-items: center; gap: 3px; }
+        .hm-legend .hm-cell { width: 9px; height: 9px; }
+
         /* ---- Sheets (bento grid) ---- */
         .bento {
             display: grid;
@@ -265,7 +284,8 @@
             gap: 16px;
             margin-top: 16px;
         }
-        .bento > .moments-sheet { grid-column: span 2; }
+        .bento > .moments-sheet { grid-column: span 3; }
+        .bento > .heatmap-sheet { grid-column: span 2; }
         .sheet {
             min-width: 0;
             padding: 20px;
@@ -418,18 +438,26 @@
         .weekday { text-align: center; font-family: var(--font-mono); font-size: 10px; font-weight: 500; color: var(--text-mid); padding: 4px 0; }
         .days-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
         .calendar-day {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1px;
             text-align: center;
-            padding: 7px 0;
+            padding: 5px 0 4px;
             background: transparent;
             border-radius: 8px;
             cursor: pointer;
             font-size: 13px;
+            line-height: 1.3;
             border: 1px solid transparent;
             color: var(--text);
             transition: 0.13s;
         }
         .calendar-day:hover { background: var(--hover); }
+        .calendar-day .cal-sub { color: var(--text-light); font-family: var(--font-mono); font-size: 9px; font-weight: 400; letter-spacing: 0.02em; line-height: 1.2; white-space: nowrap; }
+        .calendar-day .cal-sub.is-fest { color: var(--bookmark); font-family: var(--font-body); font-size: 10px; }
         .calendar-day.today { background: var(--primary); color: var(--on-primary); font-weight: 700; }
+        .calendar-day.today .cal-sub { color: var(--on-primary); opacity: 0.72; }
 
         /* Notice sheet */
         .notice-list { margin-top: 12px; }
@@ -482,6 +510,7 @@
 
         @media (max-width: 1100px) {
             .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .bento > .moments-sheet, .bento > .notice-sheet, .bento > .heatmap-sheet, .bento > .calendar-sheet { grid-column: span 2; }
         }
         @media (max-width: 640px) {
             .view { padding: 18px 14px 30px; }
@@ -492,7 +521,7 @@
             .sheet { padding: 16px; }
             .statgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
             .bento { grid-template-columns: 1fr; }
-            .bento > .moments-sheet { grid-column: auto; }
+            .bento > .moments-sheet, .bento > .notice-sheet, .bento > .heatmap-sheet, .bento > .calendar-sheet { grid-column: auto; }
             .overview-lead { grid-template-columns: 1fr; gap: 16px; }
             .lead-total { min-width: 0; padding: 13px 0 0; border-left: 0; border-top: 1px solid var(--line); justify-content: space-between; }
             .vhead h1 { font-size: 28px; }
@@ -578,7 +607,7 @@
             </div>
           </section>
 
-          <div class="statgrid">
+          <div class="statgrid" hidden>
             <div class="kpi"><div class="n" id="kpiGames">—</div><div class="k">游戏项目</div></div>
             <div class="kpi"><div class="n" id="kpiWorks">—</div><div class="k">作品集</div></div>
             <div class="kpi"><div class="n" id="kpiMoments">—</div><div class="k">最近动态</div></div>
@@ -586,24 +615,8 @@
           </div>
 
           <div class="bento">
-            <section class="sheet profile-sheet" aria-label="个人名片">
-              <div class="sheet-head"><div><span class="section-index">A · PROFILE</span><h3>名片</h3></div><span class="sheet-note">分享 · 记录 · 创造</span></div>
-              <div class="profile-body">
-                <img class="profile-photo" src="images/lingsheqianbai.jpg" alt="凌社千白">
-                <div>
-                  <div class="profile-name">凌社千白</div>
-                  <div class="profile-sign">分享 · 记录 · 创造</div>
-                </div>
-              </div>
-              <div class="contact-list">
-                <a href="https://space.bilibili.com/498508670?spm_id_from=333.1007.0.0" target="_blank" rel="noopener noreferrer"><span class="contact-label">B站</span><span>凌社千白</span><span class="contact-go">↗</span></a>
-                <a href="https://www.douyin.com/user/self/search/%E5%87%8C%E7%A4%BE%E5%8D%83%E7%99%BD?aid=1f8c5d62-63e5-44e7-b317-8c4aea394ea7&type=general" target="_blank" rel="noopener noreferrer"><span class="contact-label">抖音</span><span>凌社千白</span><span class="contact-go">↗</span></a>
-                <a href="https://www.kuaishou.com/profile/3xcatpzc2ejba82" target="_blank" rel="noopener noreferrer"><span class="contact-label">快手</span><span>凌社千白</span><span class="contact-go">↗</span></a>
-              </div>
-            </section>
-
-            <section class="sheet player-sheet" aria-label="背景音乐播放器">
-              <div class="sheet-head"><div><span class="section-index">B · BGM</span><h3>正在播放</h3></div><span class="sheet-note">MORNING · NIGHT</span></div>
+            <section class="sheet player-sheet" aria-label="背景音乐播放器" hidden>
+              <div class="sheet-head"><div><span class="section-index">A · BGM</span><h3>正在播放</h3></div><span class="sheet-note">MORNING · NIGHT</span></div>
               <div class="player">
                 <div class="vinyl" id="vinylDisc"><img src="images/yonri.jpg" alt="友利奈绪" class="vinyl-center-img"></div>
                 <div class="player-controls">
@@ -615,8 +628,22 @@
               </div>
             </section>
 
+            <section class="sheet heatmap-sheet" aria-label="打卡热力图">
+              <div class="sheet-head"><div><span class="section-index">A · CHECK-IN</span><h3>打卡</h3></div><span class="sheet-note">52 WEEKS</span></div>
+              <div class="heatmap-wrap">
+                <div class="hm-body">
+                  <div class="hm-days" aria-hidden="true"><span></span><span>一</span><span></span><span>三</span><span></span><span>五</span><span></span></div>
+                  <div class="hm-main">
+                    <div class="hm-months" id="heatmapMonths"></div>
+                    <div class="heatmap-grid" id="heatmapGrid"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="heatmap-foot"><span id="heatmapTotal">—</span><span class="hm-legend">少<span class="hm-cell"></span><span class="hm-cell l1"></span><span class="hm-cell l2"></span><span class="hm-cell l3"></span><span class="hm-cell l4"></span>多</span></div>
+            </section>
+
             <section class="sheet calendar-sheet" aria-label="本周日历">
-              <div class="sheet-head"><div><span class="section-index">C · CALENDAR</span><h3>本周</h3></div><span class="sheet-note">7 DAYS</span></div>
+              <div class="sheet-head"><div><span class="section-index">B · CALENDAR</span><h3>本周</h3></div><span class="sheet-note">7 DAYS</span></div>
               <div class="cal-header">
                 <button id="compactPrevBtn" aria-label="上一周">&lt;</button>
                 <span id="compactMonthYear"></span>
@@ -626,8 +653,8 @@
               <div class="days-grid" id="compactCalendarGrid"></div>
             </section>
 
-            <section class="sheet notice-sheet" aria-label="公告栏">
-              <div class="sheet-head"><div><span class="section-index">D · NOTICE</span><h3>公告栏</h3></div><span class="sheet-note">NOTICE</span></div>
+            <section class="sheet notice-sheet" aria-label="公告栏" hidden>
+              <div class="sheet-head"><div><span class="section-index">C · NOTICE</span><h3>公告栏</h3></div><span class="sheet-note">NOTICE</span></div>
               <div class="notice-list">
                 <p>✨ 网站持续更新中~</p>
                 <p>🎉 如果你有建议或发现 Bug，欢迎通过联系方式与我反馈。</p>
@@ -635,8 +662,8 @@
               </div>
             </section>
 
-            <section class="sheet moments-sheet" aria-label="最近动态">
-              <div class="sheet-head"><div><span class="section-index">E · RECENT MOMENTS</span><h3>最近动态</h3></div><a class="sheet-note" href="moments.html">查看全部 →</a></div>
+            <section class="sheet moments-sheet" aria-label="最近动态" hidden>
+              <div class="sheet-head"><div><span class="section-index">D · RECENT MOMENTS</span><h3>最近动态</h3></div><a class="sheet-note" href="moments.html">查看全部 →</a></div>
               <div id="momentsContainer"></div>
             </section>
           </div>
@@ -665,11 +692,65 @@
         setInterval(tick, 1000);
     })();
 
-    // Hourglass: flip 180° exactly when the current cycle of sand finishes
+    // Hourglass: flip 180° at every :00 / :30 of the local clock (30 s per half-minute)
     (function () {
         var hg = document.getElementById('hourglass');
         if (!hg) return;
-        setInterval(function () { hg.classList.toggle('flipped'); }, 9000);
+        var HALF = 30000;
+        var sands = hg.querySelectorAll('.hg-sand, .hg-stream');
+        function phase() { return Date.now() % HALF; }
+        function align() {
+            var off = phase() / 1000;
+            for (var i = 0; i < sands.length; i++) sands[i].style.animationDelay = (-off) + 's';
+        }
+        align();
+        function schedule() {
+            setTimeout(function () {
+                hg.classList.toggle('flipped');
+                align();
+                schedule();
+            }, HALF - phase() + 20);
+        }
+        schedule();
+        document.addEventListener('visibilitychange', function () { if (!document.hidden) align(); });
+    })();
+
+    // Check-in heatmap: per-day commit counts from data/checkin.json (last 52 weeks)
+    (function () {
+        var grid = document.getElementById('heatmapGrid');
+        if (!grid) return;
+        fetch('data/checkin.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
+            if (!data || !data.days) return;
+            var days = data.days;
+            var pad = function (n) { return n < 10 ? '0' + n : '' + n; };
+            var end = new Date(); end.setHours(0, 0, 0, 0);
+            var start = new Date(end); start.setDate(end.getDate() - 364);
+            start.setDate(start.getDate() - start.getDay());
+            var html = '', total = 0, active = 0;
+            for (var d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+                var key = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+                var c = days[key] || 0;
+                if (c) { total += c; active++; }
+                var lv = c ? (c <= 2 ? 1 : c <= 5 ? 2 : c <= 11 ? 3 : 4) : 0;
+                html += '<span class="hm-cell' + (lv ? ' l' + lv : '') + '" title="' + key + ' · ' + c + ' 次"></span>';
+            }
+            grid.innerHTML = html;
+            var monthsEl = document.getElementById('heatmapMonths');
+            if (monthsEl) {
+                var dayCount = Math.round((end - start) / 86400000) + 1;
+                var weeks = Math.ceil(dayCount / 7);
+                var mh = '', lastM = -1;
+                for (var w = 0; w < weeks; w++) {
+                    var wd = new Date(start.getTime() + w * 7 * 86400000);
+                    var mm = wd.getMonth();
+                    mh += '<span>' + (mm !== lastM ? (mm + 1) + '月' : '') + '</span>';
+                    lastM = mm;
+                }
+                monthsEl.innerHTML = mh;
+            }
+            var t = document.getElementById('heatmapTotal');
+            if (t) t.textContent = '近一年 · 打卡 ' + active + ' 天 · ' + total + ' 次';
+        }).catch(function () {});
     })();
 
     // Stat tiles: counts from the site data
@@ -689,6 +770,53 @@
             }).catch(function () {});
         });
     })();
+
+    // Festival / lunar helpers for the week calendar (农历 via Intl Chinese calendar)
+    let holidays = null;
+    const lunarFmt = (typeof Intl !== 'undefined') ? new Intl.DateTimeFormat('zh-CN-u-ca-chinese', { month: 'long', day: 'numeric' }) : null;
+    const LUNAR_MONTH = { '正月': 1, '一月': 1, '二月': 2, '三月': 3, '四月': 4, '五月': 5, '六月': 6, '七月': 7, '八月': 8, '九月': 9, '十月': 10, '十一月': 11, '冬月': 11, '腊月': 12, '十二月': 12 };
+    function calDateKey(d) { const p = n => (n < 10 ? '0' : '') + n; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
+    function lunarParts(d) {
+        if (!lunarFmt) return null;
+        try {
+            let m = '', day = 0;
+            lunarFmt.formatToParts(d).forEach(p => { if (p.type === 'month') m = p.value; if (p.type === 'day') day = parseInt(p.value, 10); });
+            return (m && day) ? { month: m, day: day } : null;
+        } catch (e) { return null; }
+    }
+    function lunarDayCN(n) {
+        const d = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+        if (n <= 10) return '初' + d[n];
+        if (n < 20) return '十' + d[n - 10];
+        if (n === 20) return '二十';
+        if (n < 30) return '廿' + d[n - 20];
+        return '三十';
+    }
+    function lunarFestival(d) {
+        const p = lunarParts(d);
+        if (!p || p.month.charAt(0) === '闰') return '';
+        const m = LUNAR_MONTH[p.month];
+        if (m === 1 && p.day === 1) return '春节';
+        if (m === 1 && p.day === 15) return '元宵节';
+        if (m === 2 && p.day === 2) return '龙抬头';
+        if (m === 5 && p.day === 5) return '端午节';
+        if (m === 7 && p.day === 7) return '七夕';
+        if (m === 8 && p.day === 15) return '中秋节';
+        if (m === 9 && p.day === 9) return '重阳节';
+        if (m === 12 && p.day === 8) return '腊八节';
+        const nx = new Date(d); nx.setDate(d.getDate() + 1);
+        const q = lunarParts(nx);
+        if (q && q.month === '正月' && q.day === 1) return '除夕';
+        return '';
+    }
+    function holidayOf(d) {
+        const key = calDateKey(d);
+        if (holidays) {
+            if (holidays.dates && holidays.dates[key]) return holidays.dates[key];
+            if (holidays.recurring && holidays.recurring[key.slice(5)]) return holidays.recurring[key.slice(5)];
+        }
+        return lunarFestival(d);
+    }
 
     // Compact weekly calendar
     let calendarTargetDate = new Date();
@@ -718,7 +846,16 @@
             const cell = document.createElement('div');
             cell.className = 'calendar-day';
             if (isToday) cell.classList.add('today');
-            cell.textContent = `${date.getDate()}`;
+            const num = document.createElement('span');
+            num.className = 'cal-num';
+            num.textContent = `${date.getDate()}`;
+            const sub = document.createElement('span');
+            const fest = holidayOf(date);
+            const lp = lunarParts(date);
+            sub.className = 'cal-sub' + (fest ? ' is-fest' : '');
+            sub.textContent = fest || (lp ? lunarDayCN(lp.day) : '');
+            cell.appendChild(num);
+            cell.appendChild(sub);
             cell.onclick = () => updateCompactCalendar(date);
             daysGrid.appendChild(cell);
         });
@@ -734,6 +871,11 @@
         updateCompactCalendar(calendarTargetDate);
     });
     updateCompactCalendar(calendarTargetDate);
+    fetch('data/holidays.json').then(r => r.ok ? r.json() : null).then(d => {
+        if (!d) return;
+        holidays = d;
+        updateCompactCalendar(calendarTargetDate);
+    }).catch(() => {});
 
     // Recent moments
     async function loadMoments() {
