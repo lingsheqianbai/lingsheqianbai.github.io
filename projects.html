@@ -946,6 +946,213 @@
             .detail-head h2 { font-size: 22px; }
             .mod-table th, .mod-table td { padding: 7px 6px; font-size: 12px; }
         }
+
+        /* ================= Projects hub (v3d: genre pills + 专题) ================= */
+        .p3-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; margin-bottom: 18px; flex-wrap: wrap; }
+        .p3-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+        .p3-tab { display: inline-flex; align-items: center; gap: 8px; padding: 7px 15px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-card); color: var(--text-mid); font-family: var(--font-body); font-size: 13px; cursor: pointer; transition: border-color .15s, color .15s, background .15s; }
+        .p3-tab span { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-light); }
+        .p3-tab:hover { border-color: var(--ink); color: var(--ink); }
+        .p3-tab.is-on { background: var(--ink); border-color: var(--ink); color: var(--on-primary); }
+        .p3-tab.is-on span { color: rgba(255,255,255,.6); }
+        .p3-tab:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+        .p3-tab-special { border-style: dashed; }
+        .p3-tab-special.is-on { border-style: solid; }
+        .p3-search { width: min(240px, 100%); padding: 8px 2px; border: 0; border-bottom: 1px solid var(--line); background: transparent; font-family: var(--font-body); font-size: 14px; color: var(--text); outline: none; }
+        .p3-search::placeholder { color: var(--text-light); }
+        .p3-search:focus { border-bottom-color: var(--ink); }
+
+        .p3-sec { margin-bottom: 30px; }
+        .p3-sechead { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+        .p3-sechead h3 { margin: 6px 0 0; font-family: var(--font-display); font-size: 22px; font-weight: 600; line-height: 1.2; }
+        .p3-secnote { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-mid); }
+
+        .p3-groups { display: flex; flex-direction: column; gap: 18px; }
+        .p3-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+        .p3-card { display: flex; align-items: center; gap: 12px; padding: 13px 16px; background: var(--bg-card); border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: inherit; font-family: inherit; text-align: left; cursor: pointer; transition: border-color .15s, transform .15s; }
+        .p3-card:hover { border-color: var(--ink); transform: translateY(-1px); }
+        .p3-card:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+        .p3-ico { flex: 0 0 40px; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-size: 20px; line-height: 1; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+        .p3-card-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+        .p3-card-main b { font-family: var(--font-display); font-size: 16.5px; font-weight: 600; line-height: 1.25; text-wrap: balance; }
+        .p3-card-main small { font-size: 12px; line-height: 1.45; color: var(--text-mid); }
+        .p3-arrow { font-family: var(--font-mono); font-size: 12px; color: var(--text-light); transition: transform .15s, color .15s; }
+        .p3-card:hover .p3-arrow { transform: translateX(2px); color: var(--ink); }
+
+        /* ---- chips (genre tags + 专题) ---- */
+        .p3-chips { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+        .p3-chip { display: inline-block; padding: 1px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .04em; color: var(--text-mid); line-height: 1.5; white-space: nowrap; }
+        .p3-chip-sub { background: var(--ink); border-color: var(--ink); color: var(--on-primary); }
+        .p3-card-chips { margin-top: 3px; }
+        .p3-card-date { flex: 0 0 auto; font-family: var(--font-mono); font-size: 10.5px; color: #776f6b; white-space: nowrap; }
+
+        /* ---- recent updates ---- */
+        .p3-recent { margin-bottom: 24px; padding: 12px 16px 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-card); }
+        .p3-recent-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; }
+        .p3-rk { font-family: var(--font-mono); font-size: 10px; letter-spacing: .12em; color: var(--text-mid); text-transform: uppercase; }
+        .p3-recent-head h3 { margin: 0; font-family: var(--font-display); font-size: 17px; font-weight: 600; }
+        .p3-recent-note { margin-left: auto; font-family: var(--font-mono); font-size: 10px; color: var(--text-light); }
+        .p3-recent-list { list-style: none; margin: 0; padding: 0; }
+        .p3-rec { display: flex; align-items: center; gap: 10px; padding: 7px 2px; border-top: 1px solid var(--rule-soft); }
+        .p3-rec:first-child { border-top: 0; }
+        .p3-rec-date { flex: 0 0 36px; font-family: var(--font-mono); font-size: 10.5px; color: var(--text-light); }
+        .p3-rec-tag { flex: 0 0 auto; padding: 1px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); font-size: 11px; color: var(--text-mid); white-space: nowrap; }
+        .p3-rec-title { flex: 1 1 auto; min-width: 0; font-size: 13px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        /* ================= Subsite pages (v3) ================= */
+        .sub-top { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+        .sub-badge { font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--text-mid); }
+        .sub-hero { display: flex; align-items: center; gap: 18px; padding: 4px 0 20px; border-bottom: 1px solid var(--line); }
+        .sub-ico { flex: 0 0 64px; width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; font-size: 34px; line-height: 1; background: var(--bg-card); border: 1px solid var(--line); border-radius: 16px; }
+        .sub-hero-main { flex: 1 1 auto; min-width: 0; }
+        .sub-hero-main h1 { margin: 0; font-family: var(--font-display); font-size: 34px; font-weight: 600; line-height: 1.15; }
+        .sub-hero-main p { margin: 7px 0 0; font-size: 13px; color: var(--text-mid); }
+        .sub-hero-stats { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 14px 22px; }
+        .sub-hero-stats div { text-align: right; }
+        .sub-hero-stats b { display: block; font-family: var(--font-display); font-size: 25px; font-weight: 600; line-height: 1; }
+        .sub-hero-stats span { display: block; margin-top: 6px; font-family: var(--font-mono); font-size: 10px; letter-spacing: .06em; color: var(--text-mid); white-space: nowrap; }
+
+        .sub-layout { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 26px; margin-top: 18px; align-items: start; }
+        .sub-side { position: sticky; top: 16px; }
+        .sub-side-head { padding-bottom: 8px; border-bottom: 1px solid var(--ink); margin-bottom: 10px; font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; color: var(--text-mid); }
+        .sub-main { min-width: 0; }
+        .sub-tabs { display: flex; flex-direction: column; gap: 5px; }
+        .sub-tab { display: flex; align-items: center; gap: 7px; width: 100%; padding: 8px 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-card); color: var(--text-mid); font-family: inherit; font-size: 13px; text-align: left; cursor: pointer; transition: border-color .15s, color .15s, background .15s; }
+        .sub-tab > span { font-size: 14px; line-height: 1; }
+        .sub-tab em { font-style: normal; margin-left: auto; font-family: var(--font-mono); font-size: 10.5px; color: var(--text-light); }
+        .sub-tab:hover { border-color: var(--ink); color: var(--ink); }
+        .sub-tab.is-on { background: var(--ink); border-color: var(--ink); color: var(--on-primary); }
+        .sub-tab.is-on em { color: rgba(255,255,255,.6); }
+        .sub-tab:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+        .sub-side-post { margin-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 14px; border: 1px dashed var(--line); border-radius: 999px; color: var(--text-mid); font-family: var(--font-body); font-size: 12.5px; text-decoration: none; transition: border-color .15s, color .15s; }
+        .sub-side-post span { font-family: var(--font-mono); font-size: 11px; }
+        .sub-side-post:hover { border-color: var(--ink); color: var(--ink); }
+        .sub-side-post:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+        /* subsite tab bodies */
+        .subsite #detailContent > details.section-details { display: none; margin-bottom: 0; }
+        .subsite #detailContent > details.section-details.is-tab-on { display: block; }
+        .subsite #detailContent > details.section-details summary { pointer-events: none; font-family: var(--font-display); font-size: 22px; font-weight: 600; padding: 16px 18px; }
+        .subsite #detailContent > details.section-details summary::before { content: none; }
+        .subsite #detailContent > details.section-details summary::after { content: none; }
+        .subsite .mhr-sections { display: block; }
+        .subsite .mhr-sections .mhr-sec { display: none; cursor: default; transform: none; }
+        .subsite .mhr-sections .mhr-sec.open { display: block; border-color: var(--line); }
+        .subsite .mhr-sec:hover { transform: none; }
+        .subsite .mhr-sec-head { pointer-events: none; }
+        .subsite .mhr-sec-chev { display: none; }
+
+        /* ================= ModStatsView (v3 cards) ================= */
+        .mod-stats { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 14px; }
+        .mod-stat-pill { padding: 6px 13px; font-size: 12.5px; }
+        .mod-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; }
+        .mod-toolbar { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+        .mod-search { flex: 1 1 260px; margin-bottom: 0; }
+        .mod-filter-toggle { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg-card); color: var(--text-mid); font-family: var(--font-body); font-size: 13px; cursor: pointer; white-space: nowrap; transition: border-color .15s, color .15s; }
+        .mod-filter-toggle:hover { border-color: var(--ink); color: var(--ink); }
+        .mod-filter-toggle > i { font-style: normal; font-size: 10px; transition: transform .2s; }
+        .mod-filter-toggle.collapsed > i { transform: rotate(-90deg); }
+        .mod-filter-toggle .filter-count { display: none; align-items: center; justify-content: center; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px; background: var(--ink); color: var(--on-primary); font-family: var(--font-mono); font-size: 10px; }
+        .mod-filter-panel { margin-bottom: 12px; padding: 4px 14px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-card); }
+        .mod-filter-panel.collapsed { display: none; }
+        .mod-filter-panel .filter-group { padding: 10px 0; border-top: 1px solid var(--rule-soft); }
+        .mod-filter-panel .filter-group:first-child { border-top: 0; }
+        .mod-filter-panel .filter-group-header { margin-bottom: 8px; font-size: 12px; color: var(--text-mid); cursor: default; }
+        .mod-filter-panel .filter-group-options { max-height: none; overflow: visible; opacity: 1; }
+        .mod-active { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 12px; }
+        .mod-active-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-card); font-family: var(--font-body); font-size: 12px; color: var(--text-mid); cursor: pointer; }
+        .mod-active-chip:hover { border-color: var(--ink); color: var(--ink); }
+        .mod-active-chip span { font-family: var(--font-mono); font-size: 11px; }
+        .mod-active-clear { margin-left: auto; border: 0; background: none; font-family: var(--font-body); font-size: 12px; color: var(--text-mid); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+        .mod-active-clear:hover { color: var(--ink); }
+        .mod-cards { display: flex; flex-direction: column; gap: 8px; }
+        .mod-card { display: flex; align-items: center; gap: 16px; padding: 12px 16px; background: var(--bg-card); border: 1px solid var(--line); border-radius: 12px; transition: border-color .15s; }
+        .mod-card:hover { border-color: var(--ink); }
+        .mod-card-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+        .mod-card-title { font-family: var(--font-display); font-size: 15.5px; font-weight: 600; line-height: 1.35; }
+        .mod-card-title a { color: inherit; text-decoration: none; }
+        .mod-card-title a:hover { text-decoration: underline; text-underline-offset: 3px; }
+        .mod-card-title .mod-id { display: inline; margin-left: 8px; font-family: var(--font-mono); font-size: 10px; font-weight: 400; color: var(--text-light); }
+        .mod-card-cn { font-size: 13px; line-height: 1.4; color: var(--text); }
+        .mod-card-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 1px; }
+        .mod-chip { display: inline-block; padding: 1px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); font-family: var(--font-mono); font-size: 10px; color: var(--text-mid); line-height: 1.6; white-space: nowrap; }
+        .mod-card-note { font-size: 12px; line-height: 1.5; color: var(--text-mid); }
+        .mod-card-links { flex: 0 0 auto; display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; max-width: 48%; }
+        .mod-link { display: inline-flex; align-items: center; gap: 4px; padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--text-mid); font-family: var(--font-body); font-size: 12px; text-decoration: none; white-space: nowrap; transition: border-color .15s, color .15s; }
+        .mod-link span { font-family: var(--font-mono); font-size: 10px; }
+        .mod-link:hover { border-color: var(--ink); color: var(--ink); }
+
+        /* ================= Simple tables / link lists (v3i) ================= */
+        .mod-table .tbl-link { display: inline-flex; align-items: center; gap: 4px; padding: 4px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-card); color: var(--text-mid); font-family: var(--font-body); font-size: 12px; line-height: 1.5; text-decoration: none; white-space: nowrap; cursor: pointer; transition: border-color .15s, color .15s; }
+        .mod-table .tbl-link::after { content: "↗"; font-family: var(--font-mono); font-size: 10px; }
+        .mod-table .tbl-link:hover { border-color: var(--ink); color: var(--ink); text-decoration: none; }
+        .mod-table td { vertical-align: middle; }
+        .mod-table.list-table { display: block; }
+        .mod-table.list-table thead { display: none; }
+        .mod-table.list-table tbody { display: block; }
+        .mod-table.list-table tbody tr { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 9px 6px; border-bottom: 1px solid var(--rule-soft); }
+        .mod-table.list-table tbody tr:last-child { border-bottom: 0; }
+        .mod-table.list-table tbody tr:hover { background: var(--bg); }
+        .mod-table.list-table tbody tr:hover td { background: transparent; }
+        .mod-table.list-table td { display: block; padding: 0; border: 0; background: transparent; }
+        .mod-table.list-table td:first-child { flex: 1 1 auto; min-width: 0; font-family: var(--font-display); font-size: 15px; font-weight: 600; line-height: 1.35; }
+        .mod-table.list-table td:last-child { flex: 0 0 auto; }
+        .mod-table.list-table td.empty-tip { flex: 1 1 100%; padding: 30px 0 !important; text-align: center; font-family: var(--font-body); font-size: 13px; font-weight: 400; color: var(--text-mid); }
+        @media (max-width: 720px) {
+            .mod-table.list-table tbody tr { padding: 8px 2px; }
+            .mod-table.list-table td:first-child { font-size: 14px; }
+        }
+
+        /* ---- compact header: top-right numbers ---- */
+        .vhead .headtop .hstats { display: flex; align-items: flex-end; gap: 18px; }
+        .hstats-main { display: flex; align-items: flex-end; gap: 8px; }
+        .hstats-main b { font-family: var(--font-display); font-size: 40px; font-weight: 600; line-height: .85; }
+        .hstats-main span { font-family: var(--font-mono); font-size: 9.5px; line-height: 1.5; letter-spacing: .06em; color: var(--text-mid); padding-bottom: 2px; }
+        .hstats-side { display: flex; gap: 16px; padding-left: 18px; border-left: 1px solid var(--line); }
+        .hstats-side b { display: block; font-family: var(--font-display); font-size: 19px; font-weight: 600; line-height: 1; }
+        .hstats-side span { display: block; margin-top: 4px; font-family: var(--font-mono); font-size: 9.5px; color: var(--text-mid); }
+
+        @media (min-width: 1081px) {
+            .p3-bar { position: sticky; top: 0; z-index: 8; padding: 12px 0; margin: -12px 0 14px; background: var(--bg); }
+        }
+        @media (max-width: 1100px) {
+            .sub-hero { flex-wrap: wrap; }
+            .sub-hero-stats { width: 100%; justify-content: flex-start; }
+            .sub-hero-stats div { text-align: left; }
+        }
+        @media (max-width: 720px) {
+            .mod-card { flex-direction: column; align-items: stretch; gap: 8px; }
+            .mod-card-links { max-width: none; justify-content: flex-start; }
+            .mod-filter-toggle { flex: 1 1 auto; justify-content: center; }
+            .mod-active-clear { margin-left: 0; }
+            .vhead .headtop { flex-wrap: wrap; }
+            .vhead .headtop .hstats { align-items: center; gap: 12px; }
+            .hstats-main b { font-size: 30px; }
+            .hstats-main span { white-space: nowrap; }
+            .hstats-side { padding-left: 12px; gap: 12px; }
+            .p3-rec { flex-wrap: wrap; }
+            .p3-rec:nth-child(n+4) { display: none; }
+            .p3-rec-title { white-space: normal; }
+            .p3-recent-head { flex-wrap: wrap; }
+            .p3-recent-head h3 { white-space: nowrap; }
+            .p3-recent-note { display: none; }
+            .p3-sechead { align-items: flex-start; flex-direction: column; gap: 4px; }
+            .sub-hero { flex-wrap: wrap; }
+            .sub-hero-stats { width: 100%; justify-content: flex-start; }
+            .sub-hero-stats div { text-align: left; }
+            .sub-layout { grid-template-columns: 1fr; gap: 14px; }
+            .sub-side { position: static; }
+            .sub-side-head { display: none; }
+            .sub-tabs { flex-direction: row; flex-wrap: wrap; }
+            .sub-tab { width: auto; padding: 6px 11px; font-size: 12.5px; }
+            .sub-side-post { width: auto; display: inline-flex; margin-top: 10px; }
+            .sub-top { flex-wrap: wrap; }
+            .sub-top #detailToolbar { flex: 1 1 100%; max-width: none; }
+            #p3Hub { display: flex; flex-direction: column; }
+            #p3Hub > .p3-bar { order: 0; }
+            #p3Hub > .p3-sec { order: 1; }
+            #p3Hub > .p3-recent { order: 2; margin: 4px 0 0; }
+        }
     </style>
 <script>/* Site version marker + cache-busting for data requests */
 (function () {
@@ -1007,29 +1214,39 @@
       <div class="view">
         <div class="wrap">
           <header class="vhead">
-            <div class="headtop"><h1>项目</h1></div>
-            <p class="ledger-eyebrow">PROJECTS · 11 GAMES</p>
+            <div class="headtop">
+              <div>
+                <h1>项目</h1>
+                <p class="ledger-eyebrow">PROJECTS · 11 个项目</p>
+              </div>
+              <div class="hstats" aria-label="项目统计">
+                <div class="hstats-main"><b>11</b><span>个项目<br>FILES</span></div>
+                <div class="hstats-side"><div><b>3</b><span>专题</span></div><div><b>8</b><span>单页</span></div><div><b>1,890</b><span>条内容</span></div></div>
+              </div>
+            </div>
           </header>
 
-          <section id="gamesGridView" aria-label="项目列表">
-            <div class="pg-toolbar">
-              <input type="text" id="searchInput" class="pg-search" placeholder="搜索游戏…" autocomplete="off" aria-label="搜索游戏">
-              <span class="pg-count" id="gamesCount">—</span>
+          <div id="p3Hub">
+            <div class="p3-bar">
+              <div class="p3-tabs" id="p3Tabs" role="tablist" aria-label="游戏类型">
+                <button type="button" class="p3-tab is-on" role="tab">全部<span>11</span></button>
+              </div>
+              <input type="text" id="p3Search" class="p3-search" placeholder="搜索项目…" autocomplete="off" aria-label="搜索项目">
             </div>
-            <section class="sheet">
-              <div class="sheet-head"><div><span class="section-index">INDEX</span><h3>游戏目录</h3></div><span class="sheet-note">11 GAMES</span></div>
-              <div class="games-index" id="gamesGrid">加载中…</div>
-            </section>
-          </section>
 
-          <section id="gameDetailView" style="display: none;" aria-label="游戏详情">
-            <div class="detail-topbar">
-              <button type="button" class="back-btn" id="backToGridBtn">← 返回目录</button>
-              <div id="detailToolbar"></div>
-            </div>
-            <div id="detailHead" class="detail-head"></div>
-            <div id="detailContent"></div>
-          </section>
+            <section class="p3-recent" id="p3Recent" aria-label="最近更新" style="display: none;">
+              <div class="p3-recent-head"><span class="p3-rk">RECENT UPDATES</span><h3>最近更新</h3><span class="p3-recent-note" id="p3RecentNote"></span></div>
+              <ol class="p3-recent-list" id="p3RecentList"></ol>
+            </section>
+
+            <section class="p3-sec" aria-label="全部项目">
+              <div class="p3-sechead">
+                <div><span class="section-index">ALL PROJECTS</span><h3>全部项目</h3></div>
+                <span class="p3-secnote" id="p3MoreNote">按游戏类型浏览 · 11 个</span>
+              </div>
+              <div class="p3-groups" id="p3Groups">加载中…</div>
+            </section>
+          </div>
         </div>
       </div>
     </div>
@@ -1039,8 +1256,7 @@
 <audio id="audioPlayer" preload="none"></audio>
 <script src="player.js"></script>
 <script>
-
-        // ---------- Helper functions ----------
+// ---------- Helper functions ----------
         function escapeHtml(str) {
             if (!str) return '';
             return str.replace(/[&<>]/g, function(m) {
@@ -1121,6 +1337,8 @@
 
         // ---------- Simple table rendering (for guides, sprites, etc.) ----------
         function renderSimpleTable(containerId, data, columns, pageSize = 10, options = {}) {
+            const _tbl = document.getElementById(containerId);
+            if (_tbl && columns.length === 2 && ['url', 'video', 'sources'].indexOf(columns[1].type) > -1) _tbl.classList.add('list-table');
             let currentPage = 1;
             let filteredData = [...data];
             const searchKeys = (options && options.searchKeys && options.searchKeys.length) ? options.searchKeys : null;
@@ -1139,19 +1357,19 @@
                         columns.forEach(col => {
                             let value = row[col.key] || '-';
                             if (col.type === 'video' && value && value !== '' && value !== '-') {
-                                value = `<a href="${value}" target="_blank" rel="noopener noreferrer">🎬 视频</a>`;
+                                value = `<a class="tbl-link" href="${value}" target="_blank" rel="noopener noreferrer">▶ 视频</a>`;
                             } else if (col.type === 'url' && value && value !== '' && value !== '-' && value.indexOf('http') === 0) {
-                                value = `<a href="${value}" target="_blank" rel="noopener noreferrer">🔗 详情</a>`;
+                                value = `<a class="tbl-link" href="${value}" target="_blank" rel="noopener noreferrer">详情</a>`;
                             } else if (col.type === 'sources') {
                                 const pick = (row && row.sources) || [];
                                 const official = pick.filter(s => s && s.label === 'official' && s.url).pop();
                                 const alt = pick.filter(s => s && s.label !== 'official' && s.url).pop();
                                 if (official || alt) {
-                                    value = `<button type="button" class="sources-pick"`
+                                    value = `<button type="button" class="sources-pick tbl-link"`
                                         + (official ? ` data-o="${official.url}"` : '')
                                         + (alt ? ` data-a="${alt.url}"` : '')
                                         + (row.password ? ` data-p="${row.password}"` : '')
-                                        + `>🔗 详情</button>`;
+                                        + `>详情</button>`;
                                 }
                             }
                             cells += `<td>${value}</td>`;
@@ -1201,14 +1419,12 @@
                 this.allMods = modsData;
                 this.filteredMods = [...modsData];
                 this.currentPage = 1;
-                this.pageSize = 15;
+                this.pageSize = 24;
                 this.searchQuery = '';
                 this.statusFilter = '全部';
-                this.filterCollapsed = false;
-                // Custom column config (falls back to the Project Zomboid default columns)
+                this.filterCollapsed = true;
                 this.customColumns = options.columns || null;
                 this.simplified = options.simplified || false;
-                // Project Zomboid-only filters
                 if (!this.simplified) {
                     this.noteFilter = 'all';
                     this.chineseFilter = 'all';
@@ -1240,31 +1456,107 @@
                     { key: 'videoUrl', label: '视频教程', type: 'videoLink' },
                     { key: 'note', label: '备注', type: 'text' },
                     { key: 'category', label: '模组分类', type: 'text' },
-                    { key: 'postUrl', label: '模组私帖', type: 'link', linkText: '📝 私帖' }
+                    { key: 'postUrl', label: '模组私帖', type: 'link', linkText: '📝 模组私帖' }
                 ];
             }
 
             getColumns() { return this.customColumns || this.getDefaultColumns(); }
 
+            hasVideo(mod) { return !!(mod.videoUrl && String(mod.videoUrl).trim() !== '' && mod.videoUrl !== '视频待发布'); }
+
             updateStats() {
                 const statsDiv = document.getElementById(`${this.containerId}-stats`);
                 if (!statsDiv) return;
                 const total = this.allMods.length;
-                const countComplete = this.allMods.filter(m => m.status === '完整').length;
-                const countIncomplete = this.allMods.filter(m => m.status === '非完整').length;
-                const countPending = this.allMods.filter(m => m.status === '待检测').length;
-                const countUnneeded = this.allMods.filter(m => m.status === '无需翻译').length;
-                const countTodo = this.allMods.filter(m => m.status === '待处理').length;
-                const countHasVideo = this.allMods.filter(m => m.videoUrl && m.videoUrl.trim() !== '' && m.videoUrl !== '视频待发布').length;
-                statsDiv.innerHTML = `
-                    <div class="stats-item"><span class="icon">📊</span> 总模组: <span class="stats-number">${total}</span></div>
-                    <div class="stats-item stats-complete"><span class="icon">✅</span> 完整: <span class="stats-number">${countComplete}</span></div>
-                    <div class="stats-item stats-todo"><span class="icon">⏳</span> 待处理: <span class="stats-number">${countTodo}</span></div>
-                    <div class="stats-item stats-pending"><span class="icon">🔍</span> 待检测: <span class="stats-number">${countPending}</span></div>
-                    <div class="stats-item stats-incomplete"><span class="icon">🟡</span> 非完整: <span class="stats-number">${countIncomplete}</span></div>
-                    <div class="stats-item stats-unneeded"><span class="icon">🟣</span> 无需翻译: <span class="stats-number">${countUnneeded}</span></div>
-                    <div class="stats-item"><span class="icon">📹</span> 已拥有视频: <span class="stats-number">${countHasVideo}</span></div>
-                `;
+                const counts = {};
+                this.allMods.forEach(m => { if (m.status) counts[m.status] = (counts[m.status] || 0) + 1; });
+                const order = ['完整', '待处理', '待检测', '非完整', '无需翻译'];
+                const known = order.filter(s => counts[s]);
+                Object.keys(counts).forEach(s => { if (known.indexOf(s) < 0) known.push(s); });
+                const dot = { '完整': '#2f6b3f', '非完整': '#8a6d1f', '待检测': '#2e5c8a', '无需翻译': '#5b3f78', '待处理': '#9a4f24' };
+                const hasVideo = this.allMods.filter(m => this.hasVideo(m)).length;
+                let html = `<button type="button" class="p3-tab mod-stat-pill${this.statusFilter === '全部' && this.videoFilter === 'all' ? ' is-on' : ''}" data-stat="all">全部<span>${total}</span></button>`;
+                known.forEach(s => {
+                    html += `<button type="button" class="p3-tab mod-stat-pill${this.statusFilter === s ? ' is-on' : ''}" data-stat="${escapeHtml(s)}">${dot[s] ? `<i class="mod-dot" style="background:${dot[s]}"></i>` : ''}${escapeHtml(s)}<span>${counts[s]}</span></button>`;
+                });
+                html += `<button type="button" class="p3-tab mod-stat-pill${this.videoFilter === 'yes' ? ' is-on' : ''}" data-stat="video">▶ 有视频教程<span>${hasVideo}</span></button>`;
+                statsDiv.innerHTML = html;
+            }
+
+            bindStats() {
+                const statsDiv = document.getElementById(`${this.containerId}-stats`);
+                if (!statsDiv) return;
+                statsDiv.querySelectorAll('.mod-stat-pill').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const k = btn.dataset.stat;
+                        if (k === 'all') { this.statusFilter = '全部'; this.videoFilter = 'all'; }
+                        else if (k === 'video') { this.videoFilter = this.videoFilter === 'yes' ? 'all' : 'yes'; }
+                        else { this.statusFilter = (this.statusFilter === k) ? '全部' : k; }
+                        this.applyFilters();
+                    });
+                });
+            }
+
+            activeFilters() {
+                const list = [];
+                if (this.statusFilter !== '全部') list.push({ key: 'status', label: '状态：' + this.statusFilter });
+                if (this.videoFilter === 'yes') list.push({ key: 'video', label: '有视频教程' });
+                if (this.videoFilter === 'no') list.push({ key: 'video', label: '无视频教程' });
+                if (this.categoryFilter !== '全部') list.push({ key: 'category', label: '分类：' + this.categoryFilter });
+                if (this.simplified && this.loaderFilter !== '全部') list.push({ key: 'loader', label: '加载器：' + this.loaderFilter });
+                if (!this.simplified) {
+                    if (this.noteFilter !== 'all') list.push({ key: 'note', label: this.noteFilter === 'yes' ? '有备注' : '无备注' });
+                    if (this.chineseFilter !== 'all') list.push({ key: 'chinese', label: this.chineseFilter === 'yes' ? '有中文名' : '无中文名' });
+                }
+                if (this.searchQuery.trim()) list.push({ key: 'search', label: '搜索：' + this.searchQuery.trim() });
+                return list;
+            }
+
+            renderActive() {
+                const host = document.getElementById(`${this.containerId}-active`);
+                const toggleBtn = document.getElementById(`${this.containerId}-filterToggle`);
+                const list = this.activeFilters();
+                if (toggleBtn) {
+                    const cnt = toggleBtn.querySelector('.filter-count');
+                    const n = list.filter(x => x.key !== 'search').length;
+                    if (cnt) { cnt.textContent = n || ''; cnt.style.display = n ? 'inline-flex' : 'none'; }
+                }
+                if (!host) return;
+                if (!list.length) { host.innerHTML = ''; host.style.display = 'none'; return; }
+                host.style.display = 'flex';
+                host.innerHTML = list.map(f => `<button type="button" class="mod-active-chip" data-k="${f.key}">${escapeHtml(f.label)}<span>×</span></button>`).join('') + '<button type="button" class="mod-active-clear" data-k="clear">清除全部</button>';
+                host.querySelectorAll('button').forEach(b => {
+                    b.addEventListener('click', () => {
+                        const k = b.dataset.k;
+                        const input = document.getElementById(`${this.containerId}-search`);
+                        if (k === 'clear') {
+                            this.statusFilter = '全部'; this.videoFilter = 'all'; this.categoryFilter = '全部'; this.loaderFilter = '全部'; this.searchQuery = '';
+                            if (!this.simplified) { this.noteFilter = 'all'; this.chineseFilter = 'all'; }
+                            if (input) input.value = '';
+                        } else if (k === 'status') this.statusFilter = '全部';
+                        else if (k === 'video') this.videoFilter = 'all';
+                        else if (k === 'category') this.categoryFilter = '全部';
+                        else if (k === 'note') this.noteFilter = 'all';
+                        else if (k === 'chinese') this.chineseFilter = 'all';
+                        else if (k === 'loader') this.loaderFilter = '全部';
+                        else if (k === 'search') { this.searchQuery = ''; if (input) input.value = ''; }
+                        this.syncFilterButtons();
+                        this.applyFilters();
+                    });
+                });
+            }
+
+            syncFilterButtons() {
+                const sync = (groupId, activeVal) => {
+                    const g = document.getElementById(`${this.containerId}-${groupId}FilterGroup`);
+                    if (!g) return;
+                    g.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.value === String(activeVal)));
+                };
+                sync('category', this.categoryFilter);
+                sync('note', this.noteFilter);
+                sync('chinese', this.chineseFilter);
+                sync('video', this.videoFilter);
+                sync('loader', this.loaderFilter);
             }
 
             applyFilters() {
@@ -1272,7 +1564,6 @@
                 if (this.searchQuery.trim()) {
                     const q = this.searchQuery.toLowerCase();
                     filtered = filtered.filter(mod => {
-                        // Search all fields (not just table columns)
                         const searchFields = [
                             mod.name, mod.chineseName, mod.note, mod.steamId,
                             mod.mcmodId, mod.videoUrl, mod.category, mod.postUrl,
@@ -1288,62 +1579,76 @@
                     if (this.chineseFilter !== 'all') filtered = filtered.filter(mod => this.chineseFilter === 'yes' ? (mod.chineseName && mod.chineseName.trim()) : (!mod.chineseName || !mod.chineseName.trim()));
                 }
                 if (this.statusFilter !== '全部') filtered = filtered.filter(mod => mod.status === this.statusFilter);
-                if (this.videoFilter !== 'all') filtered = filtered.filter(mod => this.videoFilter === 'yes' ? (mod.videoUrl && mod.videoUrl.trim() !== '' && mod.videoUrl !== '视频待发布') : (!mod.videoUrl || mod.videoUrl.trim() === '' || mod.videoUrl === '视频待发布'));
+                if (this.videoFilter !== 'all') filtered = filtered.filter(mod => this.videoFilter === 'yes' ? this.hasVideo(mod) : !this.hasVideo(mod));
                 if (this.loaderFilter !== '全部') filtered = filtered.filter(mod => mod.loaders && mod.loaders.includes(this.loaderFilter));
                 this.filteredMods = filtered;
                 this.currentPage = 1;
-                this.renderTable();
+                this.updateStats();
+                this.bindStats();
+                this.renderActive();
+                this.renderList();
                 this.renderPagination();
             }
 
-            renderTable() {
-                const tbody = document.getElementById(`${this.containerId}-tbody`);
-                if (!tbody) return;
-                const columns = this.getColumns();
+            renderCard(mod, cols) {
+                let title = '', cn = '', statusHtml = '', tags = '', note = '';
+                const links = [];
+                const linkLabel = (col) => {
+                    if (col.linkText) return col.linkText;
+                    if (col.key === 'videoUrl') return '▶ 视频教程';
+                    if (col.key === 'postUrl') return '📝 模组私帖';
+                    return '🔗 链接';
+                };
+                cols.forEach(col => {
+                    const val = mod[col.key];
+                    if (col.key === 'name' || col.type === 'modName') {
+                        const link = this.getModLink(mod);
+                        const nm = escapeHtml(val || '-');
+                        title = link !== '#' ? `<a href="${link}" target="_blank" rel="noopener noreferrer">${nm}</a>` : nm;
+                    } else if (col.key === 'chineseName') {
+                        cn = val ? escapeHtml(val) : '';
+                    } else if (col.type === 'status') {
+                        statusHtml = `<span class="status-badge ${this.getStatusClass(val)}">${escapeHtml(val || '-')}</span>`;
+                    } else if (col.type === 'videoLink' || col.type === 'link') {
+                        if (val && String(val).trim()) links.push(`<a class="mod-link" href="${escapeHtml(val)}" target="_blank" rel="noopener noreferrer">${escapeHtml(linkLabel(col))}<span>↗</span></a>`);
+                    } else if (col.key === 'category' || col.key === 'loaders') {
+                        if (val) String(val).split('/').forEach(t => { t = t.trim(); if (t) tags += `<span class="mod-chip">${escapeHtml(t)}</span>`; });
+                    } else if (col.key === 'note') {
+                        if (val && String(val).trim()) note = escapeHtml(val);
+                    }
+                });
+                let idDisp = '';
+                if (!this.customColumns && mod.steamId) idDisp = `<span class="mod-id">${escapeHtml(mod.steamId)}</span>`;
+                else if (mod.id) idDisp = `<span class="mod-id">${escapeHtml(String(mod.id))}</span>`;
+                return `<article class="mod-card">` +
+                    `<div class="mod-card-main">` +
+                        `<div class="mod-card-title">${title}${idDisp}</div>` +
+                        (cn ? `<div class="mod-card-cn">${cn}</div>` : '') +
+                        `<div class="mod-card-tags">${statusHtml}${tags}</div>` +
+                        (note ? `<div class="mod-card-note">备注：${note}</div>` : '') +
+                    `</div>` +
+                    (links.length ? `<div class="mod-card-links">${links.join('')}</div>` : '') +
+                `</article>`;
+            }
+
+            renderList() {
+                const list = document.getElementById(`${this.containerId}-list`);
+                if (!list) return;
+                const cols = this.getColumns();
                 const start = (this.currentPage - 1) * this.pageSize;
                 const pageMods = this.filteredMods.slice(start, start + this.pageSize);
-                if (pageMods.length === 0) {
-                    tbody.innerHTML = `<tr><td colspan="${columns.length}" style="text-align:center; padding:40px;">没有匹配的模组</td></tr>`;
+                if (!pageMods.length) {
+                    list.innerHTML = '<div class="games-empty">没有匹配的模组</div>';
                     return;
                 }
-                let html = '';
-                pageMods.forEach(mod => {
-                    html += '<tr>';
-                    columns.forEach(col => {
-                        const val = mod[col.key];
-                        html += '<td>';
-                        switch (col.type) {
-                            case 'modName':
-                                const mLink = this.getModLink(mod);
-                                let idDisp = '';
-                                if (mod.steamId) idDisp = `<span class="mod-id">${mod.steamId}</span>`;
-                                else if (mod.id) idDisp = `<span class="mod-id">${mod.id}</span>`;
-                                html += `<a href="${mLink}" target="_blank" rel="noopener noreferrer">${escapeHtml(mod.name)}</a>${idDisp}`;
-                                break;
-                            case 'status':
-                                html += `<span class="status-badge ${this.getStatusClass(val)}">${escapeHtml(val || '-')}</span>`;
-                                break;
-                            case 'videoLink':
-                            case 'link':
-                                if (val && val.trim()) {
-                                    html += `<a href="${val}" target="_blank" rel="noopener noreferrer">${col.linkText || '🔗 链接'}</a>`;
-                                } else { html += '-'; }
-                                break;
-                            default:
-                                html += escapeHtml(val || '-');
-                        }
-                        html += '</td>';
-                    });
-                    html += '</tr>';
-                });
-                tbody.innerHTML = html;
+                list.innerHTML = pageMods.map(mod => this.renderCard(mod, cols)).join('');
             }
 
             renderPagination() {
                 const totalPages = Math.ceil(this.filteredMods.length / this.pageSize);
                 renderPaginationWithDots(`${this.containerId}-pagination`, this.currentPage, totalPages, (newPage) => {
                     this.currentPage = newPage;
-                    this.renderTable();
+                    this.renderList();
                     this.renderPagination();
                 });
             }
@@ -1351,106 +1656,78 @@
             render() {
                 const container = document.getElementById(this.containerId);
                 if (!container) return;
-                const columns = this.getColumns();
-                const headerHtml = columns.map(c => `<th>${c.label}</th>`).join('');
-
-                // Build the filter area
                 let filterInner = '';
-                filterInner += `<div class="filter-group"><div class="filter-group-header" onclick="window.toggleGroup(this)"><span class="group-arrow">▶</span><span>翻译状态</span></div><div class="filter-group-options collapsed" id="${this.containerId}-statusFilterGroup"></div></div>`;
                 if (!this.simplified) {
-                    filterInner += `<div class="filter-group"><div class="filter-group-header" onclick="window.toggleGroup(this)"><span class="group-arrow">▶</span><span>模组分类</span></div><div class="filter-group-options collapsed" id="${this.containerId}-categoryFilterGroup"></div></div>`;
-                    filterInner += `<div class="filter-group"><div class="filter-group-header" onclick="window.toggleGroup(this)"><span class="group-arrow">▶</span><span>备注</span></div><div class="filter-group-options collapsed" id="${this.containerId}-noteFilterGroup"><span class="filter-btn active" data-group="note" data-value="all">全部</span><span class="filter-btn" data-group="note" data-value="yes">有备注</span><span class="filter-btn" data-group="note" data-value="no">无备注</span></div></div>`;
-                    filterInner += `<div class="filter-group"><div class="filter-group-header" onclick="window.toggleGroup(this)"><span class="group-arrow">▶</span><span>中文名</span></div><div class="filter-group-options collapsed" id="${this.containerId}-chineseFilterGroup"><span class="filter-btn active" data-group="chinese" data-value="all">全部</span><span class="filter-btn" data-group="chinese" data-value="yes">有中文名</span><span class="filter-btn" data-group="chinese" data-value="no">无中文名</span></div></div>`;
+                    filterInner += `<div class="filter-group"><div class="filter-group-header"><span>模组分类</span></div><div class="filter-group-options" id="${this.containerId}-categoryFilterGroup"></div></div>`;
+                    filterInner += `<div class="filter-group"><div class="filter-group-header"><span>备注</span></div><div class="filter-group-options" id="${this.containerId}-noteFilterGroup"><span class="filter-btn active" data-group="note" data-value="all">全部</span><span class="filter-btn" data-group="note" data-value="yes">有备注</span><span class="filter-btn" data-group="note" data-value="no">无备注</span></div></div>`;
+                    filterInner += `<div class="filter-group"><div class="filter-group-header"><span>中文名</span></div><div class="filter-group-options" id="${this.containerId}-chineseFilterGroup"><span class="filter-btn active" data-group="chinese" data-value="all">全部</span><span class="filter-btn" data-group="chinese" data-value="yes">有中文名</span><span class="filter-btn" data-group="chinese" data-value="no">无中文名</span></div></div>`;
+                } else {
+                    filterInner += `<div class="filter-group"><div class="filter-group-header"><span>兼容加载器</span></div><div class="filter-group-options" id="${this.containerId}-loaderFilterGroup"></div></div>`;
+                    filterInner += `<div class="filter-group"><div class="filter-group-header"><span>模组分类</span></div><div class="filter-group-options" id="${this.containerId}-categoryFilterGroup"></div></div>`;
                 }
-                filterInner += `<div class="filter-group"><div class="filter-group-header" onclick="window.toggleGroup(this)"><span class="group-arrow">▶</span><span>视频教程</span></div><div class="filter-group-options collapsed" id="${this.containerId}-videoFilterGroup"><span class="filter-btn active" data-group="video" data-value="all">全部</span><span class="filter-btn" data-group="video" data-value="yes">有教程</span><span class="filter-btn" data-group="video" data-value="no">无教程</span></div></div>`;
-                if (this.simplified) {
-                    filterInner += `<div class="filter-group"><div class="filter-group-header" onclick="window.toggleGroup(this)"><span class="group-arrow">▶</span><span>兼容加载器</span></div><div class="filter-group-options collapsed" id="${this.containerId}-loaderFilterGroup"></div></div>`;
-                    filterInner += `<div class="filter-group"><div class="filter-group-header" onclick="window.toggleGroup(this)"><span class="group-arrow">▶</span><span>模组分类</span></div><div class="filter-group-options collapsed" id="${this.containerId}-categoryFilterGroup"></div></div>`;
-                }
-
+                filterInner += `<div class="filter-group"><div class="filter-group-header"><span>视频教程</span></div><div class="filter-group-options" id="${this.containerId}-videoFilterGroup"><span class="filter-btn active" data-group="video" data-value="all">全部</span><span class="filter-btn" data-group="video" data-value="yes">有教程</span><span class="filter-btn" data-group="video" data-value="no">无教程</span></div></div>`;
                 const placeholder = this.simplified ? '搜索模组名称、中文名或链接...' : '搜索模组名称、中文名、ID或备注...';
-                let html = `
-                    <div id="${this.containerId}-stats" class="stats-bar">加载统计中...</div>
-                    <div class="search-box"><input type="text" id="${this.containerId}-search" placeholder="${placeholder}"></div>
-                    <div class="filter-section">
-                        <div class="filter-header" id="${this.containerId}-filterToggle"><span><span>🔍</span> 高级筛选</span><span class="arrow">▼</span></div>
-                        <div class="filter-content" id="${this.containerId}-filterContent">${filterInner}</div>
+                container.innerHTML = `
+                    <div id="${this.containerId}-stats" class="mod-stats" role="group" aria-label="按翻译状态筛选"></div>
+                    <div class="mod-toolbar">
+                        <div class="search-box mod-search"><input type="text" id="${this.containerId}-search" placeholder="${placeholder}"></div>
+                        <button type="button" class="mod-filter-toggle${this.filterCollapsed ? ' collapsed' : ''}" id="${this.containerId}-filterToggle">筛选<span class="filter-count"></span><i>▼</i></button>
                     </div>
-                    <div class="table-responsive"><table class="mod-table"><thead><tr>${headerHtml}</tr></thead><tbody id="${this.containerId}-tbody"></tbody></table></div>
+                    <div class="mod-filter-panel${this.filterCollapsed ? ' collapsed' : ''}" id="${this.containerId}-filterContent">${filterInner}</div>
+                    <div class="mod-active" id="${this.containerId}-active" style="display:none"></div>
+                    <div class="mod-cards" id="${this.containerId}-list"></div>
                     <div class="pagination" id="${this.containerId}-pagination"></div>
                 `;
-                container.innerHTML = html;
 
-                // Collapse toggle
                 const filterToggle = document.getElementById(`${this.containerId}-filterToggle`);
-                const filterContent = document.getElementById(`${this.containerId}-filterContent`);
-                if (filterToggle) {
+                const filterPanel = document.getElementById(`${this.containerId}-filterContent`);
+                if (filterToggle && filterPanel) {
                     filterToggle.addEventListener('click', () => {
                         this.filterCollapsed = !this.filterCollapsed;
-                        filterContent.classList.toggle('collapsed', this.filterCollapsed);
+                        filterPanel.classList.toggle('collapsed', this.filterCollapsed);
                         filterToggle.classList.toggle('collapsed', this.filterCollapsed);
                     });
                 }
 
-                // Translation-status filter
-                const statusSet = new Set();
-                this.allMods.forEach(mod => { if (mod.status) statusSet.add(mod.status); });
-                const statusList = ['全部', ...Array.from(statusSet).sort()];
-                const statusGroup = document.getElementById(`${this.containerId}-statusFilterGroup`);
-                if (statusGroup) {
-                    statusGroup.innerHTML = statusList.map(s => `<span class="filter-btn ${s==='全部'?'active':''}" data-group="status" data-value="${s}">${s}</span>`).join('');
-                    statusGroup.querySelectorAll('[data-group="status"]').forEach(btn => {
+                // Mod-category filter
+                const catSet = new Set();
+                this.allMods.forEach(mod => {
+                    if (mod.category) mod.category.split('/').forEach(c => { if (c.trim()) catSet.add(c.trim()); });
+                });
+                const catList = ['全部', ...Array.from(catSet).sort()];
+                const catGroup = document.getElementById(`${this.containerId}-categoryFilterGroup`);
+                if (catGroup) {
+                    catGroup.innerHTML = catList.map(c => `<span class="filter-btn ${c === '全部' ? 'active' : ''}" data-group="category" data-value="${escapeHtml(c)}">${escapeHtml(c)}</span>`).join('');
+                    catGroup.querySelectorAll('[data-group="category"]').forEach(btn => {
                         btn.addEventListener('click', () => {
-                            statusGroup.querySelectorAll('[data-group="status"]').forEach(b=>b.classList.remove('active'));
+                            catGroup.querySelectorAll('[data-group="category"]').forEach(b => b.classList.remove('active'));
                             btn.classList.add('active');
-                            this.statusFilter = btn.dataset.value;
+                            this.categoryFilter = btn.dataset.value;
                             this.applyFilters();
                         });
                     });
                 }
 
-                // Mod-category filter (Project Zomboid only)
                 if (!this.simplified) {
-                    const catSet = new Set();
-                    this.allMods.forEach(mod => {
-                        if (mod.category) mod.category.split('/').forEach(c => { if (c.trim()) catSet.add(c.trim()); });
-                    });
-                    const catList = ['全部', ...Array.from(catSet).sort()];
-                    const catGroup = document.getElementById(`${this.containerId}-categoryFilterGroup`);
-                    if (catGroup) {
-                        catGroup.innerHTML = catList.map(c => `<span class="filter-btn ${c==='全部'?'active':''}" data-group="category" data-value="${c}">${c}</span>`).join('');
-                        catGroup.querySelectorAll('[data-group="category"]').forEach(btn => {
-                            btn.addEventListener('click', () => {
-                                catGroup.querySelectorAll('[data-group="category"]').forEach(b=>b.classList.remove('active'));
-                                btn.classList.add('active');
-                                this.categoryFilter = btn.dataset.value;
-                                this.applyFilters();
-                            });
-                        });
-                    }
-                }
-
-                // Project Zomboid-only filter bindings
-                if (!this.simplified) {
-                    ['note','chinese'].forEach(group => {
+                    ['note', 'chinese'].forEach(group => {
                         const g = document.getElementById(`${this.containerId}-${group}FilterGroup`);
                         if (g) g.querySelectorAll(`[data-group="${group}"]`).forEach(btn => {
                             btn.addEventListener('click', () => {
-                                g.querySelectorAll(`[data-group="${group}"]`).forEach(b=>b.classList.remove('active'));
+                                g.querySelectorAll(`[data-group="${group}"]`).forEach(b => b.classList.remove('active'));
                                 btn.classList.add('active');
-                                this[group+'Filter'] = btn.dataset.value;
+                                this[group + 'Filter'] = btn.dataset.value;
                                 this.applyFilters();
                             });
                         });
                     });
                 }
 
-                // Video filter (generic)
+                // Video filter
                 const videoGroup = document.getElementById(`${this.containerId}-videoFilterGroup`);
                 if (videoGroup) {
                     videoGroup.querySelectorAll('[data-group="video"]').forEach(btn => {
                         btn.addEventListener('click', () => {
-                            videoGroup.querySelectorAll('[data-group="video"]').forEach(b=>b.classList.remove('active'));
+                            videoGroup.querySelectorAll('[data-group="video"]').forEach(b => b.classList.remove('active'));
                             btn.classList.add('active');
                             this.videoFilter = btn.dataset.value;
                             this.applyFilters();
@@ -1458,7 +1735,6 @@
                     });
                 }
 
-                // Compatible-loader filter (compact mode)
                 if (this.simplified) {
                     const loaderSet = new Set();
                     this.allMods.forEach(mod => {
@@ -1467,42 +1743,22 @@
                     const loaderList = ['全部', ...Array.from(loaderSet).sort()];
                     const loaderGroup = document.getElementById(`${this.containerId}-loaderFilterGroup`);
                     if (loaderGroup) {
-                        loaderGroup.innerHTML = loaderList.map(l => `<span class="filter-btn ${l==='全部'?'active':''}" data-group="loader" data-value="${l}">${l}</span>`).join('');
+                        loaderGroup.innerHTML = loaderList.map(l => `<span class="filter-btn ${l === '全部' ? 'active' : ''}" data-group="loader" data-value="${escapeHtml(l)}">${escapeHtml(l)}</span>`).join('');
                         loaderGroup.querySelectorAll('[data-group="loader"]').forEach(btn => {
                             btn.addEventListener('click', () => {
-                                loaderGroup.querySelectorAll('[data-group="loader"]').forEach(b=>b.classList.remove('active'));
+                                loaderGroup.querySelectorAll('[data-group="loader"]').forEach(b => b.classList.remove('active'));
                                 btn.classList.add('active');
                                 this.loaderFilter = btn.dataset.value;
                                 this.applyFilters();
                             });
                         });
                     }
-                    // Mod-category filter
-                    const catSet = new Set();
-                    this.allMods.forEach(mod => {
-                        if (mod.category) mod.category.split('/').forEach(c => { if (c.trim()) catSet.add(c.trim()); });
-                    });
-                    const catList = ['全部', ...Array.from(catSet).sort()];
-                    const catGroup = document.getElementById(`${this.containerId}-categoryFilterGroup`);
-                    if (catGroup) {
-                        catGroup.innerHTML = catList.map(c => `<span class="filter-btn ${c==='全部'?'active':''}" data-group="category" data-value="${c}">${c}</span>`).join('');
-                        catGroup.querySelectorAll('[data-group="category"]').forEach(btn => {
-                            btn.addEventListener('click', () => {
-                                catGroup.querySelectorAll('[data-group="category"]').forEach(b=>b.classList.remove('active'));
-                                btn.classList.add('active');
-                                this.categoryFilter = btn.dataset.value;
-                                this.applyFilters();
-                            });
-                        });
-                    }
                 }
 
-                // Search box
                 const searchBox = document.getElementById(`${this.containerId}-search`);
                 if (searchBox) {
                     searchBox.addEventListener('input', (e) => { this.searchQuery = e.target.value; this.applyFilters(); });
                 }
-                this.updateStats();
                 this.applyFilters();
             }
         }
@@ -2189,88 +2445,182 @@
             }
         }
 
-        // ---------- Game card list ----------
+        // ---------- Projects hub (v3f: one type chip + 专题 chip per card) ----------
+        var P3_GENRES = [
+            { id: 'survival', name: '生存', en: 'SURVIVAL' },
+            { id: 'sandbox', name: '沙盒', en: 'SANDBOX' },
+            { id: 'openworld', name: '开放世界', en: 'OPEN WORLD' },
+            { id: 'rpg', name: '角色扮演', en: 'RPG' },
+            { id: 'vn', name: '视觉小说', en: 'VISUAL NOVEL' },
+            { id: 'adventure', name: '冒险', en: 'ADVENTURE' },
+            { id: 'horror', name: '恐怖', en: 'HORROR' },
+            { id: 'fighting', name: '格斗', en: 'FIGHTING' }
+        ];
+        // 一个项目只挂一个游戏类型；有专题的再挂「专题」胶囊
+        var P3_TAGS = {
+            pz: ['survival'],
+            sonsoftheforest: ['survival'],
+            minecraft: ['sandbox'],
+            luoke: ['openworld'],
+            mhr: ['rpg'],
+            '7days': ['vn'],
+            onlyyou: ['vn'],
+            room: ['vn'],
+            lifeisstrange: ['adventure'],
+            whiteday: ['horror'],
+            jojo: ['fighting']
+        };
+        var P3_TAGNAME = { subsite: '专题' };
+        P3_GENRES.forEach(function (t) { P3_TAGNAME[t.id] = t.name; });
+        var P3_SHORT = {
+            pz: '僵尸毁灭工程', minecraft: '我的世界', sonsoftheforest: '森林之子', mhr: '怪物猎人崛起',
+            luoke: '洛克王国', jojo: 'JOJO', whiteday: '白色情人节', lifeisstrange: '奇异人生', '7days': '七日', onlyyou: '仅你一人', room: 'ROOM'
+        };
+        var P3_SUBSITE_IDS = ['pz', 'mhr', 'luoke'];
+        var p3State = { cat: 'all', q: '' };
+        var p3Updates = null;
         let gamesData = [];
-        let currentFilter = '';
 
         async function loadGames() {
-            const grid = document.getElementById('gamesGrid');
+            const updP = fetch('data/project-updates.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+            var loaded = false;
             try {
                 const res = await fetch('data/games.json');
                 if (!res.ok) throw new Error();
                 gamesData = await res.json();
-                renderGameCards();
+                if (!Array.isArray(gamesData)) throw new Error();
+                loaded = true;
+                renderP3();
+                restoreP3Scroll();
             } catch (err) {
-                grid.innerHTML = '<div class="games-empty">加载失败，请检查 data/games.json</div>';
+                document.getElementById('p3Groups').innerHTML = '<div class="games-empty">加载失败，请检查 data/games.json</div>';
             }
+            p3Updates = await updP;
+            if (p3Updates) { if (loaded) renderP3(); renderP3Recent(); }
         }
 
-        function renderGameCards() {
-            const grid = document.getElementById('gamesGrid');
-            const countEl = document.getElementById('gamesCount');
-            const filtered = gamesData.filter(g =>
-                currentFilter === '' || g.name.includes(currentFilter)
-            );
-            if (countEl) countEl.textContent = currentFilter ? ('匹配 ' + filtered.length + ' / ' + gamesData.length) : (gamesData.length + ' 个');
-            if (filtered.length === 0) {
-                grid.innerHTML = '<div class="games-empty">没有找到相关游戏</div>';
-                return;
-            }
-            grid.innerHTML = filtered.map(g => {
-                const no = String(gamesData.indexOf(g) + 1).padStart(2, '0');
-                return `
-                <button type="button" class="game-row" data-id="${escapeHtml(g.id)}">
-                    <span class="gr-no">${no}</span>
-                    <span class="gr-icon" aria-hidden="true">${g.icon || '🎮'}</span>
-                    <span class="gr-main">
-                        <span class="gr-name">${escapeHtml(g.name)}</span>
-                        <span class="gr-desc">${escapeHtml(g.description)}</span>
-                    </span>
-                    <span class="gr-go" aria-hidden="true">→</span>
-                </button>`;
-            }).join('');
+        function restoreP3Scroll() {
+            try {
+                var saved = parseInt(sessionStorage.getItem('p3Scroll') || '', 10);
+                if (!isNaN(saved) && saved > 0) {
+                    sessionStorage.removeItem('p3Scroll');
+                    requestAnimationFrame(function () { var v = document.querySelector('.view'); if (v) v.scrollTop = saved; });
+                }
+            } catch (e) {}
+        }
 
-            document.querySelectorAll('.game-row').forEach(row => {
-                row.addEventListener('click', async () => {
-                    const id = row.dataset.id;
-                    const game = gamesData.find(g => g.id === id);
-                    if (game) {
-                        document.getElementById('gamesGridView').style.display = 'none';
-                        document.getElementById('gameDetailView').style.display = 'block';
-                        showDetailHead(game);
-                        document.title = game.name + ' - 千白分享';
-                        const _v = document.querySelector('.view'); if (_v) _v.scrollTop = 0;
-                        await loadGameDetail(game);
-                    }
+        function p3TagsOf(g) { return P3_TAGS[g.id] || []; }
+        function p3IsSub(g) { return P3_SUBSITE_IDS.indexOf(g.id) > -1; }
+
+        function p3Matches(g) {
+            var cat = p3State.cat;
+            if (cat === 'subsite') { if (!p3IsSub(g)) return false; }
+            else if (cat !== 'all' && p3TagsOf(g).indexOf(cat) < 0) return false;
+            if (p3State.q) {
+                var q = p3State.q.toLowerCase();
+                var hay = String(g.name || '') + ' ' + String(g.description || '') + ' ' + p3TagsOf(g).map(function (t) { return P3_TAGNAME[t] || ''; }).join(' ');
+                if (p3IsSub(g)) hay += ' 专题';
+                if (hay.toLowerCase().indexOf(q) < 0) return false;
+            }
+            return true;
+        }
+
+        function p3Chips(g, cls) {
+            var html = '';
+            if (p3IsSub(g)) html += '<span class="p3-chip p3-chip-sub">专题</span>';
+            html += p3TagsOf(g).map(function (t) {
+                return '<span class="p3-chip">' + escapeHtml(P3_TAGNAME[t] || t) + '</span>';
+            }).join('');
+            if (!html) return '';
+            return '<span class="p3-chips' + (cls ? ' ' + cls : '') + '">' + html + '</span>';
+        }
+
+        function p3Updated(gid) {
+            if (!p3Updates || !p3Updates.games) return '';
+            var d = p3Updates.games[gid];
+            return typeof d === 'string' ? d.slice(5) : '';
+        }
+
+        function p3CardHtml(g) {
+            var upd = p3Updated(g.id);
+            var inner = '<span class="p3-ico" aria-hidden="true">' + (g.icon || '🎮') + '</span>' +
+                '<span class="p3-card-main"><b>' + escapeHtml(g.name) + '</b><small>' + escapeHtml(g.description) + '</small>' + p3Chips(g, 'p3-card-chips') + '</span>' +
+                (upd ? '<span class="p3-card-date">更新 ' + escapeHtml(upd) + '</span>' : '') +
+                '<span class="p3-arrow" aria-hidden="true">→</span>';
+            return '<a class="p3-card" href="' + escapeHtml(g.id) + '.html" data-id="' + escapeHtml(g.id) + '">' + inner + '</a>';
+        }
+
+        function renderP3() {
+            var counts = { all: gamesData.length, subsite: gamesData.filter(p3IsSub).length };
+            P3_GENRES.forEach(function (c) { counts[c.id] = gamesData.filter(function (g) { return p3TagsOf(g).indexOf(c.id) > -1; }).length; });
+            var tabsHtml = '<button type="button" class="p3-tab' + (p3State.cat === 'all' ? ' is-on' : '') + '" role="tab" aria-selected="' + (p3State.cat === 'all') + '" data-cat="all">全部<span>' + counts.all + '</span></button>';
+            tabsHtml += '<button type="button" class="p3-tab p3-tab-special' + (p3State.cat === 'subsite' ? ' is-on' : '') + '" role="tab" aria-selected="' + (p3State.cat === 'subsite') + '" data-cat="subsite">专题<span>' + counts.subsite + '</span></button>';
+            P3_GENRES.forEach(function (c) {
+                if (!counts[c.id]) return;
+                tabsHtml += '<button type="button" class="p3-tab' + (p3State.cat === c.id ? ' is-on' : '') + '" role="tab" aria-selected="' + (p3State.cat === c.id) + '" data-cat="' + c.id + '">' + c.name + '<span>' + counts[c.id] + '</span></button>';
+            });
+            var tabs = document.getElementById('p3Tabs');
+            tabs.innerHTML = tabsHtml;
+            tabs.querySelectorAll('.p3-tab').forEach(function (b) {
+                b.addEventListener('click', function () { p3State.cat = b.dataset.cat; renderP3(); });
+            });
+
+            var visible = gamesData.filter(p3Matches);
+            var order = {};
+            P3_GENRES.forEach(function (c, i) { order[c.id] = i; });
+            visible = visible.slice().sort(function (a, b) {
+                var ia = order[p3TagsOf(a)[0]], ib = order[p3TagsOf(b)[0]];
+                if (ia === undefined) ia = 999;
+                if (ib === undefined) ib = 999;
+                if (ia !== ib) return ia - ib;
+                return gamesData.indexOf(a) - gamesData.indexOf(b);
+            });
+            var listHtml = visible.length
+                ? '<div class="p3-cards">' + visible.map(p3CardHtml).join('') + '</div>'
+                : '<div class="games-empty">没有找到相关项目</div>';
+            document.getElementById('p3Groups').innerHTML = listHtml;
+
+            var moreNote = document.getElementById('p3MoreNote');
+            if (moreNote) {
+                if (p3State.q) moreNote.textContent = '搜索「' + p3State.q + '」· ' + visible.length + ' 个';
+                else if (p3State.cat === 'all') moreNote.textContent = '按游戏类型浏览 · ' + visible.length + ' 个';
+                else if (p3State.cat === 'subsite') moreNote.textContent = '有专题的项目 · ' + visible.length + ' 个';
+                else moreNote.textContent = '类型「' + (P3_TAGNAME[p3State.cat] || p3State.cat) + '」· ' + visible.length + ' 个';
+            }
+
+            document.querySelectorAll('#p3Groups .p3-card').forEach(function (el) {
+                el.addEventListener('click', function () {
+                    try { var v = document.querySelector('.view'); if (v) sessionStorage.setItem('p3Scroll', String(v.scrollTop)); } catch (e) {}
                 });
             });
         }
 
-        function showDetailHead(game) {
-            const head = document.getElementById('detailHead');
-            if (!head) return;
-            const idx = gamesData.findIndex(g => g.id === game.id);
-            const no = String(idx + 1).padStart(2, '0');
-            head.innerHTML = '<span class="section-index">GAME · ' + no + '</span>' +
-                '<h2><span class="dh-icon" aria-hidden="true">' + (game.icon || '🎮') + '</span>' + escapeHtml(game.name) + '</h2>' +
-                '<p>' + escapeHtml(game.description) + '</p>';
+        function renderP3Recent() {
+            var sec = document.getElementById('p3Recent');
+            var host = document.getElementById('p3RecentList');
+            if (!sec || !host) return;
+            try {
+                var items = (p3Updates && Array.isArray(p3Updates.items)) ? p3Updates.items : [];
+                if (!items.length) { sec.style.display = 'none'; return; }
+                var shown = items.slice(0, 5);
+                host.innerHTML = shown.map(function (it) {
+                    var date = String((it && it.date) || '');
+                    var tags = (it && Array.isArray(it.games) ? it.games : []).map(function (gid) { return '<span class="p3-rec-tag">' + escapeHtml(P3_SHORT[gid] || gid) + '</span>'; }).join('');
+                    return '<li class="p3-rec"><span class="p3-rec-date">' + escapeHtml(date.slice(5)) + '</span>' + tags + '<span class="p3-rec-title">' + escapeHtml((it && it.title) || '') + '</span></li>';
+                }).join('');
+                sec.style.display = '';
+                var note = document.getElementById('p3RecentNote');
+                if (note) note.textContent = '全站 · 最近 ' + shown.length + ' 次内容更新';
+            } catch (e) { sec.style.display = 'none'; }
         }
 
-        function backToGrid() {
-            document.getElementById('gamesGridView').style.display = 'block';
-            document.getElementById('gameDetailView').style.display = 'none';
-            document.title = '项目 - 千白分享';
-            const _v = document.querySelector('.view'); if (_v) _v.scrollTop = 0;
-        }
-
-        document.getElementById('searchInput').addEventListener('input', (e) => {
-            currentFilter = e.target.value;
-            renderGameCards();
+        document.getElementById('p3Search').addEventListener('input', function (e) {
+            p3State.q = e.target.value.trim();
+            renderP3();
         });
-        document.getElementById('backToGridBtn').addEventListener('click', backToGrid);
 
         loadGames();
-    
+
 </script>
 <!-- 51.la site analytics -->
     <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
