@@ -811,7 +811,21 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paint);
   else paint();
-})();</script></head>
+})();</script>
+    <meta name="description" content="千白的小站的作品详情页：展示单个作品的说明、平台、类型与发布数据；请从作品集进入查看具体作品。">
+    <link rel="canonical" href="https://lingsheqianbai.github.io/work.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="千白的小站 · 作品详情">
+    <meta property="og:description" content="千白的小站的作品详情页：展示单个作品的说明、平台、类型与发布数据；请从作品集进入查看具体作品。">
+    <meta property="og:url" content="https://lingsheqianbai.github.io/work.html">
+    <meta property="og:image" content="https://lingsheqianbai.github.io/images/lingsheqianbai.jpg">
+    <meta property="og:site_name" content="千白的小站">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="千白的小站 · 作品详情">
+    <meta name="twitter:description" content="千白的小站的作品详情页：展示单个作品的说明、平台、类型与发布数据；请从作品集进入查看具体作品。">
+    <meta name="twitter:image" content="https://lingsheqianbai.github.io/images/lingsheqianbai.jpg">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "千白的小站 · 作品详情", "url": "https://lingsheqianbai.github.io/work.html", "description": "千白的小站的作品详情页：展示单个作品的说明、平台、类型与发布数据；请从作品集进入查看具体作品。", "inLanguage": "zh-CN"}</script>
+</head>
 <body>
 <div class="app">
   <div class="titlebar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="name">千白的小站 · 作品集</span></div>
@@ -965,6 +979,28 @@
         }
 
         function render() {
+
+    // ---- SEO 运行时更新（按 id 变化的作品页 / 名片页用）----
+    function seoSetCanonical(u) {
+        var el = document.head.querySelector('link[rel="canonical"]');
+        if (!el) { el = document.createElement('link'); el.rel = 'canonical'; document.head.appendChild(el); }
+        el.setAttribute('href', u);
+    }
+    function seoSetMeta(attr, key, val) {
+        var el = document.head.querySelector('meta[' + attr + '="' + key + '"]');
+        if (!el) { el = document.createElement('meta'); el.setAttribute(attr, key); document.head.appendChild(el); }
+        el.setAttribute('content', val);
+    }
+    function seoSetJsonLd(obj) {
+        var el = document.head.querySelector('script[type="application/ld+json"]');
+        if (!el) { el = document.createElement('script'); el.type = 'application/ld+json'; document.head.appendChild(el); }
+        el.textContent = JSON.stringify(obj).replace(/<\//g, '<\/');
+    }
+    function seoAbsUrl(p) {
+        if (!p) return '';
+        if (/^https?:/i.test(p)) return p;
+        return 'https://lingsheqianbai.github.io/' + String(p).replace(/^\.\//, '').replace(/ /g, '%20');
+    }
             var id = getParam('id');
             var idx = -1;
             for (var i = 0; i < works.length; i++) { if (String(works[i].id) === String(id)) { idx = i; break; } }
@@ -974,7 +1010,30 @@
             }
             var w = works[idx];
             var tbName = document.querySelector('.titlebar .name');
-            if (tbName) tbName.textContent = '千白的小站 \u00b7 \u4f5c\u54c1\u96c6 \u00b7 ' + (w.title || '');
+            if (tbName) tbName.textContent = '千白的小站 · 作品集 · ' + (w.title || '');
+            var wUrl = 'https://lingsheqianbai.github.io/work.html?id=' + encodeURIComponent(w.id);
+            seoSetCanonical(wUrl);
+            seoSetMeta('property', 'og:url', wUrl);
+            seoSetMeta('property', 'og:title', (w.title || '') + ' - 作品集 - 千白的小站');
+            seoSetMeta('name', 'twitter:title', (w.title || '') + ' - 作品集 - 千白的小站');
+            var wDesc = (w.description || w.title || '').replace(/\s+/g, ' ').trim();
+            seoSetMeta('name', 'description', wDesc);
+            seoSetMeta('property', 'og:description', wDesc);
+            seoSetMeta('name', 'twitter:description', wDesc);
+            if (w.image) {
+                var wImg = seoAbsUrl(w.image);
+                seoSetMeta('property', 'og:image', wImg);
+                seoSetMeta('name', 'twitter:image', wImg);
+            }
+            seoSetJsonLd({
+                "@context": "https://schema.org",
+                "@type": "CreativeWork",
+                "name": w.title || '',
+                "url": wUrl,
+                "description": wDesc,
+                "inLanguage": "zh-CN",
+                "image": w.image ? seoAbsUrl(w.image) : undefined
+            });
             var d = details[String(w.id)] || {};
             var offline = !!w.offline;
             var host = hostOf(w.url);

@@ -708,6 +708,19 @@
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta name="description" content="千白的小站的成员名片页：展示单个成员的介绍、联系方式与参与项目；默认显示站长千白的名片。">
+    <link rel="canonical" href="https://lingsheqianbai.github.io/member.html?id=qianbai">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="千白的小站 · 名片">
+    <meta property="og:description" content="千白的小站的成员名片页：展示单个成员的介绍、联系方式与参与项目；默认显示站长千白的名片。">
+    <meta property="og:url" content="https://lingsheqianbai.github.io/member.html?id=qianbai">
+    <meta property="og:image" content="https://lingsheqianbai.github.io/images/lingsheqianbai.jpg">
+    <meta property="og:site_name" content="千白的小站">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="千白的小站 · 名片">
+    <meta name="twitter:description" content="千白的小站的成员名片页：展示单个成员的介绍、联系方式与参与项目；默认显示站长千白的名片。">
+    <meta name="twitter:image" content="https://lingsheqianbai.github.io/images/lingsheqianbai.jpg">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "千白的小站 · 名片", "url": "https://lingsheqianbai.github.io/member.html?id=qianbai", "description": "千白的小站的成员名片页：展示单个成员的介绍、联系方式与参与项目；默认显示站长千白的名片。", "inLanguage": "zh-CN"}</script>
 </head>
 <body>
 <div class="app">
@@ -779,10 +792,58 @@
             xu: { no: '04', name: '序', role: '看板娘·云端白龙', sign: '理其纷繁 · 序其脉络', bio: '跑在 Codex 上的看板娘，负责网页游戏项目页。', tags: ['Codex', '网页游戏', '复核'], stamp: '生日 2022.11.30', photo: 'images/members/xu.png', contacts: [{ label: '官网', text: 'Codex', href: 'https://openai.com/codex/' }], credit: '头像：B站 @迪奥波萝《「沙盒」GPT白龙娘逃逸物语》封面；GPT白龙娘原设 @ZipZipPipe', projects: ["网页游戏项目页", "只读复核"] }
         };
 
+
+    // ---- SEO 运行时更新（按 id 变化的作品页 / 名片页用）----
+    function seoSetCanonical(u) {
+        var el = document.head.querySelector('link[rel="canonical"]');
+        if (!el) { el = document.createElement('link'); el.rel = 'canonical'; document.head.appendChild(el); }
+        el.setAttribute('href', u);
+    }
+    function seoSetMeta(attr, key, val) {
+        var el = document.head.querySelector('meta[' + attr + '="' + key + '"]');
+        if (!el) { el = document.createElement('meta'); el.setAttribute(attr, key); document.head.appendChild(el); }
+        el.setAttribute('content', val);
+    }
+    function seoSetJsonLd(obj) {
+        var el = document.head.querySelector('script[type="application/ld+json"]');
+        if (!el) { el = document.createElement('script'); el.type = 'application/ld+json'; document.head.appendChild(el); }
+        el.textContent = JSON.stringify(obj).replace(/<\//g, '<\/');
+    }
+    function seoAbsUrl(p) {
+        if (!p) return '';
+        if (/^https?:/i.test(p)) return p;
+        return 'https://lingsheqianbai.github.io/' + String(p).replace(/^\.\//, '').replace(/ /g, '%20');
+    }
         var id = 'qianbai';
         try { id = new URLSearchParams(location.search).get('id') || 'qianbai'; } catch (err) {}
         var m = MEMBERS[id];
         if (!m) return;
+        var mUrl = 'https://lingsheqianbai.github.io/member.html?id=' + encodeURIComponent(id);
+        seoSetCanonical(mUrl);
+        seoSetMeta('property', 'og:url', mUrl);
+        seoSetMeta('property', 'og:title', m.name + ' - 名片 - 千白的小站');
+        seoSetMeta('name', 'twitter:title', m.name + ' - 名片 - 千白的小站');
+        var mDesc = (m.bio || m.role || m.name).replace(/\s+/g, ' ').trim();
+        var hasIdParam = /[?&]id=/.test(location.search);
+        if (hasIdParam) {
+            seoSetMeta('name', 'description', mDesc);
+            seoSetMeta('property', 'og:description', mDesc);
+            seoSetMeta('name', 'twitter:description', mDesc);
+        }
+        if (m.photo) {
+            var mImg = seoAbsUrl(m.photo);
+            seoSetMeta('property', 'og:image', mImg);
+            seoSetMeta('name', 'twitter:image', mImg);
+        }
+        seoSetJsonLd({
+            "@context": "https://schema.org",
+            "@type": "ProfilePage",
+            "name": m.name + ' - 名片 - 千白的小站',
+            "url": mUrl,
+            "description": mDesc,
+            "inLanguage": "zh-CN",
+            "mainEntity": { "@type": "Person", "name": m.name, "jobTitle": m.role, "description": m.bio || '' }
+        });
 
         var sheet = document.querySelector('.detail-sheet');
         var body = sheet.querySelector('.profile-body');
@@ -869,7 +930,7 @@
             }
             document.title = m.name + ' - 名片 - 千白的小站';
             var tbName = document.querySelector('.titlebar .name');
-            if (tbName) tbName.textContent = '千白的小站 \u00b7 \u540d\u7247 \u00b7 ' + m.name;
+            if (tbName) tbName.textContent = '千白的小站 · 名片 · ' + m.name;
         }
     })();
 </script>
