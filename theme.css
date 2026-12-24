@@ -90,7 +90,14 @@ html[data-theme="dark"] .wk-plate { background-image: radial-gradient(rgba(242, 
 html[data-theme="dark"] .wk-plate-num { color: rgba(242, 242, 242, .10); }
 html[data-theme="dark"] .wk-plate-idx { background: rgba(25, 25, 25, .82); color: #F2F2F2; }
 
-/* ---------- 8. 阴影：暗色下加深，浮层才有层次 ---------- */
+/* ---------- 8. 首页热力图：深色下色阶要翻过来（越亮 = 越多，与浅色方向相反） ---------- */
+html[data-theme="dark"] .hm-cell { background: #2D2D2D; }
+html[data-theme="dark"] .hm-cell.l1 { background: #3A3A3A; }
+html[data-theme="dark"] .hm-cell.l2 { background: #55554F; }
+html[data-theme="dark"] .hm-cell.l3 { background: #8A8F87; }
+html[data-theme="dark"] .hm-cell.l4 { background: #F2F2F2; }
+
+/* ---------- 9. 阴影：暗色下加深，浮层才有层次 ---------- */
 html[data-theme="dark"] .rbgm-pop { box-shadow: 0 10px 28px rgba(0, 0, 0, .55); }
 html[data-theme="dark"] .mhr-global-results { box-shadow: 0 10px 28px rgba(0, 0, 0, .55); }
 html[data-theme="dark"] .pv-card { box-shadow: 0 18px 44px rgba(0, 0, 0, .50); }
@@ -100,11 +107,11 @@ html[data-theme="dark"] .wk-card:hover { box-shadow: 0 10px 24px rgba(0, 0, 0, .
 html[data-theme="dark"] .pg-btn:hover { box-shadow: 0 10px 24px rgba(0, 0, 0, .45); }
 html[data-theme="dark"] .pf:hover { box-shadow: 0 16px 36px rgba(0, 0, 0, .50); }
 
-/* ---------- 9. 浮层底色 ---------- */
+/* ---------- 10. 浮层底色 ---------- */
 html[data-theme="dark"] .pd-lightbox { background: rgba(10, 10, 10, .90); }
 html[data-theme="dark"] .img-modal { background: rgba(10, 10, 10, .90); }
 
-/* ---------- 10. 提示框闪光（暗底上要用亮环） ---------- */
+/* ---------- 11. 提示框闪光（暗底上要用亮环） ---------- */
 html[data-theme="dark"] .mhr-item.flash { animation-name: mhrFlashDark; }
 @keyframes mhrFlashDark {
     0% { box-shadow: 0 0 0 0 rgba(242, 242, 242, .35); }
@@ -112,11 +119,11 @@ html[data-theme="dark"] .mhr-item.flash { animation-name: mhrFlashDark; }
     100% { box-shadow: 0 0 0 0 rgba(242, 242, 242, 0); }
 }
 
-/* ---------- 11. JS 生成的行内样式（浅底改暗底） ---------- */
+/* ---------- 12. JS 生成的行内样式（浅底改暗底） ---------- */
 html[data-theme="dark"] div[style*="rgba(0,0,0,0.04)"] { background: rgba(255, 255, 255, .06) !important; }
 html[data-theme="dark"] div[style*="rgba(0,0,0,0.55)"] { background: rgba(0, 0, 0, .72) !important; }
 
-/* ---------- 12. 帖子正文里手写的行内样式 ---------- */
+/* ---------- 13. 帖子正文里手写的行内样式 ---------- */
 html[data-theme="dark"] .pd-article td[style*="#ddd"],
 html[data-theme="dark"] .pd-article th[style*="#ddd"] { border-color: #3C3C3C !important; }
 html[data-theme="dark"] .pd-article td[style*="#000"],
@@ -128,7 +135,7 @@ html[data-theme="dark"] .pd-article blockquote[style*="#fffbfd"] {
     border-left-color: #D98FA4 !important;
 }
 
-/* ---------- 13. 选中与滚动条 ---------- */
+/* ---------- 14. 选中与滚动条 ---------- */
 html[data-theme="dark"] ::selection { background: #3A3A3A; color: #F2F2F2; }
 html[data-theme="dark"] ::-webkit-scrollbar { width: 10px; height: 10px; }
 html[data-theme="dark"] ::-webkit-scrollbar-track { background: #191919; }
