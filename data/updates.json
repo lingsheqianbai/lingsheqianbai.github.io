@@ -3,6 +3,16 @@
   "items": [
     {
       "date": "2026-12-24",
+      "hash": "846008d",
+      "title": "feat(web): show posts in an in-page 帖子 tab on project pages"
+    },
+    {
+      "date": "2026-12-24",
+      "hash": "e4fc882",
+      "title": "chore: refresh updates.json and bump version to 48.8"
+    },
+    {
+      "date": "2026-12-24",
       "hash": "3107dba",
       "title": "feat(web): rebuild works.html, add work.html detail page with live stats"
     },
@@ -65,16 +75,6 @@
       "date": "2026-12-23",
       "hash": "0b04dcc",
       "title": "feat(web): ribbon vinyl music widget with hover-expanding controls"
-    },
-    {
-      "date": "2026-12-23",
-      "hash": "70b9272",
-      "title": "chore(data): refresh checkin.json and updates.json for cc6b49c"
-    },
-    {
-      "date": "2026-12-23",
-      "hash": "cc6b49c",
-      "title": "feat(web): bring back the notice sheet as a strip between rows"
     }
   ]
 }
