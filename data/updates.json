@@ -3,6 +3,16 @@
   "items": [
     {
       "date": "2026-12-24",
+      "hash": "ad56ef7",
+      "title": "feat(web): redesign thanks.html and repo.html, move 致谢 above 仓库 in the ribbon"
+    },
+    {
+      "date": "2026-12-24",
+      "hash": "e7117cf",
+      "title": "chore: refresh updates.json and bump version to 49.1"
+    },
+    {
+      "date": "2026-12-24",
       "hash": "846008d",
       "title": "feat(web): show posts in an in-page 帖子 tab on project pages"
     },
@@ -65,16 +75,6 @@
       "date": "2026-12-23",
       "hash": "1cc1868",
       "title": "feat(web): make 动态 a 成员动态 feed (four members) + photo avatars"
-    },
-    {
-      "date": "2026-12-23",
-      "hash": "b994c9f",
-      "title": "feat(web): rebuild moments.html as a cream-style 空间 (说说 feed + archive)"
-    },
-    {
-      "date": "2026-12-23",
-      "hash": "0b04dcc",
-      "title": "feat(web): ribbon vinyl music widget with hover-expanding controls"
     }
   ]
 }
