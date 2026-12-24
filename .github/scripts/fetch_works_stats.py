@@ -37,13 +37,14 @@ import sys
 import time
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/126 Safari/537.36")
 STEAM_API = "https://api.steampowered.com/ISteamRemoteStorage/GetPublishedFileDetails/v1/"
 GENTLE_PAUSE = 1.5          # 每次请求之间的间隔，别把 Steam 打下限
+TZ8 = timezone(timedelta(hours=8))   # 固定 +08:00：本地手动跑与 CI（UTC）必须写出同一个日期
 
 
 def repo_root():
@@ -158,7 +159,7 @@ def main(argv=None):
     raw_bytes = works_path.read_bytes()
     eol = "\r\n" if b"\r\n" in raw_bytes else "\n"
     works = json.loads(raw_bytes.decode("utf-8-sig"))
-    today = datetime.now().strftime("%Y-%m-%d")
+    today = datetime.now(TZ8).strftime("%Y-%m-%d")
 
     touched = 0
     for w in works:
