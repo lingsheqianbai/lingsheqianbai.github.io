@@ -3,6 +3,16 @@
   "items": [
     {
       "date": "2026-12-24",
+      "hash": "46619fc",
+      "title": "feat(web): rename site to 千白的小站, move version badge to titlebar, add section names"
+    },
+    {
+      "date": "2026-12-24",
+      "hash": "3116cbf",
+      "title": "chore: refresh updates.json and bump version to 49.5"
+    },
+    {
+      "date": "2026-12-24",
       "hash": "ad56ef7",
       "title": "feat(web): redesign thanks.html and repo.html, move 致谢 above 仓库 in the ribbon"
     },
@@ -65,16 +75,6 @@
       "date": "2026-12-23",
       "hash": "7dc321e",
       "title": "feat(web): rebuild projects.html in the cream v2 shell"
-    },
-    {
-      "date": "2026-12-23",
-      "hash": "87bbacf",
-      "title": "fix(web): drop the static 赞/评论 rows; show the vinyl popover on touch"
-    },
-    {
-      "date": "2026-12-23",
-      "hash": "1cc1868",
-      "title": "feat(web): make 动态 a 成员动态 feed (four members) + photo avatars"
     }
   ]
 }
