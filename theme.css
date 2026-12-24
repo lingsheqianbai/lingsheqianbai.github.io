@@ -1,0 +1,137 @@
+/* ============================================================
+   暗色主题 · 切换按钮
+   暗色基准：文库8 ArchiveDesign 的暗色 token（8 色，不另造色相）
+   生成器：cache/web-redesign-20261223/theme_assets.py —— 请勿手改本文件
+   浅色主题不在本文件里改动；所有覆盖都锁在 html[data-theme="dark"] 下。
+   ============================================================ */
+
+/* ---------- 1. 变量：深色整体覆盖 ---------- */
+html[data-theme="dark"] {
+    color-scheme: dark;
+
+    --bg: #191919;              /* darkBackground */
+    --bg-card: #242424;     /* darkSurface   */
+    --bg-sidebar: #242424;  /* darkSurface   */
+    --border-color: #3C3C3C;/* darkOutline   */
+    --line: #3C3C3C;        /* darkOutline   */
+    --rule-soft: #2D2D2D;    /* darkRaised    */
+    --text: #F2F2F2;            /* darkInk       */
+    --text-dark: #F6F6F6;      /* darkMilk      */
+    --text-mid: #B7B7B7;      /* darkMuted     */
+    --text-light: rgba(183, 183, 183, .72);  /* darkMuted 半透明，压低一级 */
+    --ink: #F2F2F2;             /* darkInk       */
+    --ink-mid: #B7B7B7;       /* darkMuted     */
+    --primary: #F2F2F2;         /* darkInk：选中态反色，配 --on-primary 深字 */
+    --on-primary: #191919;       /* darkBackground */
+    --accent: #F2F2F2;          /* darkInk       */
+    --hover: #2D2D2D;        /* darkRaised    */
+    --active: #3A3A3A;    /* darkRaisedHigh */
+    --track: #3C3C3C;       /* darkOutline   */
+    --bookmark: #B7B7B7;      /* darkMuted     */
+    --hourglass: #B7B7B7;     /* darkMuted     */
+    --shadow: none;
+}
+
+/* ---------- 2. 主题切换按钮（浅色深色通用，样式不随主题变） ---------- */
+.theme-btn {
+    padding: 0;
+    background: transparent;
+    border: 0;
+    font: inherit;
+    color: var(--text-mid);
+}
+.theme-btn:hover { background: var(--hover); color: var(--text); }
+.theme-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.theme-btn .theme-icon { width: 21px; height: 21px; display: block; }
+.theme-btn .theme-icon-moon { display: none; }
+html[data-theme="dark"] .theme-btn .theme-icon-sun { display: none; }
+html[data-theme="dark"] .theme-btn .theme-icon-moon { display: block; }
+
+/* ---------- 3. 状态徽章：浅底深字 → 暗底亮字（色相不变） ---------- */
+
+html[data-theme="dark"] .status-complete { background: #3A3B3A; color: #AABCAF; border-color: #3C3C3C; }
+html[data-theme="dark"] .status-incomplete { background: #3C3B38; color: #C7BCA1; border-color: #3C3C3C; }
+html[data-theme="dark"] .status-pending { background: #393B3C; color: #AAB9C6; border-color: #3C3C3C; }
+html[data-theme="dark"] .status-unneeded { background: #3B3A3C; color: #BBB0C6; border-color: #3C3C3C; }
+html[data-theme="dark"] .status-todo { background: #3C3A38; color: #CDB5A5; border-color: #3C3C3C; }
+html[data-theme="dark"] .mhr-req { background: #3C3B38; color: #C7BCA1; border-color: #3C3C3C; }
+html[data-theme="dark"] .mhr-unlock-title { background: #3C3B38; color: #C7BCA1; border-color: #3C3C3C; }
+html[data-theme="dark"] .mhr-unlock-anim { background: #3A3B3C; color: #AABBCD; border-color: #3C3C3C; }
+html[data-theme="dark"] .mhr-unlock-dango { background: #3C3A3B; color: #CEB2BF; border-color: #3C3C3C; }
+html[data-theme="dark"] .mhr-reward { background: #3D3A3A; color: #CFAAA7; border-color: #3C3C3C; }
+
+html[data-theme="dark"] .stats-complete .stats-number { color: #AAC1B0; }
+html[data-theme="dark"] .stats-incomplete .stats-number { color: #CDC2A4; }
+html[data-theme="dark"] .stats-pending .stats-number { color: #AABBCD; }
+html[data-theme="dark"] .stats-unneeded .stats-number { color: #BBB0C6; }
+html[data-theme="dark"] .stats-todo .stats-number { color: #D3B7A6; }
+html[data-theme="dark"] .p3-card-date { color: #C6C3C1; }
+
+html[data-theme="dark"] .s6 { background: #B17070; }
+html[data-theme="dark"] .s7 { background: #7E7388; }
+
+/* ---------- 4. 选中态里的浅色文字（选中块反色后白字看不见） ---------- */
+html[data-theme="dark"] .p2-tab.is-on em { color: rgba(0, 0, 0, .55); }
+html[data-theme="dark"] .p3-tab.is-on span { color: rgba(0, 0, 0, .55); }
+html[data-theme="dark"] .sub-tab.is-on em { color: rgba(0, 0, 0, .55); }
+html[data-theme="dark"] .wk-tab.is-on span { color: rgba(0, 0, 0, .58); }
+html[data-theme="dark"] .pl-tab.is-on .pl-chev:hover { background: rgba(0, 0, 0, .14); }
+
+/* ---------- 5. 悬浮/按压反馈 ---------- */
+html[data-theme="dark"] .pl-chev:hover { background: rgba(255, 255, 255, .10); }
+html[data-theme="dark"] .tip { background: #2D2D2D; color: #F2F2F2; border: 1px solid #3C3C3C; }
+
+/* ---------- 6. 图片白底 ---------- */
+html[data-theme="dark"] .pd-lb-fig img { background: #242424; }
+html[data-theme="dark"] .tk-sponsor img { background: #242424; }
+
+/* ---------- 7. 作品集图版 ---------- */
+html[data-theme="dark"] .wk-plate { background-image: radial-gradient(rgba(242, 242, 242, .10) 1px, transparent 1px); }
+html[data-theme="dark"] .wk-plate-num { color: rgba(242, 242, 242, .10); }
+html[data-theme="dark"] .wk-plate-idx { background: rgba(25, 25, 25, .82); color: #F2F2F2; }
+
+/* ---------- 8. 阴影：暗色下加深，浮层才有层次 ---------- */
+html[data-theme="dark"] .rbgm-pop { box-shadow: 0 10px 28px rgba(0, 0, 0, .55); }
+html[data-theme="dark"] .mhr-global-results { box-shadow: 0 10px 28px rgba(0, 0, 0, .55); }
+html[data-theme="dark"] .pv-card { box-shadow: 0 18px 44px rgba(0, 0, 0, .50); }
+html[data-theme="dark"] .pd-cover img.is-tile { box-shadow: 0 14px 34px rgba(0, 0, 0, .55); }
+html[data-theme="dark"] .pf-cover img.is-tile { box-shadow: 0 10px 26px rgba(0, 0, 0, .50); }
+html[data-theme="dark"] .wk-card:hover { box-shadow: 0 10px 24px rgba(0, 0, 0, .45); }
+html[data-theme="dark"] .pg-btn:hover { box-shadow: 0 10px 24px rgba(0, 0, 0, .45); }
+html[data-theme="dark"] .pf:hover { box-shadow: 0 16px 36px rgba(0, 0, 0, .50); }
+
+/* ---------- 9. 浮层底色 ---------- */
+html[data-theme="dark"] .pd-lightbox { background: rgba(10, 10, 10, .90); }
+html[data-theme="dark"] .img-modal { background: rgba(10, 10, 10, .90); }
+
+/* ---------- 10. 提示框闪光（暗底上要用亮环） ---------- */
+html[data-theme="dark"] .mhr-item.flash { animation-name: mhrFlashDark; }
+@keyframes mhrFlashDark {
+    0% { box-shadow: 0 0 0 0 rgba(242, 242, 242, .35); }
+    55% { box-shadow: 0 0 0 10px rgba(242, 242, 242, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(242, 242, 242, 0); }
+}
+
+/* ---------- 11. JS 生成的行内样式（浅底改暗底） ---------- */
+html[data-theme="dark"] div[style*="rgba(0,0,0,0.04)"] { background: rgba(255, 255, 255, .06) !important; }
+html[data-theme="dark"] div[style*="rgba(0,0,0,0.55)"] { background: rgba(0, 0, 0, .72) !important; }
+
+/* ---------- 12. 帖子正文里手写的行内样式 ---------- */
+html[data-theme="dark"] .pd-article td[style*="#ddd"],
+html[data-theme="dark"] .pd-article th[style*="#ddd"] { border-color: #3C3C3C !important; }
+html[data-theme="dark"] .pd-article td[style*="#000"],
+html[data-theme="dark"] .pd-article th[style*="#000"] { border-color: #2D2D2D !important; }
+html[data-theme="dark"] .pd-article [style*="#f9bddd"] { background: #383034 !important; }
+html[data-theme="dark"] .pd-article blockquote[style*="#fffbfd"] {
+    background: #242424 !important;
+    color: #F2F2F2 !important;
+    border-left-color: #D98FA4 !important;
+}
+
+/* ---------- 13. 选中与滚动条 ---------- */
+html[data-theme="dark"] ::selection { background: #3A3A3A; color: #F2F2F2; }
+html[data-theme="dark"] ::-webkit-scrollbar { width: 10px; height: 10px; }
+html[data-theme="dark"] ::-webkit-scrollbar-track { background: #191919; }
+html[data-theme="dark"] ::-webkit-scrollbar-thumb { background: #3A3A3A; border-radius: 5px; }
+html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover { background: #3C3C3C; }
+
