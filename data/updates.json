@@ -3,6 +3,16 @@
   "items": [
     {
       "date": "2026-12-25",
+      "hash": "4123217",
+      "title": "feat: add custom 404 page"
+    },
+    {
+      "date": "2026-12-24",
+      "hash": "05c64a0",
+      "title": "chore: refresh updates.json and bump version to 51.6"
+    },
+    {
+      "date": "2026-12-25",
       "hash": "c73ddb8",
       "title": "fix(seo): polish sitemap root URL, short descriptions and member desc"
     },
@@ -65,16 +75,6 @@
       "date": "2026-12-24",
       "hash": "e7117cf",
       "title": "chore: refresh updates.json and bump version to 49.1"
-    },
-    {
-      "date": "2026-12-24",
-      "hash": "846008d",
-      "title": "feat(web): show posts in an in-page 帖子 tab on project pages"
-    },
-    {
-      "date": "2026-12-24",
-      "hash": "e4fc882",
-      "title": "chore: refresh updates.json and bump version to 48.8"
     }
   ]
 }
