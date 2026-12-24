@@ -5542,16 +5542,5 @@
     "note": "",
     "category": "功能类",
     "postUrl": ""
-  },
-  {
-    "name": "模版",
-    "chineseName": "",
-    "platform": "steam",
-    "steamId": "1234567890",
-    "status": "待处理",
-    "videoUrl": "",
-    "note": "",
-    "category": "待分类",
-    "postUrl": ""
   }
 ]

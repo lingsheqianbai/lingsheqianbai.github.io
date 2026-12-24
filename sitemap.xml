@@ -19,7 +19,22 @@
     <loc>https://lingsheqianbai.github.io/works.html</loc>
   </url>
   <url>
+    <loc>https://lingsheqianbai.github.io/work.html?id=1</loc>
+  </url>
+  <url>
+    <loc>https://lingsheqianbai.github.io/work.html?id=2</loc>
+  </url>
+  <url>
+    <loc>https://lingsheqianbai.github.io/work.html?id=3</loc>
+  </url>
+  <url>
+    <loc>https://lingsheqianbai.github.io/work.html?id=4</loc>
+  </url>
+  <url>
     <loc>https://lingsheqianbai.github.io/members.html</loc>
+  </url>
+  <url>
+    <loc>https://lingsheqianbai.github.io/member.html</loc>
   </url>
   <url>
     <loc>https://lingsheqianbai.github.io/pz.html</loc>
@@ -80,5 +95,11 @@
   </url>
   <url>
     <loc>https://lingsheqianbai.github.io/lingsheqianbai.githubimages.io/p/pat-npc.html</loc>
+  </url>
+  <url>
+    <loc>https://lingsheqianbai.github.io/lingsheqianbai.githubimages.io/p/debugmenu-source.html</loc>
+  </url>
+  <url>
+    <loc>https://lingsheqianbai.github.io/lingsheqianbai.githubimages.io/p/debugmenu-guide.html</loc>
   </url>
 </urlset>
