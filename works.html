@@ -3,64 +3,680 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F4F3EF">
     <title>作品集 - 千白分享</title>
     <link rel="stylesheet" href="common.css">
     <style>
-        .page-header {
-            margin-bottom: 20px;
-            padding-bottom: 8px;
-            border-bottom: 2px solid var(--border-color);
+        /* ===== Cream-minimal homepage (app shell + sheets, from the stats prototype) ===== */
+        :root {
+            --bg: #F4F3EF;
+            --bg-card: #FDFCFA;
+            --bg-sidebar: #FDFCFA;
+            --border-color: #D8DBD5;
+            --line: #D8DBD5;
+            --rule-soft: #E8E6DF;
+            --text: #181818;
+            --text-dark: #181818;
+            --text-mid: #646B62;
+            --text-light: #8A8F87;
+            --ink: #181818;
+            --ink-mid: #3B3D39;
+            --primary: #181818;
+            --on-primary: #FFFFFF;
+            --accent: #202020;
+            --hover: #EAE8E0;
+            --active: #868584;
+            --track: #E6E5E3;
+            --bookmark: #3A3A3A;
+            --hourglass: #8A8F87;
+            --shadow: none;
+            --font-display: "Songti SC", "STSong", "SimSun", Georgia, serif;
+            --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+            --font-body: -apple-system, "Segoe UI", "Microsoft YaHei", "Microsoft YaHei UI", sans-serif;
+            /* legacy names kept as aliases so any older rules follow the new palette */
+            --pink: var(--track);
+            --pink-dark: var(--accent);
+            --pink-light: var(--hover);
         }
-        .page-header h2 {
-            font-size: 24px;
-            display: inline-block;
-            background: var(--pink-light);
-            padding: 4px 20px;
-            border-radius: 30px;
-            border: 1px solid var(--border-color);
-        }
-        .works-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 24px;
-            margin-top: 20px;
-        }
-        .work-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 20px;
-            box-shadow: var(--shadow);
-            transition: transform 0.2s, box-shadow 0.2s;
-            cursor: pointer;
-        }
-        .work-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
-        .work-icon { font-size: 48px; margin-bottom: 12px; }
-        .work-title { font-size: 18px; font-weight: bold; margin-bottom: 8px; color: var(--text-dark); }
-        .work-desc { font-size: 13px; color: var(--text-mid); line-height: 1.5; margin-bottom: 12px; }
-        .work-link {
-            display: inline-block;
-            background: var(--pink-light);
-            border: 1px solid var(--border-color);
-            border-radius: 24px;
-            padding: 6px 14px;
-            text-decoration: none;
-            font-size: 12px;
-            color: var(--text-dark);
-            transition: background 0.2s;
-        }
-        .work-link:hover { background: var(--pink); }
-        .empty-tip { text-align: center; padding: 40px; color: var(--text-mid); }
 
-        @media (max-width: 800px) {
-            .left-col { display: none; }
-            .right-col { margin-left: 20px; }
-            .works-grid { grid-template-columns: 1fr; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html, body { height: 100%; }
+        body {
+            font-family: var(--font-body);
+            background: var(--bg);
+            color: var(--text);
+            font-size: 15px;
+            line-height: 1.6;
+            padding-top: 0;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
         }
-        @media (max-width: 768px) {
-            nav .links li a { padding: 6px 20px; font-size: 12px; }
+        a { color: inherit; text-decoration: none; }
+
+        /* ---- App shell: titlebar + ribbon ---- */
+        .app { display: flex; flex-direction: column; height: 100vh; }
+        .titlebar {
+            height: 34px;
+            flex: 0 0 auto;
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            padding: 0 14px;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--text-mid);
+            border-bottom: 1px solid var(--line);
+            user-select: none;
+        }
+        .dot { width: 11px; height: 11px; border-radius: 50%; }
+        .dot.r { background: #ff5f56; }
+        .dot.y { background: #ffbd2e; }
+        .dot.g { background: #27c93f; }
+        .titlebar .name { margin-left: 6px; font-weight: 600; color: var(--text-mid); letter-spacing: 0.02em; }
+
+        .shell { flex: 1; display: flex; min-height: 0; }
+
+        .ribbon {
+            width: 54px;
+            flex: 0 0 auto;
+            background: var(--bg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px 0;
+            gap: 2px;
+            border-right: 1px solid var(--line);
+            z-index: 20;
+        }
+        .rbtn {
+            width: 40px;
+            height: 40px;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-mid);
+            cursor: pointer;
+            transition: 0.15s;
+            position: relative;
+        }
+        .rbtn:hover { background: var(--hover); color: var(--text); }
+        .rbtn.active { background: var(--primary); color: var(--on-primary); }
+        .rbtn svg { width: 21px; height: 21px; display: block; }
+        .tip {
+            position: absolute;
+            left: 48px;
+            background: #000;
+            color: #FFFFFF;
+            padding: 4px 9px;
+            border-radius: 5px;
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.12s;
+            z-index: 60;
+        }
+        .rbtn:hover .tip { opacity: 1; }
+        .spacer { flex: 1; }
+
+        /* Ribbon music widget: a small vinyl button; hover opens the controls */
+        .rbgm { position: relative; margin-top: 2px; }
+        .rbgm-btn { padding: 0; background: transparent; border: 0; font: inherit; }
+        .vinyl.vinyl-mini { width: 30px; height: 30px; margin: 0; box-shadow: 0 0 0 2px var(--hover), 0 0 0 3px var(--line); }
+        .vinyl.vinyl-mini .vinyl-center-img { width: 16px; height: 16px; border-width: 1px; }
+        .rbgm-pop {
+            position: absolute;
+            left: calc(100% + 8px);
+            bottom: -2px;
+            width: 214px;
+            padding: 12px 14px 14px;
+            background: var(--bg-card);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            box-shadow: 0 10px 28px rgba(24, 24, 24, 0.10);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateX(-6px);
+            transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s;
+            z-index: 70;
+        }
+        .rbgm-pop::before { content: ""; position: absolute; left: -10px; top: 0; bottom: 0; width: 10px; }
+        .rbgm:hover .rbgm-pop, .rbgm:has(:focus-visible) .rbgm-pop { opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(0); }
+        @media (hover: none) {
+            .rbgm:focus-within .rbgm-pop { opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(0); }
+        }
+        .rbgm-head { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-bottom: 10px; }
+        .rbgm-kicker { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; color: var(--text-mid); }
+        .rbgm .song-title { max-width: 100%; }
+        .rbgm .player-controls { justify-content: flex-start; margin-bottom: 0; }
+
+        .main { flex: 1; min-width: 0; display: flex; }
+        .view { flex: 1; overflow: auto; padding: 26px 34px 44px; }
+        .wrap { width: 100%; max-width: 1520px; margin: 0 auto; }
+
+        /* ---- Page head ---- */
+        .vhead { margin-bottom: 18px; }
+        .vhead .headtop { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+        .vhead h1 {
+            font-family: var(--font-display);
+            font-size: 34px;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            line-height: 1.1;
+        }
+        .ledger-eyebrow {
+            margin-top: 8px;
+            color: var(--text-mid);
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        /* ---- Overview lead ---- */
+        .overview-lead {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: end;
+            gap: 28px;
+            padding: 4px 0 20px;
+            border-bottom: 1px solid var(--line);
+        }
+        .section-index {
+            display: block;
+            color: var(--text-mid);
+            font-family: var(--font-mono);
+            font-size: 10px;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+        }
+        .overview-lead h2 {
+            margin: 9px 0 7px;
+            color: var(--ink);
+            font-family: var(--font-display);
+            font-size: 25px;
+            font-weight: 600;
+            line-height: 1.25;
+        }
+        .overview-lead p { margin: 0; color: var(--text-mid); font-size: 13px; line-height: 1.7; }
+        .lead-total {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            min-width: 248px;
+            padding-left: 25px;
+            border-left: 1px solid var(--line);
+        }
+        .clock-box { min-width: 0; }
+        .clock-label {
+            display: block;
+            color: var(--text-mid);
+            font-family: var(--font-mono);
+            font-size: 10px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+        .clock-time {
+            display: block;
+            margin-top: 6px;
+            color: var(--ink);
+            font-family: var(--font-display);
+            font-size: 38px;
+            font-weight: 600;
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0.02em;
+        }
+        .clock-date {
+            display: block;
+            margin-top: 8px;
+            color: var(--text-mid);
+            font-size: 11px;
+            font-style: normal;
+        }
+
+        /* ---- Hourglass: sand drains top -> bottom, then the glass flips ---- */
+        .hourglass {
+            width: 30px;
+            height: 44px;
+            flex: 0 0 auto;
+            color: var(--ink);
+        }
+        .hourglass svg { display: block; width: 100%; height: 100%; overflow: visible; }
+        .hg-rot { transform-box: view-box; transform-origin: 50% 50%; transition: transform 0.7s cubic-bezier(0.45, 0.05, 0.55, 0.95); }
+        .hourglass.flipped .hg-rot { transform: rotate(180deg); }
+        .hg-bar { fill: var(--ink); }
+        .hg-glass { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .hg-sand { fill: var(--hourglass); transform-box: fill-box; transform-origin: 50% 100%; }
+        .hourglass.flipped .hg-sand { transform-origin: 50% 0%; }
+        .hg-sand.sand-a { animation: hgShrink 30s linear infinite; }
+        .hg-sand.sand-b { animation: hgGrow 30s linear infinite; }
+        .hourglass.flipped .hg-sand.sand-a { animation-name: hgGrow; }
+        .hourglass.flipped .hg-sand.sand-b { animation-name: hgShrink; }
+        .hg-stream { fill: var(--hourglass); animation: hgStream 30s linear infinite; }
+        @keyframes hgShrink { from { transform: scaleY(1); } to { transform: scaleY(0); } }
+        @keyframes hgGrow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+        @keyframes hgStream { 0% { opacity: 0; } 6% { opacity: 1; } 88% { opacity: 1; } 100% { opacity: 0; } }
+
+        /* ---- Stat tiles ---- */
+        .statgrid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+        .kpi {
+            background: var(--bg-card);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 16px 18px;
+        }
+        .kpi .n {
+            font-family: var(--font-display);
+            font-size: 30px;
+            font-weight: 600;
+            line-height: 1.1;
+            color: var(--text);
+            font-variant-numeric: tabular-nums;
+        }
+        .kpi .n small {
+            font-family: var(--font-body);
+            font-size: 12px;
+            font-weight: 400;
+            color: var(--text-mid);
+            margin-left: 5px;
+        }
+        .kpi .k { margin-top: 6px; color: var(--text-mid); font-size: 12px; }
+
+        [hidden] { display: none !important; }
+
+        /* ---- Check-in heatmap ---- */
+        .heatmap-sheet { --hm-cell: 12px; --hm-gap: 3px; }
+        @media (min-width: 1101px) and (max-width: 1429px) {
+            .heatmap-sheet { --hm-cell: clamp(8.5px, calc(100vw / 80 - 5px), 12px); --hm-gap: 2px; }
+        }
+        .heatmap-wrap { margin-top: 14px; overflow-x: auto; padding-bottom: 2px; }
+        .hm-body { display: flex; gap: 6px; align-items: flex-start; min-width: max-content; }
+        .hm-days { display: grid; grid-template-rows: repeat(7, var(--hm-cell)); gap: var(--hm-gap); width: 14px; flex: 0 0 14px; margin-top: 18px; color: var(--text-light); font-family: var(--font-mono); font-size: 9px; line-height: var(--hm-cell); text-align: right; }
+        .hm-main { min-width: max-content; }
+        .hm-months { display: flex; gap: var(--hm-gap); height: 15px; margin-bottom: 3px; color: var(--text-mid); font-family: var(--font-mono); font-size: 10px; }
+        .hm-months span { flex: 0 0 var(--hm-cell); width: var(--hm-cell); white-space: nowrap; }
+        .heatmap-grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, var(--hm-cell)); gap: var(--hm-gap); min-width: max-content; }
+        .hm-cell { width: var(--hm-cell); height: var(--hm-cell); border-radius: 2px; background: var(--rule-soft); }
+        .hm-cell.l1 { background: #E2E2E2; }
+        .hm-cell.l2 { background: #D4D4D4; }
+        .hm-cell.l3 { background: #C6C6C6; }
+        .hm-cell.l4 { background: #3A3A3A; }
+        .heatmap-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; color: var(--text-light); font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em; }
+        .hm-legend { display: inline-flex; align-items: center; gap: 3px; }
+        .hm-legend .hm-cell { width: 9px; height: 9px; }
+
+        /* ---- Sheets (bento grid) ---- */
+        .bento {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+        .bento > .heatmap-sheet, .bento > .updates-sheet { grid-column: span 2; }
+        .bento > .notice-sheet { grid-column: span 3; }
+        .sheet {
+            min-width: 0;
+            padding: 20px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: var(--bg-card);
+        }
+        .sheet-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 14px;
+        }
+        .sheet-head h3 {
+            margin: 7px 0 0;
+            color: var(--ink);
+            font-family: var(--font-display);
+            font-size: 19px;
+            font-weight: 600;
+        }
+        .sheet-note {
+            color: var(--text-mid);
+            font-family: var(--font-mono);
+            font-size: 10px;
+            white-space: nowrap;
+            text-decoration: none;
+        }
+        a.sheet-note:hover { color: var(--ink); }
+
+        /* Profile sheet */
+        .profile-body { display: flex; align-items: center; gap: 16px; margin-top: 16px; }
+        .profile-photo {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid var(--line);
+            padding: 2px;
+            background: var(--bg);
+            flex: 0 0 auto;
+        }
+        .profile-name {
+            text-align: left;
+            font-family: var(--font-display);
+            font-size: 23px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            line-height: 1.2;
+        }
+        .profile-sign { margin-top: 4px; color: var(--text-mid); font-size: 13px; }
+        .contact-list {
+            margin-top: 16px;
+            border-top: 1px solid var(--rule-soft);
+            padding-top: 6px;
+            display: flex;
+            flex-direction: column;
+        }
+        .contact-list a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 0;
+            border-bottom: 1px solid var(--rule-soft);
+            color: var(--text);
+            font-size: 13px;
+            transition: color 0.15s;
+        }
+        .contact-list a:last-child { border-bottom: 0; }
+        .contact-list a:hover { color: var(--ink); }
+        .contact-label { color: var(--text-mid); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; }
+        .contact-go { margin-left: auto; color: var(--text-mid); font-size: 12px; }
+
+        /* Player sheet */
+        .player { margin: 16px 0 0; text-align: center; }
+        .vinyl {
+            position: relative;
+            width: 88px;
+            height: 88px;
+            margin: 0 auto 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 35% 35%, #2b2b2b, #141414);
+            border-radius: 50%;
+            box-shadow: 0 0 0 5px var(--hover), 0 0 0 6px var(--line);
+        }
+        .vinyl.playing { animation: spin 5s linear infinite; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        .vinyl-center-img {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.9);
+            object-fit: cover;
+            background: #fff;
+        }
+        .player-controls { display: flex; justify-content: center; gap: 10px; margin-bottom: 10px; }
+        .player-controls button {
+            background: transparent;
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            width: 34px;
+            height: 34px;
+            font-size: 12px;
+            line-height: 1;
+            cursor: pointer;
+            color: var(--ink);
+            transition: 0.15s;
+        }
+        .player-controls button:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--on-primary);
+        }
+        .song-line { display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .song-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; color: var(--text-mid); }
+        .song-title {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-mid);
+            background: var(--bg);
+            padding: 3px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            display: inline-block;
+            max-width: 170px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Calendar sheet */
+        .cal-header { display: flex; justify-content: space-between; align-items: center; margin: 16px 0 14px; }
+        .cal-header button {
+            background: transparent;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            width: 28px;
+            height: 28px;
+            padding: 0;
+            cursor: pointer;
+            font-family: var(--font-mono);
+            font-size: 14px;
+            color: var(--text-mid);
+            transition: 0.15s;
+        }
+        .cal-header button:hover { background: var(--hover); color: var(--ink); }
+        #compactMonthYear { font-family: var(--font-display); font-size: 17px; font-weight: 600; letter-spacing: 0.02em; }
+        .weekdays-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 6px; }
+        .weekday { text-align: center; font-family: var(--font-mono); font-size: 10px; font-weight: 500; color: var(--text-mid); padding: 4px 0; }
+        .days-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+        .calendar-day {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1px;
+            text-align: center;
+            padding: 5px 0 4px;
+            background: transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            line-height: 1.3;
+            border: 1px solid transparent;
+            color: var(--text);
+            transition: 0.13s;
+        }
+        .calendar-day:hover { background: var(--hover); }
+        .calendar-day .cal-sub { color: var(--text-light); font-family: var(--font-mono); font-size: 9px; font-weight: 400; letter-spacing: 0.02em; line-height: 1.2; white-space: nowrap; }
+        .calendar-day .cal-sub.is-fest { color: var(--bookmark); font-family: var(--font-body); font-size: 10px; }
+        .calendar-day.today { background: var(--primary); color: var(--on-primary); font-weight: 700; }
+        .calendar-day.today .cal-sub { color: var(--on-primary); opacity: 0.72; }
+
+        /* Notice sheet: a three-up strip on wide screens, stacked below 900px */
+        .notice-list { margin-top: 12px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .notice-list p {
+            padding: 0 22px;
+            border-left: 1px solid var(--rule-soft);
+            color: var(--text-mid);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+        .notice-list p:first-child { padding-left: 0; border-left: 0; }
+        @media (max-width: 900px) {
+            .notice-list { grid-template-columns: 1fr; }
+            .notice-list p { padding: 10px 0; border-left: 0; border-top: 1px solid var(--rule-soft); }
+            .notice-list p:first-child { border-top: 0; padding-top: 0; }
+        }
+
+        /* Moments sheet */
+        #momentsContainer { margin-top: 10px; }
+        .moment-item { padding: 14px 0; border-top: 1px solid var(--rule-soft); }
+        .moment-item:first-child { border-top: 0; padding-top: 4px; }
+        .moment-header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+        .moment-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            border: 1px solid var(--line);
+            flex: 0 0 auto;
+        }
+        .moment-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+        .moment-info { flex: 1; min-width: 0; }
+        .moment-nickname { font-weight: 600; font-size: 15px; color: var(--text); }
+        .moment-time { font-family: var(--font-mono); font-size: 11px; color: var(--text-mid); margin-top: 2px; }
+        .moment-content { font-size: 14px; line-height: 1.7; margin-bottom: 10px; color: var(--text); }
+        .moment-images { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+        .moment-images img { max-width: calc(33% - 8px); border-radius: 8px; border: 1px solid var(--line); cursor: pointer; transition: transform 0.2s; }
+        .moment-images img:hover { transform: scale(1.02); }
+        .moment-stats { font-size: 12px; color: var(--text-light); }
+        .moments-more { text-align: center; margin-top: 12px; }
+        .moments-more a {
+            display: inline-block;
+            background: transparent;
+            padding: 8px 18px;
+            border-radius: 999px;
+            color: var(--text);
+            font-size: 13px;
+            border: 1px solid var(--line);
+            transition: 0.15s;
+        }
+        .moments-more a:hover { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+
+        /* Updates sheet */
+        .updates-list { margin-top: 10px; }
+        .update-item { display: flex; align-items: baseline; gap: 14px; padding: 9px 0; border-top: 1px solid var(--rule-soft); }
+        .update-item:first-child { border-top: 0; padding-top: 4px; }
+        .update-date { flex: 0 0 auto; font-family: var(--font-mono); font-size: 11px; color: var(--text-mid); letter-spacing: 0.02em; }
+        .update-title { flex: 1 1 auto; min-width: 0; font-size: 13px; line-height: 1.6; color: var(--text); overflow-wrap: anywhere; }
+        .update-hash { flex: 0 0 auto; font-family: var(--font-mono); font-size: 10px; color: var(--text-light); }
+        .updates-empty { padding: 12px 0; color: var(--text-light); font-size: 13px; }
+
+        @media (max-width: 1100px) {
+            .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .bento > .moments-sheet, .bento > .notice-sheet, .bento > .heatmap-sheet, .bento > .calendar-sheet, .bento > .updates-sheet { grid-column: span 2; }
+        }
+        @media (max-width: 640px) {
+            .view { padding: 18px 14px 30px; }
+            .ribbon { width: 46px; }
+            .rbtn { width: 36px; height: 36px; }
+            .rbtn svg { width: 18px; height: 18px; }
+            .tip { display: none; }
+            .sheet { padding: 16px; }
+            .statgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+            .bento { grid-template-columns: 1fr; }
+            .bento > .moments-sheet, .bento > .notice-sheet, .bento > .heatmap-sheet, .bento > .calendar-sheet, .bento > .updates-sheet { grid-column: auto; }
+            .update-hash { display: none; }
+            .overview-lead { grid-template-columns: 1fr; gap: 16px; }
+            .lead-total { min-width: 0; padding: 13px 0 0; border-left: 0; border-top: 1px solid var(--line); justify-content: space-between; }
+            .vhead h1 { font-size: 28px; }
+        }
+
+        /* ---- Works page: portfolio (filterable card grid, cream shell) ---- */
+        .wk-stats { display: flex; align-items: flex-end; gap: 18px; }
+        .wk-stats-main { display: flex; align-items: flex-end; gap: 8px; }
+        .wk-stats-main b { font-family: var(--font-display); font-size: 40px; font-weight: 600; line-height: .85; font-variant-numeric: tabular-nums; }
+        .wk-stats-main span { font-family: var(--font-mono); font-size: 9.5px; line-height: 1.5; letter-spacing: .06em; color: var(--text-mid); padding-bottom: 2px; text-transform: uppercase; }
+        .wk-stats-side { display: flex; gap: 16px; padding-left: 18px; border-left: 1px solid var(--line); }
+        .wk-stats-side b { display: block; font-family: var(--font-display); font-size: 19px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+        .wk-stats-side span { display: block; margin-top: 4px; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .06em; color: var(--text-mid); text-transform: uppercase; }
+
+        /* filter rows: 平台 / 游戏类型 pills (same pill style as the projects hub) */
+        .wk-bar { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px 16px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+        .wk-filters { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+        .wk-frow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .wk-frow[hidden] { display: none; }
+        .wk-flabel { flex: 0 0 auto; width: 52px; font-size: 11px; color: var(--text-mid); letter-spacing: .08em; white-space: nowrap; }
+        .wk-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+        .wk-tab { display: inline-flex; align-items: center; gap: 7px; padding: 5px 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-card); color: var(--text-mid); font-family: var(--font-body); font-size: 13px; line-height: 1.4; cursor: pointer; transition: border-color .15s, color .15s, background .15s; }
+        .wk-tab span { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-light); }
+        .wk-tab:hover { border-color: var(--ink); color: var(--ink); }
+        .wk-tab.is-on { background: var(--ink); border-color: var(--ink); color: var(--on-primary); }
+        .wk-tab.is-on span { color: rgba(255,255,255,.62); }
+        .wk-tab:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+        .wk-count { font-family: var(--font-mono); font-size: 11px; letter-spacing: .04em; color: var(--text-mid); padding-top: 4px; white-space: nowrap; }
+
+        .wk-sec { margin-bottom: 18px; }
+        .wk-sechead { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+        .wk-sechead h3 { margin: 6px 0 0; font-family: var(--font-display); font-size: 22px; font-weight: 600; line-height: 1.2; }
+        .wk-bar[hidden], .wk-sec[hidden], .wk-empty[hidden] { display: none; }
+
+        /* groups: one per game, name — line — 作品 · N */
+        .wk-groups { display: flex; flex-direction: column; gap: 20px; }
+        .wk-group-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+        .wk-group-name { flex: 0 0 auto; font-family: var(--font-display); font-size: 20px; font-weight: 600; line-height: 1.2; }
+        .wk-group-line { flex: 1 1 auto; height: 1px; background: var(--line); }
+        .wk-group-label { flex: 0 0 auto; font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; color: var(--text-mid); white-space: nowrap; }
+
+        /* cards: icon plate left, text right (2 columns on desktop) */
+        .wk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+        .wk-card { display: flex; gap: 18px; padding: 18px; background: var(--bg-card); border: 1px solid var(--line); border-radius: 14px; color: inherit; transition: border-color .18s, transform .18s, box-shadow .18s; }
+        .wk-card:hover { border-color: var(--ink); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(24,24,24,.06); }
+        .wk-card:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+        .wk-plate { position: relative; flex: 0 0 112px; width: 112px; height: 112px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 12px; background-color: var(--bg); background-image: radial-gradient(rgba(24,24,24,.14) 1px, transparent 1px); background-size: 12px 12px; overflow: hidden; }
+        .wk-plate-glyph { font-size: 42px; line-height: 1; filter: drop-shadow(0 6px 10px rgba(24,24,24,.10)); }
+        .wk-plate-num { position: absolute; right: 6px; bottom: -2px; font-family: var(--font-display); font-size: 40px; font-weight: 600; line-height: 1; color: rgba(24,24,24,.08); pointer-events: none; }
+        .wk-plate-img { background-image: none; }
+        .wk-plate-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .wk-plate-idx { position: absolute; left: 6px; bottom: 6px; padding: 1px 6px; border-radius: 999px; background: rgba(244,243,239,.9); color: var(--ink); font-family: var(--font-mono); font-size: 9.5px; line-height: 1.5; letter-spacing: .04em; }
+        .wk-card-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+        .wk-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .wk-chip { display: inline-flex; align-items: center; padding: 2px 10px; border-radius: 999px; background: var(--ink); color: var(--on-primary); font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; line-height: 1.6; white-space: nowrap; }
+        .wk-chip-off { background: transparent; border: 1px solid var(--line); color: var(--text-mid); }
+        .wk-meta-host { margin-left: auto; font-family: var(--font-mono); font-size: 10px; color: var(--text-light); }
+        .wk-card-title { margin: 10px 0 6px; font-family: var(--font-display); font-size: 20px; font-weight: 600; line-height: 1.3; text-wrap: balance; }
+        .wk-card-desc { margin: 0; color: var(--text-mid); font-size: 13px; line-height: 1.65; }
+        .wk-stats-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 0; margin-top: 10px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .02em; color: var(--text-mid); }
+        .wk-stat { white-space: nowrap; }
+        .wk-stat:not(:last-child)::after { content: "·"; margin: 0 7px; color: var(--text-light); }
+        .wk-stat b { margin-left: 4px; font-family: var(--font-body); font-size: 12.5px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+        .wk-stat-note { white-space: nowrap; color: var(--text-light); }
+        .wk-card-foot { margin-top: auto; padding-top: 12px; }
+        .wk-card-go { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink); }
+        .wk-card-go i { font-style: normal; font-family: var(--font-mono); font-size: 11px; transition: transform .18s; }
+        .wk-card:hover .wk-card-go i { transform: translateX(3px); }
+
+        /* footer note + empty state */
+        .wk-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12px; color: var(--text-mid); }
+        .wk-foot-mono { font-family: var(--font-mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-light); }
+        .wk-empty { padding: 34px 20px; text-align: center; color: var(--text-light); border: 1px solid var(--line); border-radius: 14px; background: var(--bg-card); font-size: 13px; }
+
+        @media (max-width: 900px) {
+            .wk-grid { grid-template-columns: 1fr; }
+            .wk-stats-main b { font-size: 30px; }
+        }
+        @media (max-width: 720px) {
+            .vhead .headtop { flex-wrap: wrap; }
+            .wk-stats { align-items: center; gap: 12px; }
+            .wk-stats-side { padding-left: 12px; gap: 12px; }
+            .wk-stats-main span { white-space: nowrap; }
+            .wk-count { padding-top: 0; }
+        }
+        @media (max-width: 640px) {
+            .wk-card { gap: 14px; padding: 14px; }
+            .wk-plate { flex: 0 0 84px; width: 84px; height: 84px; }
+            .wk-plate-glyph { font-size: 32px; }
+            .wk-plate-num { font-size: 30px; }
+            .wk-card-title { font-size: 18px; margin-top: 8px; }
+            .wk-sechead h3 { font-size: 19px; }
+            .wk-tab { padding: 4px 11px; font-size: 12.5px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .wk-card, .wk-card-go i, .wk-tab { transition: none; }
+            .wk-card:hover { transform: none; }
         }
     </style>
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>/* Site version marker + cache-busting for data requests */
 (function () {
   var _fetch = window.fetch;
@@ -85,80 +701,284 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paint);
   else paint();
-})();</script>
-    <link rel="icon" href="favicon.ico" sizes="any">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png">
-</head>
+})();</script></head>
 <body>
-    <nav>
-        <ul class="links">
-            <li><a href="index.html" style="background-color: #FF4D4D;">主页</a></li>
-            <li><a href="moments.html" style="background-color: #FFA500;">动态</a></li>
-            <li><a href="projects.html" style="background-color: #FFD700;">项目</a></li>
-            <li><a href="https://lingsheqianbai.github.io/lingsheqianbai.githubimages.io/posts.html" style="background-color: #00CED1;">帖子</a></li>
-            <li><a href="works.html" style="background-color: #32CD32;">作品集</a></li>
-            <li><a href="thanks.html" style="background-color: #1E90FF;">致谢</a></li>
-            <li><a href="repo.html" style="background-color: #9370DB;">仓库</a></li>
-        </ul>
-    </nav>
-
-    <div class="left-col">
-        <div class="profile-card">
-            <div class="profile-avatar"><img src="images/lingsheqianbai.jpg" alt="凌社千白"></div>
-            <div class="profile-name">凌社千白</div>
-            <div class="profile-signature">分享 · 记录 · 创造</div>
-            <div class="player">
-                <div class="vinyl" id="vinylDisc"><img src="images/yonri.jpg" alt="友利奈绪" class="vinyl-center-img"></div>
-                <div class="player-controls">
-                    <button id="prevBtn">⏮</button>
-                    <button id="playPauseBtn">▶️</button>
-                    <button id="nextBtn">⏭</button>
-                </div>
-                <div class="song-title" id="songTitle">Morning BGM</div>
-            </div>
-            <div class="contact-info">
-                <p>📺 B站: <a href="https://space.bilibili.com/498508670?spm_id_from=333.1007.0.0" target="_blank" rel="noopener noreferrer">凌社千白</a></p>
-                <p>🎵 抖音: <a href="https://www.douyin.com/user/self/search/%E5%87%8C%E7%A4%BE%E5%8D%83%E7%99%BD?aid=1f8c5d62-63e5-44e7-b317-8c4aea394ea7&type=general" target="_blank" rel="noopener noreferrer">凌社千白</a></p>
-                <p>📱 快手: <a href="https://www.kuaishou.com/profile/3xcatpzc2ejba82" target="_blank" rel="noopener noreferrer">凌社千白</a></p>
-            </div>
+<div class="app">
+  <div class="titlebar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="name">千白分享 · 作品集</span></div>
+  <div class="shell">
+    <aside class="ribbon" aria-label="站点导航">
+      <a class="rbtn" href="index.html" aria-label="主页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="tip">主页</span></a>
+      <a class="rbtn" href="moments.html" aria-label="动态"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span class="tip">动态</span></a>
+      <a class="rbtn" href="projects.html" aria-label="项目"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><span class="tip">项目</span></a>
+      <a class="rbtn" href="https://lingsheqianbai.github.io/lingsheqianbai.githubimages.io/posts.html" aria-label="帖子"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg><span class="tip">帖子</span></a>
+      <a class="rbtn active" href="works.html" aria-current="page" aria-label="作品集"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span class="tip">作品集</span></a>
+      <a class="rbtn" href="thanks.html" aria-label="致谢"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="tip">致谢</span></a>
+      <div class="spacer"></div>
+      <a class="rbtn" href="members.html" aria-label="成员"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="tip">成员</span></a>
+      <a class="rbtn" href="repo.html" aria-label="仓库"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg><span class="tip">仓库</span></a>
+      <div class="rbgm" id="ribbonPlayer">
+        <button type="button" class="rbtn rbgm-btn" id="vinylBtn" aria-label="播放或暂停背景音乐">
+          <span class="vinyl vinyl-mini" id="vinylDisc"><img src="images/yonri.jpg" alt="" class="vinyl-center-img"></span>
+        </button>
+        <div class="rbgm-pop" role="group" aria-label="背景音乐播放器">
+          <div class="rbgm-head">
+            <span class="rbgm-kicker">NOW PLAYING</span>
+            <span class="song-title" id="songTitle">—</span>
+          </div>
+          <div class="player-controls">
+            <button type="button" id="prevBtn" aria-label="上一曲">⏮</button>
+            <button type="button" id="playPauseBtn" aria-label="播放或暂停">▶️</button>
+            <button type="button" id="nextBtn" aria-label="下一曲">⏭</button>
+          </div>
         </div>
+      </div>
+    </aside>
+    <div class="main">
+      <div class="view">
+        <div class="wrap">
+          <header class="vhead">
+            <div class="headtop">
+              <div>
+                <h1>作品集</h1>
+                <p class="ledger-eyebrow">WORKS · SELECTED ARCHIVE</p>
+              </div>
+              <div class="wk-stats" aria-label="作品统计">
+                <div class="wk-stats-main"><b id="wkStatTotal">—</b><span>件作品<br>WORKS</span></div>
+                <div class="wk-stats-side" id="wkStatSide"></div>
+              </div>
+            </div>
+          </header>
+
+          <div class="wk-bar" id="wkBar" hidden>
+            <div class="wk-filters">
+              <div class="wk-frow"><span class="wk-flabel">平台</span><div class="wk-tabs" id="wkTabs" role="group" aria-label="按平台筛选"></div></div>
+              <div class="wk-frow"><span class="wk-flabel">游戏类型</span><div class="wk-tabs" id="wkGenreTabs" role="group" aria-label="按游戏类型筛选"></div></div>
+            </div>
+            <span class="wk-count" id="wkCount" aria-live="polite"></span>
+          </div>
+
+          <section class="wk-sec" id="wkSec" hidden aria-label="全部作品">
+            <div class="wk-sechead">
+              <div><span class="section-index">ALL WORKS</span><h3>全部作品</h3></div>
+            </div>
+            <div class="wk-groups" id="wkGrid"></div>
+          </section>
+
+          <div class="wk-empty" id="wkEmpty">加载中…</div>
+
+          <footer class="wk-foot">
+            <span>作品托管于 Steam Workshop 与 GitHub</span>
+            <span class="wk-foot-mono" id="wkFootDate">WORKS · UPDATED REGULARLY</span>
+          </footer>
+        </div>
+      </div>
     </div>
+  </div>
+</div>
 
-    <div class="right-col">
-        <div class="page-header"><h2>✨ 作品集</h2></div>
-        <div class="works-grid" id="worksGrid">加载中...</div>
-    </div>
+<audio id="audioPlayer" preload="none"></audio>
+<script src="player.js"></script>
+<script>
+    // 作品集: 平台 / 游戏 两行胶囊筛选 + 全部作品卡片 (data/works.json + data/games.json)
+    (function () {
+        var works = [];
+        var games = {};
+        var filter = { platform: 'all', genre: 'all' };
+        // 与项目页 projects.html 的 P3_GENRES 同一套游戏类型
+        var GENRE_NAME = {
+            survival: '生存', sandbox: '沙盒', openworld: '开放世界', rpg: '角色扮演',
+            vn: '视觉小说', adventure: '冒险', horror: '恐怖', fighting: '格斗'
+        };
 
-    <audio id="audioPlayer" preload="none"></audio>
+        var $id = function (id) { return document.getElementById(id); };
+        var tabsEl = $id('wkTabs');
+        var genreTabsEl = $id('wkGenreTabs');
+        var countEl = $id('wkCount');
+        var secEl = $id('wkSec');
+        var gridEl = $id('wkGrid');
+        var emptyEl = $id('wkEmpty');
+        var barEl = $id('wkBar');
 
-    <script src="player.js"></script>
-    <script>
-        // Load works data
-        async function loadWorks() {
-            const grid = document.getElementById('worksGrid');
-            try {
-                const res = await fetch('data/works.json');
-                if (!res.ok) throw new Error('加载失败');
-                const works = await res.json();
-                if (!works.length) { grid.innerHTML = '<div class="empty-tip">暂无作品，敬请期待~</div>'; return; }
-                grid.innerHTML = works.map(work => `
-                    <div class="work-card">
-                        <div class="work-icon">${work.icon || '📄'}</div>
-                        <div class="work-title">${escapeHtml(work.title)}</div>
-                        <div class="work-desc">${escapeHtml(work.description)}</div>
-                        <a href="${work.url}" target="_blank" rel="noopener noreferrer" class="work-link">🔗 前往作品地址</a>
-                    </div>
-                `).join('');
-            } catch (err) {
-                console.error('加载作品失败:', err);
-                grid.innerHTML = '<div class="empty-tip">加载失败，请检查 data/works.json</div>';
-            }
+        function esc(s) {
+            return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+            });
         }
-        function escapeHtml(str) { if (!str) return ''; return str.replace(/[&<>]/g, function(m) { if (m === '&') return '&amp;'; if (m === '<') return '&lt;'; if (m === '>') return '&gt;'; return m; }); }
-        loadWorks();
-    </script>
-    <!-- 51.la site analytics -->
+        function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+        function safeUrl(u) { return /^https?:\/\//i.test(String(u || '')) ? String(u) : '#'; }
+        function hostOf(u) {
+            try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; }
+        }
+        function gameNameOf(id) { return (id && games[id] && games[id].name) || ''; }
+
+        function platformList() {
+            var list = [], counts = {};
+            works.forEach(function (w) {
+                var p = w.platform || '其他';
+                if (!counts[p]) { counts[p] = 0; list.push(p); }
+                counts[p]++;
+            });
+            return { list: list, counts: counts };
+        }
+        function genreList() {
+            var list = [], counts = {};
+            works.forEach(function (w) {
+                var g = w.genre || '';
+                if (!g) return;
+                if (!counts[g]) { counts[g] = 0; list.push(g); }
+                counts[g]++;
+            });
+            return { list: list, counts: counts };
+        }
+
+        function tabHtml(group, val, label, n, on) {
+            return '<button type="button" class="wk-tab' + (on ? ' is-on' : '') + '" aria-pressed="' + (on ? 'true' : 'false') + '" data-' + group + '="' + esc(val) + '">' + esc(label) + '<span>' + n + '</span></button>';
+        }
+        function renderTabs() {
+            var pl = platformList();
+            var html = tabHtml('platform', 'all', '全部', works.length, filter.platform === 'all');
+            pl.list.forEach(function (p) { html += tabHtml('platform', p, p, pl.counts[p], filter.platform === p); });
+            tabsEl.innerHTML = html;
+
+            var gl = genreList();
+            var ghtml = tabHtml('genre', 'all', '全部', works.length, filter.genre === 'all');
+            gl.list.forEach(function (g) { ghtml += tabHtml('genre', g, GENRE_NAME[g] || g, gl.counts[g], filter.genre === g); });
+            genreTabsEl.innerHTML = ghtml;
+            genreTabsEl.parentNode.hidden = !gl.list.length;
+        }
+
+        function fmtNum(n) { return Number(n).toLocaleString('en-US'); }
+        function statsHtml(w) {
+            var s = w.stats || {};
+            var parts = [];
+            if (typeof s.subscribers === 'number') parts.push('<span class="wk-stat">订阅<b>' + fmtNum(s.subscribers) + '</b></span>');
+            if (typeof s.favorites === 'number') parts.push('<span class="wk-stat">收藏<b>' + fmtNum(s.favorites) + '</b></span>');
+            if (typeof s.views === 'number') parts.push('<span class="wk-stat">浏览<b>' + fmtNum(s.views) + '</b></span>');
+            if (typeof s.downloads === 'number') parts.push('<span class="wk-stat">下载<b>' + fmtNum(s.downloads) + '</b></span>');
+            if (typeof s.stars === 'number' && s.stars > 0) parts.push('<span class="wk-stat">星标<b>' + fmtNum(s.stars) + '</b></span>');
+            if (!parts.length) return '';
+            if (s.updated) parts.push('<span class="wk-stat wk-stat-note">更新 ' + esc(s.updated) + '</span>');
+            return '<div class="wk-stats-row">' + parts.join('') + '</div>';
+        }
+
+        function cardHtml(w) {
+            var host = hostOf(w.url);
+            var plate = w.image
+                ? '<div class="wk-plate wk-plate-img" aria-hidden="true"><img src="' + esc(w.image) + '" alt="" loading="lazy"><span class="wk-plate-idx">' + pad2(w.idx) + '</span></div>'
+                : '<div class="wk-plate" aria-hidden="true"><span class="wk-plate-glyph">' + esc(w.icon || '📄') + '</span><span class="wk-plate-num">' + pad2(w.idx) + '</span></div>';
+            return '<a class="wk-card" href="work.html?id=' + encodeURIComponent(w.id) + '">' +
+                plate +
+                '<div class="wk-card-body">' +
+                    '<div class="wk-meta">' +
+                        '<span class="wk-chip">' + esc(w.platform) + '</span>' +
+                        (w.offline ? '<span class="wk-chip wk-chip-off">已下架</span>' : '') +
+                        (host ? '<span class="wk-meta-host">' + esc(host) + '</span>' : '') +
+                    '</div>' +
+                    '<h3 class="wk-card-title">' + esc(w.title) + '</h3>' +
+                    '<p class="wk-card-desc">' + esc(w.description) + '</p>' +
+                    statsHtml(w) +
+                    '<div class="wk-card-foot"><span class="wk-card-go">查看详情 <i>→</i></span></div>' +
+                '</div>' +
+            '</a>';
+        }
+
+        function render() {
+            renderTabs();
+            var shown = works.filter(function (w) {
+                return (filter.platform === 'all' || w.platform === filter.platform) &&
+                       (filter.genre === 'all' || w.genre === filter.genre);
+            });
+            if (!shown.length) {
+                secEl.hidden = true;
+                gridEl.innerHTML = '';
+                emptyEl.hidden = false;
+                emptyEl.textContent = works.length ? '没有符合条件的作品' : '暂无作品，敬请期待~';
+                countEl.textContent = '显示 0 / ' + works.length + ' 件';
+                return;
+            }
+            emptyEl.hidden = true;
+            secEl.hidden = false;
+            var order = [], byGame = {};
+            shown.forEach(function (w) {
+                var g = w.game || '';
+                if (!byGame[g]) { byGame[g] = []; order.push(g); }
+                byGame[g].push(w);
+            });
+            gridEl.innerHTML = order.map(function (g) {
+                var items = byGame[g];
+                return '<div class="wk-group">' +
+                    '<div class="wk-group-head">' +
+                        '<span class="wk-group-name">' + esc(gameNameOf(g) || '其他') + '</span>' +
+                        '<span class="wk-group-line" aria-hidden="true"></span>' +
+                        '<span class="wk-group-label">作品 · ' + items.length + '</span>' +
+                    '</div>' +
+                    '<div class="wk-grid">' + items.map(cardHtml).join('') + '</div>' +
+                '</div>';
+            }).join('');
+            countEl.textContent = '显示 ' + shown.length + ' / ' + works.length + ' 件';
+        }
+
+        function onTabClick(e, key) {
+            var btn = e.target && e.target.closest ? e.target.closest('.wk-tab') : null;
+            if (!btn) return;
+            var val = btn.getAttribute('data-' + key) || 'all';
+            if (filter[key] === val) return;
+            filter[key] = val;
+            render();
+        }
+        tabsEl.addEventListener('click', function (e) { onTabClick(e, 'platform'); });
+        genreTabsEl.addEventListener('click', function (e) { onTabClick(e, 'genre'); });
+
+        function fillStats() {
+            var pl = platformList();
+            var side = $id('wkStatSide');
+            if (side) side.innerHTML = pl.list.map(function (p) { return '<div><b>' + pl.counts[p] + '</b><span>' + esc(p) + '</span></div>'; }).join('');
+            var totalEl = $id('wkStatTotal');
+            if (totalEl) totalEl.textContent = String(works.length);
+        }
+
+        Promise.all([
+            fetch('data/works.json').then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }),
+            fetch('data/games.json').then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; })
+        ]).then(function (res) {
+            var data = res[0], glist = res[1];
+            (Array.isArray(glist) ? glist : []).forEach(function (g) { if (g && g.id) games[g.id] = g; });
+            works = (Array.isArray(data) ? data : []).slice().map(function (w, i) {
+                return {
+                    idx: i + 1,
+                    id: w.id,
+                    title: w.title || '',
+                    description: w.description || '',
+                    url: w.url || '',
+                    icon: w.icon || '📄',
+                    platform: w.platform || '其他',
+                    game: w.game || '',
+                    genre: w.genre || '',
+                    image: w.image || '',
+                    offline: !!w.offline,
+                    stats: w.stats || null
+                };
+            });
+            fillStats();
+            var latest = '';
+            works.forEach(function (w) { if (w.stats && w.stats.fetched && w.stats.fetched > latest) latest = w.stats.fetched; });
+            var footDate = $id('wkFootDate');
+            if (footDate && latest) footDate.textContent = '数据更新于 ' + latest;
+            if (!works.length) {
+                if (barEl) barEl.hidden = true;
+                emptyEl.hidden = false;
+                emptyEl.textContent = '暂无作品，敬请期待~';
+                return;
+            }
+            if (barEl) barEl.hidden = false;
+            render();
+        }).catch(function () {
+            emptyEl.hidden = false;
+            emptyEl.textContent = '加载失败，请检查 data/works.json';
+        });
+    })();
+</script>
+<!-- 51.la site analytics -->
     <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
     <script>if(window.LA&&LA.init){LA.init({id:"3PEh97IIsQ2zJUR2",ck:"3PEh97IIsQ2zJUR2"})}</script></body>
 </html>
