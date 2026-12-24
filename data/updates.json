@@ -1,6 +1,16 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "items": [
+    {
+      "date": "2026-12-25",
+      "hash": "c73ddb8",
+      "title": "fix(seo): polish sitemap root URL, short descriptions and member desc"
+    },
+    {
+      "date": "2026-12-24",
+      "hash": "0990225",
+      "title": "chore: refresh updates.json and bump version to 51.3"
+    },
     {
       "date": "2026-12-24",
       "hash": "07699ef",
@@ -65,16 +75,6 @@
       "date": "2026-12-24",
       "hash": "e4fc882",
       "title": "chore: refresh updates.json and bump version to 48.8"
-    },
-    {
-      "date": "2026-12-24",
-      "hash": "3107dba",
-      "title": "feat(web): rebuild works.html, add work.html detail page with live stats"
-    },
-    {
-      "date": "2026-12-24",
-      "hash": "7339b0a",
-      "title": "chore: refresh updates.json and bump version to 48.4"
     }
   ]
 }
