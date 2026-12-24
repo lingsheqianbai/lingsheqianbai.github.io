@@ -7,7 +7,7 @@
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <title>我与你共度的七日 - 千白分享</title>
+    <title>我与你共度的七日 - 项目 - 千白的小站</title>
     <link rel="stylesheet" href="common.css">
     <style>
         /* ===== Cream-minimal homepage (app shell + sheets, from the stats prototype) ===== */
@@ -1197,14 +1197,15 @@
   }
   function paint() {
     var st = document.createElement('style');
-    st.textContent = '#siteVersion{position:fixed;right:10px;bottom:8px;z-index:60;font-size: 12px;line-height:1.6;color:rgba(0,0,0,.42);background:rgba(255,255,255,.78);border:1px solid rgba(0,0,0,.08);border-radius:10px;padding:1px 8px;pointer-events:none;font-family:inherit}';
+    st.textContent = '#siteVersion{margin-left:auto;flex:0 0 auto;font-size:11px;line-height:1.6;color:rgba(0,0,0,.42);background:rgba(255,255,255,.78);border:1px solid rgba(0,0,0,.08);border-radius:999px;padding:1px 9px;pointer-events:none;font-family:inherit;letter-spacing:.02em}#siteVersion.fixed{position:fixed;right:10px;bottom:8px;z-index:60;margin-left:0}';
     document.head.appendChild(st);
     fetch('data/version.json').then(function (r) { return r.json(); }).then(function (v) {
       var d = document.createElement('div');
       d.id = 'siteVersion';
       d.textContent = 'v' + v.version;
       d.title = '主站 ' + v.commitsMain + ' 次 + 子站 ' + v.commitsSub + ' 次 = ' + (v.commitsMain + v.commitsSub) + ' 次提交';
-      document.body.appendChild(d);
+      var tb = document.querySelector('.titlebar');
+      if (tb) tb.appendChild(d); else { d.className = 'fixed'; document.body.appendChild(d); }
     }).catch(function () {});
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paint);
@@ -1212,7 +1213,7 @@
 })();</script></head>
 <body data-game="7days">
 <div class="app">
-  <div class="titlebar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="name">千白分享 · 项目</span></div>
+  <div class="titlebar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="name">千白的小站 · 项目 · 我与你共度的七日</span></div>
   <div class="shell">
     <aside class="ribbon" aria-label="站点导航">
       <a class="rbtn" href="index.html" aria-label="主页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="tip">主页</span></a>
