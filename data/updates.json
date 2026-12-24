@@ -3,6 +3,21 @@
   "items": [
     {
       "date": "2026-12-24",
+      "hash": "07699ef",
+      "title": "feat(seo): add description, canonical, Open Graph and JSON-LD to all 20 pages"
+    },
+    {
+      "date": "2026-12-24",
+      "hash": "2fa3ee0",
+      "title": "chore(repo): sweep unrelated files and add gitignore"
+    },
+    {
+      "date": "2026-12-24",
+      "hash": "729ea88",
+      "title": "chore: refresh updates.json and bump version to 50.7"
+    },
+    {
+      "date": "2026-12-24",
       "hash": "7fbb027",
       "title": "fix(sitemap): add the two changelog post URLs to the main sitemap"
     },
@@ -60,21 +75,6 @@
       "date": "2026-12-24",
       "hash": "7339b0a",
       "title": "chore: refresh updates.json and bump version to 48.4"
-    },
-    {
-      "date": "2026-12-24",
-      "hash": "3a74379",
-      "title": "feat(web): add four-tile favicon and link it from every page"
-    },
-    {
-      "date": "2026-12-24",
-      "hash": "42aeb6b",
-      "title": "chore: refresh updates.json and bump version to 47.9"
-    },
-    {
-      "date": "2026-12-24",
-      "hash": "e0d525a",
-      "title": "feat(web): move 帖子 under 项目 in nav; point post links at static p/ pages"
     }
   ]
 }
