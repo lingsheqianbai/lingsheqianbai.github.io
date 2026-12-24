@@ -3,6 +3,16 @@
   "items": [
     {
       "date": "2026-12-24",
+      "hash": "7fbb027",
+      "title": "fix(sitemap): add the two changelog post URLs to the main sitemap"
+    },
+    {
+      "date": "2026-12-24",
+      "hash": "a427e39",
+      "title": "chore: refresh updates.json and bump version to 50.2"
+    },
+    {
+      "date": "2026-12-24",
       "hash": "0c350eb",
       "title": "fix(data): sync check-in data, drop template rows, refresh counts and sitemaps"
     },
@@ -65,16 +75,6 @@
       "date": "2026-12-24",
       "hash": "e0d525a",
       "title": "feat(web): move 帖子 under 项目 in nav; point post links at static p/ pages"
-    },
-    {
-      "date": "2026-12-24",
-      "hash": "587e05e",
-      "title": "chore(seo): add Bing verification file, sitemap.xml and robots.txt"
-    },
-    {
-      "date": "2026-12-23",
-      "hash": "1749550",
-      "title": "fix(web): route MHR jumps through tab activation; correct hub total"
     }
   ]
 }
