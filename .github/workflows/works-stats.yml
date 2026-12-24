@@ -1,0 +1,92 @@
+name: Refresh works stats
+
+# 作品集统计数字自动刷新：只改 data/works.json，走 PR 评审，不直接推 main。
+# 页面是运行时读 data/works.json 渲染的，所以合并后立刻生效，不需要重建 HTML。
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "只抓取并打印，不提交、不开 PR"
+        type: boolean
+        default: false
+  schedule:
+    # 每天 04:23 UTC = 北京 12:23 / 美东前一天 23:23 —— 双方低峰；
+    # 特意避开整点（GitHub 的 cron 在整点最拥堵，常被推迟几分钟）。
+    - cron: "23 4 * * *"
+
+permissions:
+  contents: write          # 推 automation 分支
+  pull-requests: write     # 开/更新 PR
+
+concurrency:
+  group: works-stats
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # 只刷数字，不动标题与封面 → 不需要 Pillow（脚本里 Pillow 是懒加载）
+      - name: Fetch works stats
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python .github/scripts/fetch_works_stats.py --stats-only --dry-run
+          else
+            python .github/scripts/fetch_works_stats.py --stats-only --skip-unchanged
+          fi
+
+      - name: Show the diff
+        run: |
+          git --no-pager diff --stat -- data/works.json images/works || true
+          git --no-pager diff -- data/works.json | head -80 || true
+
+      - name: Detect changes
+        id: check
+        run: |
+          if git diff --quiet -- data/works.json images/works; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "数字没有变化 → 不提交、不开 PR"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit to the automation branch
+        if: steps.check.outputs.changed == 'true' && inputs.dry_run != true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B automation/works-stats
+          git add -- data/works.json images/works
+          git commit -m "chore(data): refresh works stats ($(date -u +%Y-%m-%d))"
+          git push --force origin automation/works-stats
+
+      - name: Open or update the pull request
+        if: steps.check.outputs.changed == 'true' && inputs.dry_run != true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cat > /tmp/pr-body.md <<'EOF'
+          自动抓取的公开数据（Steam Workshop / GitHub），只改 `data/works.json` 里的统计数字与 `fetched` 日期。
+
+          - 作品集页面是运行时读 `data/works.json` 渲染的 → 合并后立刻生效，不需要重建 HTML
+          - 本 PR 由 `automation/works-stats` 分支每天自动更新（cron 04:23 UTC）
+          - 机器人只提交数据文件，**不会推 main、不会自动合并**，请人工复核后自行合并
+          EOF
+          PR=$(gh pr list --head automation/works-stats --state open --json number --jq '.[0].number')
+          if [ -n "$PR" ]; then
+            gh pr edit "$PR" --title "chore(data): refresh works stats" --body-file /tmp/pr-body.md
+            echo "已更新 PR #$PR"
+          else
+            gh pr create --base main --head automation/works-stats \
+              --title "chore(data): refresh works stats" --body-file /tmp/pr-body.md
+          fi
