@@ -1,6 +1,21 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "items": [
+    {
+      "date": "2026-12-24",
+      "hash": "e0d525a",
+      "title": "feat(web): move 帖子 under 项目 in nav; point post links at static p/ pages"
+    },
+    {
+      "date": "2026-12-24",
+      "hash": "587e05e",
+      "title": "chore(seo): add Bing verification file, sitemap.xml and robots.txt"
+    },
+    {
+      "date": "2026-12-23",
+      "hash": "1749550",
+      "title": "fix(web): route MHR jumps through tab activation; correct hub total"
+    },
     {
       "date": "2026-12-23",
       "hash": "7350c15",
@@ -60,21 +75,6 @@
       "date": "2026-12-23",
       "hash": "0e1b20d",
       "title": "fix(web): widen member detail sheet + add contact links"
-    },
-    {
-      "date": "2026-12-23",
-      "hash": "6e40f7c",
-      "title": "feat(web): cream-redesign homepage v2 + members pages"
-    },
-    {
-      "date": "2026-12-13",
-      "hash": "6301381",
-      "title": "fix(player): guard vinylDisc before touching it"
-    },
-    {
-      "date": "2026-12-13",
-      "hash": "b46c682",
-      "title": "fix(web): resolve 20 audit findings and cut page weight by 32%"
     }
   ]
 }
