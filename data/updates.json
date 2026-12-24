@@ -3,6 +3,16 @@
   "items": [
     {
       "date": "2026-12-24",
+      "hash": "3a74379",
+      "title": "feat(web): add four-tile favicon and link it from every page"
+    },
+    {
+      "date": "2026-12-24",
+      "hash": "42aeb6b",
+      "title": "chore: refresh updates.json and bump version to 47.9"
+    },
+    {
+      "date": "2026-12-24",
       "hash": "e0d525a",
       "title": "feat(web): move 帖子 under 项目 in nav; point post links at static p/ pages"
     },
@@ -65,16 +75,6 @@
       "date": "2026-12-23",
       "hash": "2e69533",
       "title": "fix(web): review fixes for 0ed266e (heatmap fit, hidden sections, version)"
-    },
-    {
-      "date": "2026-12-23",
-      "hash": "0ed266e",
-      "title": "feat(web): member 项目/bio/tags, homepage check-in heatmap + holidays"
-    },
-    {
-      "date": "2026-12-23",
-      "hash": "0e1b20d",
-      "title": "fix(web): widen member detail sheet + add contact links"
     }
   ]
 }
