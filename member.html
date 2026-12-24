@@ -823,7 +823,7 @@
         seoSetMeta('property', 'og:url', mUrl);
         seoSetMeta('property', 'og:title', m.name + ' - 名片 - 千白的小站');
         seoSetMeta('name', 'twitter:title', m.name + ' - 名片 - 千白的小站');
-        var mDesc = (m.bio || m.role || m.name).replace(/\s+/g, ' ').trim();
+        var mDesc = (m.bio || m.role || m.name).replace(/\s+/g, ' ').trim() + ' — 千白的小站成员名片';
         var hasIdParam = /[?&]id=/.test(location.search);
         if (hasIdParam) {
             seoSetMeta('name', 'description', mDesc);
