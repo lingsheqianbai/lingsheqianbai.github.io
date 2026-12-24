@@ -1,0 +1,58 @@
+name: Sync check-in heatmap
+
+# 首页「打卡」热力图的数据（data/checkin.json）自动刷新：
+# 人推完代码 → 这里按 git 历史重算 → 只改 data/checkin.json → 普通快进推 main。
+# 用默认 GITHUB_TOKEN 推送（不会再次触发 workflow），外加 paths-ignore 兜底。
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "data/checkin.json"      # bot 自己推的那次不触发
+  workflow_dispatch:
+  schedule:
+    # 每半小时一次兜底（刻意避开整点，GitHub 的 cron 整点最拥堵）
+    - cron: "13,43 * * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: checkin-sync
+  cancel-in-progress: false     # 不打断正在跑的那次，避免并发推 main
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout (full history)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0          # 要全量历史来归日，浅克隆不行
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Recompute check-in counts
+        id: calc
+        run: |
+          python .github/scripts/sync_checkin.py --write
+          if git diff --quiet -- data/checkin.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git --no-pager diff --stat -- data/checkin.json
+            git --no-pager diff -- data/works.json data/checkin.json | head -60
+          fi
+
+      - name: Commit and push (fast-forward, never force)
+        if: steps.calc.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- data/checkin.json
+          git commit -m "chore(data): sync check-in heatmap counts"
+          git push origin HEAD:main   # 普通推送：不是快进就失败，绝不 force
