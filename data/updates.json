@@ -3,6 +3,16 @@
   "items": [
     {
       "date": "2026-12-24",
+      "hash": "3107dba",
+      "title": "feat(web): rebuild works.html, add work.html detail page with live stats"
+    },
+    {
+      "date": "2026-12-24",
+      "hash": "7339b0a",
+      "title": "chore: refresh updates.json and bump version to 48.4"
+    },
+    {
+      "date": "2026-12-24",
       "hash": "3a74379",
       "title": "feat(web): add four-tile favicon and link it from every page"
     },
@@ -65,16 +75,6 @@
       "date": "2026-12-23",
       "hash": "cc6b49c",
       "title": "feat(web): bring back the notice sheet as a strip between rows"
-    },
-    {
-      "date": "2026-12-23",
-      "hash": "8d1e909",
-      "title": "feat(web): homepage 最近更新 + 最近动态 row, lighter hourglass sand"
-    },
-    {
-      "date": "2026-12-23",
-      "hash": "2e69533",
-      "title": "fix(web): review fixes for 0ed266e (heatmap fit, hidden sections, version)"
     }
   ]
 }
