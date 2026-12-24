@@ -3,6 +3,16 @@
   "items": [
     {
       "date": "2026-12-24",
+      "hash": "0c350eb",
+      "title": "fix(data): sync check-in data, drop template rows, refresh counts and sitemaps"
+    },
+    {
+      "date": "2026-12-24",
+      "hash": "ff27ed9",
+      "title": "feat(web): rename site to 千白的小站, move version badge to titlebar, add section names"
+    },
+    {
+      "date": "2026-12-24",
       "hash": "46619fc",
       "title": "feat(web): rename site to 千白的小站, move version badge to titlebar, add section names"
     },
@@ -65,16 +75,6 @@
       "date": "2026-12-23",
       "hash": "1749550",
       "title": "fix(web): route MHR jumps through tab activation; correct hub total"
-    },
-    {
-      "date": "2026-12-23",
-      "hash": "7350c15",
-      "title": "feat(web): rebuild project hub as genre filters + 11 subsite-style pages"
-    },
-    {
-      "date": "2026-12-23",
-      "hash": "7dc321e",
-      "title": "feat(web): rebuild projects.html in the cream v2 shell"
     }
   ]
 }
