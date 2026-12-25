@@ -3,6 +3,56 @@
   "items": [
     {
       "date": "2026-12-25",
+      "hash": "72d4c1a",
+      "title": "refactor(theme): target JS inline styles via class/id hooks instead of [style*=]"
+    },
+    {
+      "date": "2026-12-25",
+      "hash": "44b95ee",
+      "title": "fix(404): use a div for the return links instead of <nav>"
+    },
+    {
+      "date": "2026-12-25",
+      "hash": "46aa146",
+      "title": "fix(seo): polish the four MINORs from the SEO-polish review"
+    },
+    {
+      "date": "2026-12-25",
+      "hash": "93aa279",
+      "title": "ci: retry the check-in sync when main moves under the run"
+    },
+    {
+      "date": "2026-12-25",
+      "hash": "b927c4f",
+      "title": "ci: make the scheduled refreshes reliable (cron is best-effort only)"
+    },
+    {
+      "date": "2026-12-25",
+      "hash": "ea17dd7",
+      "title": "ci: sync the check-in heatmap counts from git history"
+    },
+    {
+      "date": "2026-12-25",
+      "hash": "02f9b88",
+      "title": "fix(data): refresh the check-in heatmap counts through 2026-12-25"
+    },
+    {
+      "date": "2026-12-25",
+      "hash": "dc9e4c5",
+      "title": "fix(ci): stamp the fetched date in +08:00 so CI and the manual path agree"
+    },
+    {
+      "date": "2026-12-25",
+      "hash": "4596b76",
+      "title": "ci: auto-refresh the works portfolio stats via GitHub Actions"
+    },
+    {
+      "date": "2026-12-25",
+      "hash": "ff53291",
+      "title": "chore: refresh updates.json and bump version to 52.8"
+    },
+    {
+      "date": "2026-12-25",
       "hash": "b76df8d",
       "title": "fix(theme): flip the dark heatmap ramp (it was inverted)"
     },
@@ -25,56 +75,6 @@
       "date": "2026-12-25",
       "hash": "4123217",
       "title": "feat: add custom 404 page"
-    },
-    {
-      "date": "2026-12-24",
-      "hash": "05c64a0",
-      "title": "chore: refresh updates.json and bump version to 51.6"
-    },
-    {
-      "date": "2026-12-25",
-      "hash": "c73ddb8",
-      "title": "fix(seo): polish sitemap root URL, short descriptions and member desc"
-    },
-    {
-      "date": "2026-12-24",
-      "hash": "0990225",
-      "title": "chore: refresh updates.json and bump version to 51.3"
-    },
-    {
-      "date": "2026-12-24",
-      "hash": "07699ef",
-      "title": "feat(seo): add description, canonical, Open Graph and JSON-LD to all 20 pages"
-    },
-    {
-      "date": "2026-12-24",
-      "hash": "2fa3ee0",
-      "title": "chore(repo): sweep unrelated files and add gitignore"
-    },
-    {
-      "date": "2026-12-24",
-      "hash": "729ea88",
-      "title": "chore: refresh updates.json and bump version to 50.7"
-    },
-    {
-      "date": "2026-12-24",
-      "hash": "7fbb027",
-      "title": "fix(sitemap): add the two changelog post URLs to the main sitemap"
-    },
-    {
-      "date": "2026-12-24",
-      "hash": "a427e39",
-      "title": "chore: refresh updates.json and bump version to 50.2"
-    },
-    {
-      "date": "2026-12-24",
-      "hash": "0c350eb",
-      "title": "fix(data): sync check-in data, drop template rows, refresh counts and sitemaps"
-    },
-    {
-      "date": "2026-12-24",
-      "hash": "ff27ed9",
-      "title": "feat(web): rename site to 千白的小站, move version badge to titlebar, add section names"
     }
   ]
 }
