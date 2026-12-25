@@ -988,6 +988,10 @@
         .p3-chip { display: inline-block; padding: 1px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .04em; color: var(--text-mid); line-height: 1.5; white-space: nowrap; }
         .p3-chip-sub { background: var(--ink); border-color: var(--ink); color: var(--on-primary); }
         .p3-card-chips { margin-top: 3px; }
+        .p3-card-wrap { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+        .p3-card-wrap .p3-card { flex: 1 1 auto; }
+        .p3-subsite-link { align-self: flex-end; padding: 2px 10px; border: 1px dashed var(--line); border-radius: 999px; color: var(--text-mid); font-family: var(--font-mono); font-size: 10.5px; text-decoration: none; white-space: nowrap; }
+        .p3-subsite-link:hover { border-color: var(--ink); color: var(--ink); }
         .p3-card-date { flex: 0 0 auto; font-family: var(--font-mono); font-size: 10.5px; color: #776f6b; white-space: nowrap; }
 
         /* ---- recent updates ---- */
@@ -2575,7 +2579,12 @@
                 '<span class="p3-card-main"><b>' + escapeHtml(g.name) + '</b><small>' + escapeHtml(g.description) + '</small>' + p3Chips(g, 'p3-card-chips') + '</span>' +
                 (upd ? '<span class="p3-card-date">更新 ' + escapeHtml(upd) + '</span>' : '') +
                 '<span class="p3-arrow" aria-hidden="true">→</span>';
-            return '<a class="p3-card" href="' + escapeHtml(g.id) + '.html" data-id="' + escapeHtml(g.id) + '">' + inner + '</a>';
+            var link = '<a class="p3-card" href="' + escapeHtml(g.id) + '.html" data-id="' + escapeHtml(g.id) + '">' + inner + '</a>';
+            if (g.id === 'mhr') {
+                return '<div class="p3-card-wrap">' + link +
+                    '<a class="p3-subsite-link" href="https://lingsheqianbai.github.io/mhr/" target="_blank" rel="noopener noreferrer">百科子站 ↗</a></div>';
+            }
+            return link;
         }
 
         function renderP3() {
