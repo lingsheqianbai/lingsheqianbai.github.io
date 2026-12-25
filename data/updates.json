@@ -3,6 +3,16 @@
   "items": [
     {
       "date": "2026-12-25",
+      "hash": "bcd766e",
+      "title": "feat(projects): link MHR card to the /mhr/ encyclopedia subsite"
+    },
+    {
+      "date": "2026-12-25",
+      "hash": "d212685",
+      "title": "chore: refresh updates.json and bump version to 54.8"
+    },
+    {
+      "date": "2026-12-25",
       "hash": "72d4c1a",
       "title": "refactor(theme): target JS inline styles via class/id hooks instead of [style*=]"
     },
@@ -65,16 +75,6 @@
       "date": "2026-12-25",
       "hash": "f093cf6",
       "title": "feat: dark theme with time-based auto switch and ribbon toggle"
-    },
-    {
-      "date": "2026-12-25",
-      "hash": "82e71ec",
-      "title": "chore: refresh updates.json and bump version to 52.0"
-    },
-    {
-      "date": "2026-12-25",
-      "hash": "4123217",
-      "title": "feat: add custom 404 page"
     }
   ]
 }
