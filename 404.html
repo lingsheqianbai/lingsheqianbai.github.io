@@ -358,9 +358,10 @@
 
 
         /* 404 专用：回程链接卡 */
-        /* common.css 遗留的 nav{position:fixed;top:0;width:100%;background:#fff;border-bottom:2px solid #000;z-index:999}
-           会打到这个 <nav class="e404-links">，把顶上的 eyebrow/h1 盖住。
-           这里复位成普通流式排版，浅色深色都不再吃那条遗留规则。 */
+        /* 用 <div role="group" class="e404-links"> 而不是 <nav>：common.css 遗留的
+           nav{position:fixed;top:0;width:100%;background:#fff;border-bottom:2px solid #000;z-index:999}
+           根本打不到它，从根上不吃那条规则（theme-m2）。下面几条复位声明留作双保险
+           （旧版 <nav> 时曾靠它们把固定白条压回普通流式排版），不影响外观。 */
         .e404-links {
             display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px;
             position: static; width: auto; top: auto; z-index: auto;
@@ -401,12 +402,12 @@
               <p class="ledger-eyebrow">链接可能已改动或移走，可以从下面回程。</p>
             </div>
           </header>
-          <nav class="e404-links" aria-label="回程链接">
+          <div role="group" class="e404-links" aria-label="回程链接">
         <a href="/index.html"><b>→</b>回主页</a>
         <a href="/projects.html"><b>→</b>看项目</a>
         <a href="/lingsheqianbai.githubimages.io/posts.html"><b>→</b>读帖子</a>
         <a href="/works.html"><b>→</b>作品集</a>
-          </nav>
+          </div>
         </div>
       </div>
     </div>
