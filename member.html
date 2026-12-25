@@ -826,8 +826,14 @@
         seoSetMeta('property', 'og:url', mUrl);
         seoSetMeta('property', 'og:title', m.name + ' - 名片 - 千白的小站');
         seoSetMeta('name', 'twitter:title', m.name + ' - 名片 - 千白的小站');
-        var mDesc = (m.bio || m.role || m.name).replace(/\s+/g, ' ').trim() + ' — 千白的小站成员名片';
+        // M4：先去掉 bio 末尾的句号再拼「 — …」，不再出现「。 — 」连用
+        var mDesc = (m.bio || m.role || m.name).replace(/\s+/g, ' ').trim().replace(/[。．.]+$/, '') + ' — 千白的小站成员名片';
         var hasIdParam = /[?&]id=/.test(location.search);
+        // M3：裸 member.html（无 ?id=）的 JSON-LD description 用静态 meta 的通用文案（不套用千白的 bio）；
+        //     带 ?id= 时才是按成员算出来的 mDesc —— meta / og / twitter / JSON-LD 四处一致
+        var metaDescEl = document.head.querySelector('meta[name="description"]');
+        var genericDesc = metaDescEl ? (metaDescEl.getAttribute('content') || '') : '';
+        var ldDesc = hasIdParam ? mDesc : (genericDesc || mDesc);
         if (hasIdParam) {
             seoSetMeta('name', 'description', mDesc);
             seoSetMeta('property', 'og:description', mDesc);
@@ -843,7 +849,7 @@
             "@type": "ProfilePage",
             "name": m.name + ' - 名片 - 千白的小站',
             "url": mUrl,
-            "description": mDesc,
+            "description": ldDesc,
             "inLanguage": "zh-CN",
             "mainEntity": { "@type": "Person", "name": m.name, "jobTitle": m.role, "description": m.bio || '' }
         });
