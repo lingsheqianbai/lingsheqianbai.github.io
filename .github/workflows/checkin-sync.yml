@@ -11,7 +11,9 @@ on:
       - "data/checkin.json"      # bot 自己推的那次不触发
   workflow_dispatch:
   schedule:
-    # 每半小时一次兜底（刻意避开整点，GitHub 的 cron 整点最拥堵）
+    # 兜底而已：GitHub 的 cron 是尽力而为（可能延迟几十分钟到几小时，高峰期会整条丢掉），
+    # 真正的主触发是上面的 push —— 打卡数本来就跟提交同步，push 一来就刷。
+    # 每半小时一次，刻意避开整点（GitHub 的 cron 整点最拥堵）。
     - cron: "13,43 * * * *"
 
 permissions:

@@ -4,6 +4,12 @@ name: Refresh works stats
 # 页面是运行时读 data/works.json 渲染的，所以合并后立刻生效，不需要重建 HTML。
 
 on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "data/works.json"            # 合并数据 PR 的推送不再刷（避免自己触发自己）
+      - "images/works/**"
+      - ".github/workflows/works-stats.yml"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -11,9 +17,12 @@ on:
         type: boolean
         default: false
   schedule:
-    # 每天 04:23 UTC = 北京 12:23 / 美东前一天 23:23 —— 双方低峰；
-    # 特意避开整点（GitHub 的 cron 在整点最拥堵，常被推迟几分钟）。
-    - cron: "23 4 * * *"
+    # GitHub 的 cron 是**尽力而为**：可能延迟几十分钟到几小时，高峰期甚至整条丢掉
+    # （实测：checkin-sync 的 "13,43 * * * *" 十来次只落了两条）。
+    # 所以 cron 只当兜底，真正可靠的主触发是上面的 push —— 人一推代码就刷一次。
+    # 给两个时段各一次机会，任意一条落地就算今天刷到了。
+    - cron: "23 4 * * *"      # 04:23 UTC = 北京 12:23
+    - cron: "23 16 * * *"     # 16:23 UTC = 北京次日 00:23
 
 permissions:
   contents: write          # 推 automation 分支
