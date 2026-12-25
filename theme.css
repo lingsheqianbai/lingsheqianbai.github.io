@@ -119,11 +119,16 @@ html[data-theme="dark"] .mhr-item.flash { animation-name: mhrFlashDark; }
     100% { box-shadow: 0 0 0 0 rgba(242, 242, 242, 0); }
 }
 
-/* ---------- 12. JS 生成的行内样式（浅底改暗底） ---------- */
-html[data-theme="dark"] div[style*="rgba(0,0,0,0.04)"] { background: rgba(255, 255, 255, .06) !important; }
-html[data-theme="dark"] div[style*="rgba(0,0,0,0.55)"] { background: rgba(0, 0, 0, .72) !important; }
+/* ---------- 12. JS 生成的行内样式（浅底改暗底）：用稳定 class / id 钩子，不再靠精确字符串匹配 ---------- */
+/* theme-m3：.rv-note 由 projects.v2-7dc321e.html 的 noteHtml 挂上（build_projects_v3 共用 DETAIL_JS），
+   #sotfSrcPickerBackdrop 本来就是该遮罩的 id —— 不用 [style*="..."] 属性选择器，格式变了也不怕。 */
+html[data-theme="dark"] .rv-note { background: rgba(255, 255, 255, .06) !important; }
+html[data-theme="dark"] #sotfSrcPickerBackdrop { background: rgba(0, 0, 0, .72) !important; }
 
-/* ---------- 13. 帖子正文里手写的行内样式 ---------- */
+/* ---------- 13. 帖子正文里手写的行内样式（保留的低风险兜底，见下） ---------- */
+/* theme-m3 说明：这些是作者写在帖子正文（data/*/mod_posts.json 的 HTML 字符串）里的
+   固定内联样式，不是脚本生成的，没有生成器源可挂 class；内容是静态存档、从不重建，
+   所以按字面 hex 匹配是稳定的低风险兜底，故意保留。 */
 html[data-theme="dark"] .pd-article td[style*="#ddd"],
 html[data-theme="dark"] .pd-article th[style*="#ddd"] { border-color: #3C3C3C !important; }
 html[data-theme="dark"] .pd-article td[style*="#000"],

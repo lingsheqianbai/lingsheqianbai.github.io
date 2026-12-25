@@ -1988,7 +1988,7 @@
                     html += `<details class="section-details"><summary>⭐ JOJO群星之战攻略 (${jojoGuides.length}个)</summary><div class="section-content"><div id="jojoGuidesTableContainer"><table class="mod-table" id="jojoGuidesTable"><thead><tr><th>攻略名称</th><th>链接</th></tr></thead><tbody></tbody></table><div id="jojoGuidesTable-pagination"></div></div></div></details>`;
                 }
                 if (jojoRewardItems.length) {
-                    const noteHtml = rewardsData.note ? `<div style="font-size:12px;line-height:1.6;color:var(--text-mid);background:rgba(0,0,0,0.04);border-left:3px solid var(--pink);border-radius:6px;padding:8px 12px;margin-bottom:10px;">${rewardsData.note}</div>` : '';
+                    const noteHtml = rewardsData.note ? `<div class="rv-note" style="font-size:12px;line-height:1.6;color:var(--text-mid);background:rgba(0,0,0,0.04);border-left:3px solid var(--pink);border-radius:6px;padding:8px 12px;margin-bottom:10px;">${rewardsData.note}</div>` : '';
                     const hintHtml = `<div style="font-size:12px;color:var(--text-mid);margin-bottom:10px;">💡 打斗演示视频见上方「⭐ JOJO群星之战攻略」</div>`;
                     const dioHint = `<div style="font-size:12px;color:var(--text-mid);margin-bottom:10px;">ℹ️ 命名区分：<b>DIO</b>＝有替身的版本，<b>迪奥</b>＝第一部无替身版本</div>`;
                     html += `<details class="section-details"><summary>🎁 报酬获取预览 (${jojoRewardItems.length}个)</summary><div class="section-content">${noteHtml}${dioHint}${hintHtml}<div id="jojoRewardsTableContainer"><table class="mod-table" id="jojoRewardsTable"><thead><tr><th>获取方式</th><th>可获报酬</th></tr></thead><tbody></tbody></table><div id="jojoRewardsTable-pagination"></div></div></div></details>`;
