@@ -1,80 +1,125 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-28",
   "items": [
+    {
+      "date": "2026-12-28",
+      "hash": "fb5aaec",
+      "title": "feat(mhr): formal release — sidequest reward icons/columns, training & sidequest per-level prerequisite filter, sidebar scroll",
+      "repo": "MHR站",
+      "repoFull": "lingsheqianbai/mhr",
+      "url": "https://github.com/lingsheqianbai/mhr/commit/fb5aaec96d4ab81410d547c8c8b28a35fcde3c1e"
+    },
+    {
+      "date": "2026-12-27",
+      "hash": "a7b89d0",
+      "title": "chore(mhr): 预览版备份——模块化全量拆分 + 训练任务与委托上8条试改（未过正式流程）",
+      "repo": "MHR站",
+      "repoFull": "lingsheqianbai/mhr",
+      "url": "https://github.com/lingsheqianbai/mhr/commit/a7b89d0118faaca74389e92ceca2e1a2080e56e9"
+    },
+    {
+      "date": "2026-12-27",
+      "hash": "5dda2ba",
+      "title": "feat(mhr): unified preview modal, quest template polish, site rename and video filter",
+      "repo": "MHR站",
+      "repoFull": "lingsheqianbai/mhr",
+      "url": "https://github.com/lingsheqianbai/mhr/commit/5dda2ba6c4712c4e598a48aa1dc4245e194e29e9"
+    },
+    {
+      "date": "2026-12-26",
+      "hash": "78d23e2",
+      "title": "feat(mhr): new quest detail template, side-quest prerequisites and heatmap step dots",
+      "repo": "MHR站",
+      "repoFull": "lingsheqianbai/mhr",
+      "url": "https://github.com/lingsheqianbai/mhr/commit/78d23e2dd99e2078996260321ea97c724e4b9c8b"
+    },
+    {
+      "date": "2026-12-26",
+      "hash": "4f5defc",
+      "title": "feat(mhr): enrich task details with mhdatalab IDs, icons and reward pools",
+      "repo": "MHR站",
+      "repoFull": "lingsheqianbai/mhr",
+      "url": "https://github.com/lingsheqianbai/mhr/commit/4f5defc0086e586e72eb5b68360e9678c21eb83b"
+    },
+    {
+      "date": "2026-12-25",
+      "hash": "504ae3d",
+      "title": "feat(mhr): flat quest cards, home search, list sidebar and merged quest data",
+      "repo": "MHR站",
+      "repoFull": "lingsheqianbai/mhr",
+      "url": "https://github.com/lingsheqianbai/mhr/commit/504ae3d293ebb5f74767328acfbbbe93ff1e6fa1"
+    },
+    {
+      "date": "2026-12-25",
+      "hash": "7835610",
+      "title": "chore: refresh updates.json and bump version to 55.4",
+      "repo": "主站",
+      "repoFull": "lingsheqianbai/lingsheqianbai.github.io",
+      "url": "https://github.com/lingsheqianbai/lingsheqianbai.github.io/commit/7835610ba1bef0faf9d0e91f6b57ebea1c226acc"
+    },
+    {
+      "date": "2026-12-25",
+      "hash": "20fb939",
+      "title": "chore: bump version to 55.4",
+      "repo": "帖子站",
+      "repoFull": "lingsheqianbai/lingsheqianbai.githubimages.io",
+      "url": "https://github.com/lingsheqianbai/lingsheqianbai.githubimages.io/commit/20fb9391e4c7aa98e4e373e9b826ac27c843d583"
+    },
+    {
+      "date": "2026-12-25",
+      "hash": "f0045eb",
+      "title": "feat(mhr): add star-range filter for village quests and supplement quest data",
+      "repo": "MHR站",
+      "repoFull": "lingsheqianbai/mhr",
+      "url": "https://github.com/lingsheqianbai/mhr/commit/f0045eb42c283449c2baeca4974631889b9127e4"
+    },
     {
       "date": "2026-12-25",
       "hash": "bcd766e",
-      "title": "feat(projects): link MHR card to the /mhr/ encyclopedia subsite"
+      "title": "feat(projects): link MHR card to the /mhr/ encyclopedia subsite",
+      "repo": "主站",
+      "repoFull": "lingsheqianbai/lingsheqianbai.github.io",
+      "url": "https://github.com/lingsheqianbai/lingsheqianbai.github.io/commit/bcd766ee87fc901039ee2e88b92db28f193a7d29"
     },
     {
       "date": "2026-12-25",
-      "hash": "d212685",
-      "title": "chore: refresh updates.json and bump version to 54.8"
+      "hash": "2ddc0f6",
+      "title": "feat(mhr): split quest homepage by in-game progression categories",
+      "repo": "MHR站",
+      "repoFull": "lingsheqianbai/mhr",
+      "url": "https://github.com/lingsheqianbai/mhr/commit/2ddc0f632a4d0d61ccd1cce584aedc9299750e9f"
     },
     {
       "date": "2026-12-25",
-      "hash": "72d4c1a",
-      "title": "refactor(theme): target JS inline styles via class/id hooks instead of [style*=]"
+      "hash": "5f3aa4d",
+      "title": "feat(mhr): add encyclopedia home with grouped category cards (architecture only)",
+      "repo": "MHR站",
+      "repoFull": "lingsheqianbai/mhr",
+      "url": "https://github.com/lingsheqianbai/mhr/commit/5f3aa4d4c643bf8d31cdd1c87b1af7bdd0f67068"
     },
     {
       "date": "2026-12-25",
-      "hash": "44b95ee",
-      "title": "fix(404): use a div for the return links instead of <nav>"
+      "hash": "0fcb024",
+      "title": "feat: initial MHR Rise encyclopedia subsite (local scaffold)",
+      "repo": "MHR站",
+      "repoFull": "lingsheqianbai/mhr",
+      "url": "https://github.com/lingsheqianbai/mhr/commit/0fcb024feb83cd848ff70423f2758689b872f879"
     },
     {
       "date": "2026-12-25",
-      "hash": "46aa146",
-      "title": "fix(seo): polish the four MINORs from the SEO-polish review"
+      "hash": "8ad1e30",
+      "title": "chore(data): refresh works stats",
+      "repo": "主站",
+      "repoFull": "lingsheqianbai/lingsheqianbai.github.io",
+      "url": "https://github.com/lingsheqianbai/lingsheqianbai.github.io/commit/8ad1e3042b19b493b99a2a4d5d72a1d8d5bc7fd2"
     },
     {
       "date": "2026-12-25",
-      "hash": "93aa279",
-      "title": "ci: retry the check-in sync when main moves under the run"
-    },
-    {
-      "date": "2026-12-25",
-      "hash": "b927c4f",
-      "title": "ci: make the scheduled refreshes reliable (cron is best-effort only)"
-    },
-    {
-      "date": "2026-12-25",
-      "hash": "ea17dd7",
-      "title": "ci: sync the check-in heatmap counts from git history"
-    },
-    {
-      "date": "2026-12-25",
-      "hash": "02f9b88",
-      "title": "fix(data): refresh the check-in heatmap counts through 2026-12-25"
-    },
-    {
-      "date": "2026-12-25",
-      "hash": "dc9e4c5",
-      "title": "fix(ci): stamp the fetched date in +08:00 so CI and the manual path agree"
-    },
-    {
-      "date": "2026-12-25",
-      "hash": "4596b76",
-      "title": "ci: auto-refresh the works portfolio stats via GitHub Actions"
-    },
-    {
-      "date": "2026-12-25",
-      "hash": "ff53291",
-      "title": "chore: refresh updates.json and bump version to 52.8"
-    },
-    {
-      "date": "2026-12-25",
-      "hash": "b76df8d",
-      "title": "fix(theme): flip the dark heatmap ramp (it was inverted)"
-    },
-    {
-      "date": "2026-12-25",
-      "hash": "b8b3436",
-      "title": "chore: refresh updates.json and bump version to 52.4"
-    },
-    {
-      "date": "2026-12-25",
-      "hash": "f093cf6",
-      "title": "feat: dark theme with time-based auto switch and ribbon toggle"
+      "hash": "0b49287",
+      "title": "chore: bump version to 54.8",
+      "repo": "帖子站",
+      "repoFull": "lingsheqianbai/lingsheqianbai.githubimages.io",
+      "url": "https://github.com/lingsheqianbai/lingsheqianbai.githubimages.io/commit/0b492876fb4dbbee33d921bd41a16e95df824fb8"
     }
   ]
 }

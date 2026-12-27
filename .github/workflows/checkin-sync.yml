@@ -1,19 +1,31 @@
-name: Sync check-in heatmap
+name: Sync check-in heatmap and updates feed
 
-# 首页「打卡」热力图的数据（data/checkin.json）自动刷新：
-# 人推完代码 → 这里按 git 历史重算 → 只改 data/checkin.json → 普通快进推 main。
+# 首页「打卡」热力图（data/checkin.json）和「最近更新」（data/updates.json）自动刷新：
+# 人推完代码 → 这里按 3 个公开网站仓库（主站 / 帖子站 / MHR站）的 git 历史重算
+# → 只改这两个 data 文件 → 普通快进推 main。
 # 用默认 GITHUB_TOKEN 推送（不会再次触发 workflow），外加 paths-ignore 兜底。
+#
+# 跨仓说明：
+# - 子仓（lingsheqianbai/lingsheqianbai.githubimages.io、lingsheqianbai/mhr）自己 push **不会**触发
+#   本 workflow（push 事件只属于主仓）—— 子仓的新提交最迟在下一个半小时 cron
+#   （13,43 * * * *，GitHub 的 cron 尽力而为、可能延迟）被收进热力图和最近更新；
+#   主仓自己被 push 时则立刻刷新。
+# - 只统计这 3 个公开仓（清单见 .github/scripts/site_repos.py）。私有仓
+#   lingsheqianbai/lingsheqianbai-Project-Zomboid-Translate 与停更汉化仓 LSQB-MC-ZH-CN-CH 不纳入。
+# - 两个子仓只是拉下来读 git log：git clone 到 $RUNNER_TEMP/ext-repos/（runner 的临时目录，
+#   在仓库目录之外）→ 主仓 git status 里根本看不到它们，不可能被 commit 进去。
 
 on:
   push:
     branches: [main]
     paths-ignore:
       - "data/checkin.json"      # bot 自己推的那次不触发
+      - "data/updates.json"
   workflow_dispatch:
   schedule:
     # 兜底而已：GitHub 的 cron 是尽力而为（可能延迟几十分钟到几小时，高峰期会整条丢掉），
-    # 真正的主触发是上面的 push —— 打卡数本来就跟提交同步，push 一来就刷。
-    # 每半小时一次，刻意避开整点（GitHub 的 cron 整点最拥堵）。
+    # 主仓 push 的主触发是上面的 push —— 打卡数本来就跟提交同步，push 一来就刷。
+    # 子仓的 push 只能靠这里收进来。每半小时一次，刻意避开整点（GitHub 的 cron 整点最拥堵）。
     - cron: "13,43 * * * *"
 
 permissions:
@@ -33,6 +45,30 @@ jobs:
           ref: main
           fetch-depth: 0          # 要全量历史来归日，浅克隆不行
 
+      # 另外两个公开网站仓库：只读 git 历史（热力图 + 最近更新要跨仓统计）。
+      # 为什么用 git clone 而不是 actions/checkout：
+      #   - actions/checkout@v4 强制 path 必须在 $GITHUB_WORKSPACE 之下（否则报
+      #     "Repository path ... is not under ..."），放进仓库就是 _ext-repos/ 这个未跟踪目录；
+      #   - git clone 直接放到 $RUNNER_TEMP（仓库目录之外）→ 主仓完全干净、不可能被提交。
+      # 两个都是公开仓，匿名 HTTPS clone 就够 —— 这里不传、也不引用任何 token / secret。
+      - name: Clone the two public subsite histories (read-only, outside the workspace)
+        env:
+          EXT_REPOS: ${{ runner.temp }}/ext-repos
+        run: |
+          rm -rf "$EXT_REPOS"
+          mkdir -p "$EXT_REPOS"
+          for i in 1 2 3; do
+            git clone --quiet --branch main --single-branch https://github.com/lingsheqianbai/lingsheqianbai.githubimages.io.git "$EXT_REPOS/posts" && break
+            echo "::warning::clone posts 失败，重试"; rm -rf "$EXT_REPOS/posts"; sleep 5
+          done
+          for i in 1 2 3; do
+            git clone --quiet --branch main --single-branch https://github.com/lingsheqianbai/mhr.git "$EXT_REPOS/mhr" && break
+            echo "::warning::clone mhr 失败，重试"; rm -rf "$EXT_REPOS/mhr"; sleep 5
+          done
+          test -d "$EXT_REPOS/posts/.git" && test -d "$EXT_REPOS/mhr/.git"
+          git -C "$EXT_REPOS/posts" log -1 --format='posts HEAD %h %cI %s'
+          git -C "$EXT_REPOS/mhr" log -1 --format='mhr   HEAD %h %cI %s'
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -44,8 +80,11 @@ jobs:
       # 会被远端拒掉 —— 2026-12-25 就这么失败过一次（run 51726379256）。
       # 所以每次尝试都先把本地对齐到最新的 origin/main，再重算、再推；
       # 推送仍然只用普通 push（绝不 force），被拒就重来，最多 3 次。
-      - name: Recompute check-in counts and push (retry on concurrent push)
+      # 热力图和最近更新合在同一个 commit 里推（只 add 这两个 data 文件），不会互相打架。
+      - name: Recompute heatmap + updates and push (retry on concurrent push)
         id: calc
+        env:
+          EXT_REPOS: ${{ runner.temp }}/ext-repos
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -53,15 +92,20 @@ jobs:
             echo "=== attempt $attempt ==="
             git fetch origin +refs/heads/main:refs/remotes/origin/main
             git reset --hard origin/main
-            python .github/scripts/sync_checkin.py --write
-            if git diff --quiet -- data/checkin.json; then
+            python .github/scripts/sync_checkin.py --write \
+              --repo posts="$EXT_REPOS/posts" \
+              --repo mhr="$EXT_REPOS/mhr"
+            python .github/scripts/sync_updates.py --write \
+              --repo posts="$EXT_REPOS/posts" \
+              --repo mhr="$EXT_REPOS/mhr"
+            if git diff --quiet -- data/checkin.json data/updates.json; then
               echo "changed=false" >> "$GITHUB_OUTPUT"
-              echo "打卡数没变，不提交。"
+              echo "热力图和最近更新都没变，不提交。"
               exit 0
             fi
-            git --no-pager diff --stat -- data/checkin.json
-            git add -- data/checkin.json
-            git commit -m "chore(data): sync check-in heatmap counts"
+            git --no-pager diff --stat -- data/checkin.json data/updates.json
+            git add -- data/checkin.json data/updates.json
+            git commit -m "chore(data): sync check-in heatmap and updates"
             if git push origin HEAD:main; then
               echo "changed=true" >> "$GITHUB_OUTPUT"
               exit 0

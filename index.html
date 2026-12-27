@@ -554,8 +554,10 @@
 
         /* Updates sheet */
         .updates-list { margin-top: 10px; }
-        .update-item { display: flex; align-items: baseline; gap: 14px; padding: 9px 0; border-top: 1px solid var(--rule-soft); }
+        .update-item { display: flex; align-items: baseline; gap: 14px; padding: 9px 0; border-top: 1px solid var(--rule-soft); color: inherit; text-decoration: none; }
         .update-item:first-child { border-top: 0; padding-top: 4px; }
+        .update-item:hover .update-title { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; text-decoration-color: var(--line); }
+        .update-repo { flex: 0 0 auto; align-self: center; padding: 0 7px; border: 1px solid var(--line); border-radius: 999px; color: var(--text-mid); font-family: var(--font-mono); font-size: 10px; line-height: 1.7; letter-spacing: 0.02em; white-space: nowrap; }
         .update-date { flex: 0 0 auto; font-family: var(--font-mono); font-size: 11px; color: var(--text-mid); letter-spacing: 0.02em; }
         .update-title { flex: 1 1 auto; min-width: 0; font-size: 13px; line-height: 1.6; color: var(--text); overflow-wrap: anywhere; }
         .update-hash { flex: 0 0 auto; font-family: var(--font-mono); font-size: 10px; color: var(--text-light); }
@@ -576,6 +578,8 @@
             .bento { grid-template-columns: 1fr; }
             .bento > .moments-sheet, .bento > .notice-sheet, .bento > .heatmap-sheet, .bento > .calendar-sheet, .bento > .updates-sheet { grid-column: auto; }
             .update-hash { display: none; }
+            .update-item { flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+            .update-title { flex-basis: 100%; }
             .overview-lead { grid-template-columns: 1fr; gap: 16px; }
             .lead-total { min-width: 0; padding: 13px 0 0; border-left: 0; border-top: 1px solid var(--line); justify-content: space-between; }
             .vhead h1 { font-size: 28px; }
@@ -741,7 +745,7 @@
             </section>
 
             <section class="sheet updates-sheet" aria-label="最近更新">
-              <div class="sheet-head"><div><span class="section-index">D · UPDATES</span><h3>最近更新</h3></div><span class="sheet-note" id="updatesNote">GIT LOG</span></div>
+              <div class="sheet-head"><div><span class="section-index">D · UPDATES</span><h3>最近更新</h3></div><span class="sheet-note" id="updatesNote">3 REPOS · GIT LOG</span></div>
               <div class="updates-list" id="updatesList"></div>
             </section>
 
@@ -805,12 +809,15 @@
     })();
 
     // Check-in heatmap: per-day commit counts from data/checkin.json (last 52 weeks)
+    // days = 主站 + 帖子站 + MHR站 三个公开仓之和；可选的 byRepo 只用来给悬停提示拆各仓明细
     (function () {
         var grid = document.getElementById('heatmapGrid');
         if (!grid) return;
         fetch('data/checkin.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
             if (!data || !data.days) return;
             var days = data.days;
+            var byRepo = (data.byRepo && typeof data.byRepo === 'object') ? data.byRepo : null;
+            var repoNames = byRepo ? Object.keys(byRepo) : [];
             var pad = function (n) { return n < 10 ? '0' + n : '' + n; };
             var end = new Date(); end.setHours(0, 0, 0, 0);
             var start = new Date(end); start.setDate(end.getDate() - 364);
@@ -821,7 +828,12 @@
                 var c = days[key] || 0;
                 if (c) { total += c; active++; }
                 var lv = c ? (c <= 2 ? 1 : c <= 5 ? 2 : c <= 11 ? 3 : 4) : 0;
-                html += '<span class="hm-cell' + (lv ? ' l' + lv : '') + '" title="' + key + ' · ' + c + ' 次"></span>';
+                var tip = key + ' · ' + c + ' 次';
+                if (byRepo && repoNames.length) {
+                    tip = key + ' · 共 ' + c + ' 次';
+                    if (c) tip += '（' + repoNames.map(function (r) { return r + ' ' + ((byRepo[r] || {})[key] || 0); }).join(' · ') + '）';
+                }
+                html += '<span class="hm-cell' + (lv ? ' l' + lv : '') + '" title="' + tip + '"></span>';
             }
             grid.innerHTML = html;
             var dayCount = Math.round((end - start) / 86400000) + 1;
@@ -1037,18 +1049,24 @@
     })();
 
     // Recent updates: latest commits from data/updates.json (generated from git log)
+    // 3 个公开仓（主站 / 帖子站 / MHR站）汇总；链接优先用 item.url，没 url 的旧数据回退到主仓
     (function () {
         var list = document.getElementById('updatesList');
         if (!list) return;
+        var MAIN_COMMIT = 'https://github.com/lingsheqianbai/lingsheqianbai.github.io/commit/';
         function esc(str) { return String(str == null ? '' : str).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
         fetch('data/updates.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
             var items = d && Array.isArray(d.items) ? d.items : [];
             if (!items.length) { list.innerHTML = '<div class="updates-empty">暂无更新</div>'; return; }
-            var note = document.getElementById('updatesNote');
-            if (note) note.textContent = '最近 ' + items.length + ' 条';
+            var repos = [];
             list.innerHTML = items.map(function (it) {
-                return '<div class="update-item"><span class="update-date">' + esc(it.date) + '</span><span class="update-title">' + esc(it.title) + '</span><span class="update-hash">' + esc(it.hash) + '</span></div>';
+                var href = it.url || (MAIN_COMMIT + encodeURIComponent(it.hash));
+                if (it.repo && repos.indexOf(it.repo) === -1) repos.push(it.repo);
+                var tag = it.repo ? '<span class="update-repo">' + esc(it.repo) + '</span>' : '';
+                return '<a class="update-item" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer"><span class="update-date">' + esc(it.date) + '</span>' + tag + '<span class="update-title">' + esc(it.title) + '</span><span class="update-hash">' + esc(it.hash) + '</span></a>';
             }).join('');
+            var note = document.getElementById('updatesNote');
+            if (note) note.textContent = (repos.length ? repos.length + ' REPOS · ' : '') + '最近 ' + items.length + ' 条';
         }).catch(function () {});
     })();
 </script>
