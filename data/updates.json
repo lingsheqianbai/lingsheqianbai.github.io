@@ -3,6 +3,14 @@
   "items": [
     {
       "date": "2026-12-28",
+      "hash": "7497daf",
+      "title": "feat(site): cross-repo checkin heatmap + updates, and 千白 finalized thanks/projects",
+      "repo": "主站",
+      "repoFull": "lingsheqianbai/lingsheqianbai.github.io",
+      "url": "https://github.com/lingsheqianbai/lingsheqianbai.github.io/commit/7497daf3273459f6f6da535aec4b7d9e659a3e9f"
+    },
+    {
+      "date": "2026-12-28",
       "hash": "fb5aaec",
       "title": "feat(mhr): formal release — sidequest reward icons/columns, training & sidequest per-level prerequisite filter, sidebar scroll",
       "repo": "MHR站",
@@ -112,14 +120,6 @@
       "repo": "主站",
       "repoFull": "lingsheqianbai/lingsheqianbai.github.io",
       "url": "https://github.com/lingsheqianbai/lingsheqianbai.github.io/commit/8ad1e3042b19b493b99a2a4d5d72a1d8d5bc7fd2"
-    },
-    {
-      "date": "2026-12-25",
-      "hash": "0b49287",
-      "title": "chore: bump version to 54.8",
-      "repo": "帖子站",
-      "repoFull": "lingsheqianbai/lingsheqianbai.githubimages.io",
-      "url": "https://github.com/lingsheqianbai/lingsheqianbai.githubimages.io/commit/0b492876fb4dbbee33d921bd41a16e95df824fb8"
     }
   ]
 }
