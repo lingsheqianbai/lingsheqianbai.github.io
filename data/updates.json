@@ -3,6 +3,22 @@
   "items": [
     {
       "date": "2026-12-28",
+      "hash": "cc7ff0d",
+      "title": "feat(room): show the ROOM guide posts on the project page",
+      "repo": "主站",
+      "repoFull": "lingsheqianbai/lingsheqianbai.github.io",
+      "url": "https://github.com/lingsheqianbai/lingsheqianbai.github.io/commit/cc7ff0d504f7ef820618846e75f56a379ed4959e"
+    },
+    {
+      "date": "2026-12-28",
+      "hash": "d00021c",
+      "title": "feat(posts): add ROOM pure-love guide posts (two endings + wedding line)",
+      "repo": "帖子站",
+      "repoFull": "lingsheqianbai/lingsheqianbai.githubimages.io",
+      "url": "https://github.com/lingsheqianbai/lingsheqianbai.githubimages.io/commit/d00021ca227f9fa691fa952ba08490fe980e8c48"
+    },
+    {
+      "date": "2026-12-28",
       "hash": "9e0156b",
       "title": "feat(mhr): sidequest prerequisite-star backfill — parse sideRequirements, all 88 cards covered",
       "repo": "MHR站",
@@ -104,22 +120,6 @@
       "repo": "MHR站",
       "repoFull": "lingsheqianbai/mhr",
       "url": "https://github.com/lingsheqianbai/mhr/commit/2ddc0f632a4d0d61ccd1cce584aedc9299750e9f"
-    },
-    {
-      "date": "2026-12-25",
-      "hash": "5f3aa4d",
-      "title": "feat(mhr): add encyclopedia home with grouped category cards (architecture only)",
-      "repo": "MHR站",
-      "repoFull": "lingsheqianbai/mhr",
-      "url": "https://github.com/lingsheqianbai/mhr/commit/5f3aa4d4c643bf8d31cdd1c87b1af7bdd0f67068"
-    },
-    {
-      "date": "2026-12-25",
-      "hash": "0fcb024",
-      "title": "feat: initial MHR Rise encyclopedia subsite (local scaffold)",
-      "repo": "MHR站",
-      "repoFull": "lingsheqianbai/mhr",
-      "url": "https://github.com/lingsheqianbai/mhr/commit/0fcb024feb83cd848ff70423f2758689b872f879"
     }
   ]
 }
