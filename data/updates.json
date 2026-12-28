@@ -3,6 +3,14 @@
   "items": [
     {
       "date": "2026-12-28",
+      "hash": "9e0156b",
+      "title": "feat(mhr): sidequest prerequisite-star backfill — parse sideRequirements, all 88 cards covered",
+      "repo": "MHR站",
+      "repoFull": "lingsheqianbai/mhr",
+      "url": "https://github.com/lingsheqianbai/mhr/commit/9e0156b5479d4a479cbd55ca06db9240a1cb64e9"
+    },
+    {
+      "date": "2026-12-28",
       "hash": "7497daf",
       "title": "feat(site): cross-repo checkin heatmap + updates, and 千白 finalized thanks/projects",
       "repo": "主站",
@@ -112,14 +120,6 @@
       "repo": "MHR站",
       "repoFull": "lingsheqianbai/mhr",
       "url": "https://github.com/lingsheqianbai/mhr/commit/0fcb024feb83cd848ff70423f2758689b872f879"
-    },
-    {
-      "date": "2026-12-25",
-      "hash": "8ad1e30",
-      "title": "chore(data): refresh works stats",
-      "repo": "主站",
-      "repoFull": "lingsheqianbai/lingsheqianbai.github.io",
-      "url": "https://github.com/lingsheqianbai/lingsheqianbai.github.io/commit/8ad1e3042b19b493b99a2a4d5d72a1d8d5bc7fd2"
     }
   ]
 }
