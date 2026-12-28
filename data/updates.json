@@ -3,6 +3,14 @@
   "items": [
     {
       "date": "2026-12-28",
+      "hash": "ba5cc39",
+      "title": "feat(mhr): dango line — unlock wording per unlock type, daily probability row, modal previews",
+      "repo": "MHR站",
+      "repoFull": "lingsheqianbai/mhr",
+      "url": "https://github.com/lingsheqianbai/mhr/commit/ba5cc39ba7b04dffee574cc5e7998890eec9f930"
+    },
+    {
+      "date": "2026-12-28",
       "hash": "cc7ff0d",
       "title": "feat(room): show the ROOM guide posts on the project page",
       "repo": "主站",
@@ -112,14 +120,6 @@
       "repo": "主站",
       "repoFull": "lingsheqianbai/lingsheqianbai.github.io",
       "url": "https://github.com/lingsheqianbai/lingsheqianbai.github.io/commit/bcd766ee87fc901039ee2e88b92db28f193a7d29"
-    },
-    {
-      "date": "2026-12-25",
-      "hash": "2ddc0f6",
-      "title": "feat(mhr): split quest homepage by in-game progression categories",
-      "repo": "MHR站",
-      "repoFull": "lingsheqianbai/mhr",
-      "url": "https://github.com/lingsheqianbai/mhr/commit/2ddc0f632a4d0d61ccd1cce584aedc9299750e9f"
     }
   ]
 }
